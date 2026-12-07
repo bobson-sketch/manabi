@@ -168,7 +168,8 @@ function start(A) {
   function round() {
     let qs = [];
     if (R.m === 'nigate') { R.n = R.n.filter(alive); qs = shuffle(R.n).slice(0, 10).map(x => ({ ...x })); }
-    else { const m = mode(R.m), l = lvOf(m), seen = new Set(); for (let t = 0; qs.length < 10 && t < 400; t++) { const p = m.make(l), s = JSON.stringify(p); if (seen.has(s) && t < 300) continue; seen.add(s); qs.push({ m: m.id, l, p }); } }
+    else { const m = mode(R.m), l = lvOf(m), seen = new Set(); if (m.begin) m.begin(l); for (let t = 0; qs.length < 10 && t < 400; t++) { const p = m.make(l), s = JSON.stringify(p); if (seen.has(s)) continue; // 種類が 10 に足りない段階では、重ねずに短い回にする
+      seen.add(s); qs.push({ m: m.id, l, p }); } }
     rd = { qs, i: 0, res: [] }; ask();
   }
   function ask() { miss = 0; over = false; cur = rd.qs[rd.i]; draw(); if (cur) say(cur.q.say); }
