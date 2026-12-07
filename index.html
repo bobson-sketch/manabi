@@ -46,10 +46,20 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
   if (!("serviceWorker" in navigator)) return;
   const off = document.getElementById("off"), dirs = ["./", ...[...document.querySelectorAll("a")].map(a => a.getAttribute("href"))]; let n = 0;
   const show = () => off.textContent = n === dirs.length ? "ぜんぶ ほぞん できたよ。でんぱが なくても つかえるよ。" : `でんぱが なくても つかえるように ほぞんちゅう… ${n} / ${dirs.length}`;
-  const ready = reg => new Promise((ok, ng) => { if (reg.active && !reg.installing) return ok(); const w = reg.installing || reg.waiting || reg.active, f = () => w.state === "activated" ? ok() : w.state === "redundant" && (reg.active ? ok() : ng()); w.addEventListener("statechange", f); f(); });
+  const limit = (p, ms) => Promise.race([p, new Promise((_, ng) => setTimeout(ng, ms, new Error("timeout")))]);
+  const ask = w => new Promise((ok, ng) => { const c = new MessageChannel(); c.port1.onmessage = e => e.data === "ok" ? ok() : ng(new Error("ng")); w.postMessage("save", [c.port2]); });
+  // 前に入れた古い仕組みが残っていたら、新しいものに替わるのを待つ
+  const settle = w => new Promise(ok => { const f = () => /activated|redundant/.test(w.state) && ok(); w.addEventListener("statechange", f); f(); });
+  async function keep(d) {
+    const reg = await navigator.serviceWorker.register(d + "sw.js");
+    if (reg.active) await reg.update().catch(() => {});
+    const w = reg.installing || reg.waiting; if (w) await limit(settle(w), 60000);
+    // ファイルが本当にそろったと返事が来たものだけを数える
+    await limit(ask(reg.active), 60000);
+  }
   show();
-  for (const d of dirs) { try { await ready(await navigator.serviceWorker.register(d + "sw.js")); n++; show(); } catch (e) {} }
-  if (n < dirs.length) off.textContent = navigator.onLine ? `${n} / ${dirs.length} ほぞん できたよ。もういちど ひらくと つづきを するよ。` : "";
+  for (const d of dirs) { try { await keep(d); n++; show(); } catch (e) {} }
+  if (n < dirs.length) off.textContent = `${n} / ${dirs.length} ほぞん できたよ。でんぱの ある ところで もういちど ひらくと、つづきを するよ。`;
 })();
 </script>
 </body>
