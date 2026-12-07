@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+{{head}}
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<header class="top"><h1>{{title}}</h1>{{topextra}}<button class="ic" id="snd" aria-label="こえと おと"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button></header>
+<main>
+<nav class="seg" id="modes"></nav>
+<div class="lv" id="lv"></div>
+<section id="stage"></section>
+{{extra}}
+<section class="rec" id="rec"></section>
+</main>
+<footer class="foot"><details><summary>おうちの方へ</summary>
+{{note}}
+<p>1 回まちがえるとヒントを出し、2 回まちがえると答えと考え方を出します。まちがえた問題は「にがて」にたまり、2 回続けて 1 回目で正解すると消えます。記録はこの端末のブラウザにだけ残ります。</p>
+<p><button class="del" id="del">きろくを ぜんぶ けす</button></p></details></footer>
+<script>
+{
+{{js}}
+{{sw}}
+}
+</script>
+</body>
+</html>

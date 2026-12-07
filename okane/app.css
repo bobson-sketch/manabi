@@ -1,0 +1,13 @@
+/* VOICE: お店の人の元気な声。  IDEA: 商店街の八百屋さん。しましまの日よけと木の台。  PICTURE: お盆の上の硬貨。
+   COLOUR and TYPE: 日よけの朱と白、木の台、硬貨の金・銀・銅。  LAYOUT: 上に品物と値段、下にさいふ。 */
+:root{--bg:light-dark(#f4735e,#33181a);--paper:light-dark(#fff,#452629);--ink:light-dark(#3a1714,#fff0ea);--on:light-dark(#330e0a,#ffd8cd);--soft:light-dark(#7c5a55,#d9b7b0);--line:light-dark(#ecd6cf,#74494a);--card:light-dark(#fff0e6,#5a3336);--chip:light-dark(#ffd9c9,#653a38);--go:light-dark(#3a1714,#ffb09b);--got:light-dark(#fff,#33181a)}
+/*AFTER*/
+.tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;min-height:96px;padding:10px;border-radius:18px;background:light-dark(#e2b47c,#6b4a2c);margin-bottom:12px}
+.tray.s{min-height:64px}.tray button{line-height:0}.tray p{margin:0;font-weight:700;font-size:16px;color:light-dark(#4b2e10,#f6dcc0)}
+.coin{display:block;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.28))}
+.coin text{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;text-anchor:middle}
+.shop{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 12px;padding-top:22px;border-radius:14px;background:repeating-linear-gradient(90deg,light-dark(#f4735e,#b34c3d) 0 26px,light-dark(#fff,#e8d3cd) 26px 52px) top/100% 14px no-repeat}
+.shop .em{font-size:64px}.shop b{font-size:clamp(34px,10vw,48px);font-weight:900;line-height:1.2}
+.wal{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.wal button{padding:4px;border-radius:50%;line-height:0}.wal button:active{transform:scale(.92)}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.op .tray{margin:0;min-height:120px;pointer-events:none}.op{padding:6px}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}

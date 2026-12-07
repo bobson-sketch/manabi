@@ -1,0 +1,9 @@
+/* VOICE: となりで見ている先生。  IDEA: さんすうセットの箱とブロック。  PICTURE: 10 この箱に並ぶブロック。
+   COLOUR and TYPE: 桃色の地、白い箱、赤と青のブロック。  LAYOUT: 式、ブロック、数字ボタンの順。 */
+:root{--bg:light-dark(#ff9db0,#35182a);--paper:light-dark(#fff,#472540);--ink:light-dark(#42142c,#ffeef5);--on:light-dark(#42142c,#ffd5e3);--soft:light-dark(#82576c,#dbb4c8);--line:light-dark(#f0d3dd,#74496a);--card:light-dark(#fff0f4,#5c3453);--chip:light-dark(#ffd7e0,#66395a);--go:light-dark(#42142c,#ffb3c8);--got:light-dark(#fff,#35182a)}
+/*AFTER*/
+.fr{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 0 12px}
+.bx{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:7px;border-radius:14px;border:3px solid light-dark(#c98aa0,#a86d90);width:min(100%,206px)}
+.bx button,.bx span{aspect-ratio:1;border-radius:8px;background:light-dark(#f7e9ee,#3a1d33)}
+.bx .r{background:#ef4a4a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}.bx .b{background:#3f8ee8;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}.bx .g{background:none;box-shadow:inset 0 0 0 2.5px #ef4a4a;opacity:.55}
+.bx button:active{transform:scale(.9)}.tg{min-height:44px;padding:0 16px;border-radius:99px;background:var(--card);font-weight:700;font-size:16px;display:block;margin:0 auto 10px}

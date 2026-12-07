@@ -1,0 +1,51 @@
+"""5 つのアプリを組み立てる。使い方: python3 build.py [アプリ名 …] [--no-fonts]
+
+<app>/app.json・app.css・app.js と base.css・base.js・shell.html から 2 つを作る。
+- <app>/index.html     子ども用（GitHub Pages）。外部ドメインの読み込みもリンクもない
+- out/<app>.html       親用（claude.ai アーティファクト）。リポジトリには入れない
+"""
+import json, os, re, sys, urllib.parse, urllib.request
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo"]
+rd = lambda p: open(p, encoding="utf-8").read()
+GF = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">'
+SW = 'if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});\nif("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});'
+SWJS = """// ネットワーク優先。つながるときは常に最新を取り、つながらないときだけキャッシュから返す
+const CACHE = "manabi-%s";
+self.addEventListener("install", e => self.skipWaiting());
+self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  e.respondWith(fetch(req).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(k => k.put(req, c)); } return res; })
+    .catch(() => caches.open(CACHE).then(k => k.match(req, { ignoreSearch: true })).then(r => r || Response.error())));
+});
+"""
+def build(a, fonts):
+    m = json.loads(rd(f"{a}/app.json")); color = m["color"]
+    head = f'<meta name="apple-mobile-web-app-title" content="{m["short"]}">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="theme-color" content="{color}">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-192.png">\n<link rel="stylesheet" href="fonts/fonts.css">'
+    def make(h, sw):
+        s = rd("shell.html")
+        for k, v in dict(title=m["title"], head=h, css=rd(f"{a}/app.css") + rd("base.css") + rd(f"{a}/app.css").split("/*AFTER*/")[-1], topextra=m.get("topextra", ""), extra=m.get("extra", ""), note="".join(f"<p>{p}</p>\n" for p in m["note"]), js=rd("base.js") + rd(f"{a}/app.js"), sw=sw).items():
+            s = s.replace("{{" + k + "}}", v)
+        assert "{{" not in s, re.findall(r"\{\{\w+", s); return s
+    os.makedirs("out", exist_ok=True); open(f"out/{a}.html", "w", encoding="utf-8").write(make(GF, ""))
+    page = make(head, SW); assert not re.search(r'https?://(?!www\.w3\.org)', page), a
+    open(f"{a}/index.html", "w", encoding="utf-8").write(page); open(f"{a}/sw.js", "w").write(SWJS % a)
+    ic = lambda n, s, p: dict(src=n, sizes=f"{s}x{s}", type="image/png", purpose=p)
+    json.dump(dict(name=m["title"], short_name=m["short"], id="./", lang="ja", start_url="./", scope="./", display="standalone", background_color=color, theme_color=color, icons=[ic("icon-192.png", 192, "any"), ic("icon-512.png", 512, "any"), ic("icon-maskable-192.png", 192, "maskable"), ic("icon-maskable-512.png", 512, "maskable")]), open(f"{a}/manifest.webmanifest", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if fonts:
+        emoji = lambda c: ord(c) >= 0x1F000 or 0x2300 <= ord(c) <= 0x2BFF or c in "‍️"
+        chars = "".join(sorted(set(c for c in page if ord(c) > 126 and not emoji(c)) | set(map(chr, range(32, 127))) | set("āīūēōĀĪŪĒŌ")))
+        os.makedirs(f"{a}/fonts", exist_ok=True); out = []
+        for n, p in enumerate(chars[i:i + 400] for i in range(0, len(chars), 400)):
+            css = urllib.request.urlopen(urllib.request.Request("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap&text=" + urllib.parse.quote(p), headers={"User-Agent": UA})).read().decode()
+            for b in re.findall(r"@font-face\s*{(.*?)}", css, re.S):
+                w = re.search(r"font-weight:\s*(\d+)", b).group(1); u = re.search(r"url\((https://fonts\.gstatic\.com/[^)]+)\)", b).group(1)
+                d = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA})).read(); assert d[:4] == b"wOF2"
+                f = f"ZenMaruGothic-{w}-{n}.woff2"; open(f"{a}/fonts/{f}", "wb").write(d)
+                out.append(f'@font-face{{font-family:"Zen Maru Gothic";font-style:normal;font-weight:{w};font-display:swap;src:url({f}) format("woff2");unicode-range:{",".join(f"U+{ord(c):X}" for c in p)}}}')
+        assert out and len(out) % 3 == 0; open(f"{a}/fonts/fonts.css", "w").write("\n".join(out) + "\n")
+    print(a, len(page), "字")
+if __name__ == "__main__":
+    for a in [x for x in sys.argv[1:] if x[0] != "-"] or APPS: build(a, "--no-fonts" not in sys.argv)

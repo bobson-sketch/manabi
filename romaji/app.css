@@ -1,0 +1,17 @@
+/* VOICE: 駅の案内のようにはっきり、短く。  IDEA: 駅名標。かなの下にローマ字が並ぶ。  PICTURE: 大きなことばと、その下の 4 本線・文字キー。
+   COLOUR and TYPE: 空色の地に白い看板、紺の帯。Zen Maru Gothic。  LAYOUT: 上に問題、下にキーボード。 */
+:root{--bg:light-dark(#58b6ee,#10243a);--paper:light-dark(#fff,#1d3450);--ink:light-dark(#14284b,#eef5ff);--on:light-dark(#0c2342,#cfe6ff);--soft:light-dark(#56657f,#a9bcd6);--line:light-dark(#c5d4e4,#48607f);--card:light-dark(#eaf4fc,#2a4567);--chip:light-dark(#c9e6fa,#24466b);--go:light-dark(#14284b,#7cc9fa);--got:light-dark(#fff,#0c2342)}
+/*AFTER*/
+.sta{text-align:center;border-bottom:12px solid light-dark(#1f6fc4,#4c9ee8);padding:2px 0 8px;margin-bottom:12px}
+.sta .em{font-size:52px;display:block}.sta .w{font-size:clamp(34px,10vw,54px);font-weight:900;line-height:1.25}
+.tin{min-height:56px;font-size:clamp(28px,8vw,40px);font-weight:700;text-align:center;line-height:1.4;letter-spacing:.03em;overflow-wrap:anywhere}
+.tin i{font-style:normal;color:var(--soft);opacity:.6}.tin .car{display:inline-block;width:3px;height:1em;background:var(--ng);vertical-align:-.12em;margin:0 2px}
+.kb{display:grid;gap:5px}.kb div{display:flex;gap:4px;justify-content:center}
+.kb .key{flex:1 1 0;max-width:60px;min-height:48px;font-size:21px;border-radius:9px;font-weight:700}
+.kb .key.w2{flex:1.6 1 0;max-width:96px;font-size:15px}.kb .key.hint{background:#ffd35c;color:#22264b}.kb .key.on{background:var(--ink);color:var(--paper)}
+.kb .key.bad{background:light-dark(#f9c9c3,#7c3a33)}
+.kana span{color:var(--soft)}.kana span.d{color:var(--ok)}.kana span.n{color:var(--ink);border-bottom:4px solid #ffb300}
+.wr{display:block;width:100%;height:190px;border-radius:16px;background:light-dark(#fffdf6,#142a42);touch-action:none;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.tbl{color:var(--on)}.tbl summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+#chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center}#chart div{background:var(--paper);color:var(--ink);border-radius:10px;padding:4px 1px;font-weight:700;line-height:1.3;font-size:18px}#chart div.no{background:none}#chart small{display:block;font-size:16px;font-weight:500}#chart .hi{background:#ffe08a;color:#22264b}#chart p{grid-column:1/-1;margin:8px 0 0;font-weight:700;text-align:left}

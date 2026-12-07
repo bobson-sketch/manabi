@@ -1,0 +1,111 @@
+// ---------- 5 つのアプリで共通の部分 ----------
+const $ = id => document.getElementById(id);
+const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) n === 'on' ? e.onclick = v : n in e && n !== 'style' ? e[n] = v : e.setAttribute(n, v); e.append(...k.flat(9).filter(x => x != null && x !== false)); return e; };
+const svg = (vb, inner, cls = '') => { const d = document.createElement('div'); d.innerHTML = `<svg viewBox="${vb}" class="${cls}" aria-hidden="true">${inner}</svg>`; return d.firstChild; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), one = a => a[rnd(0, a.length - 1)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// 原稿の「漢字[かんじ]」。ひらがなのアプリでは読みだけ、漢字のアプリではふりがなにして分かち書きの空白を消す
+const RB = /([一-鿿々〆]+)\[([ぁ-ゖー]+)\]/g;
+const plain = t => String(t).replace(RB, '$1').replace(/ /g, '');
+let KANA = true;
+function tx(t) {
+  t = String(t); if (KANA) return [t.replace(RB, '$2')];
+  const out = []; let i = 0; t = t.replace(/(?<![A-Za-z0-9']) | (?![A-Za-z0-9'])/g, m => '').replace(/([A-Za-z']) ?(?=[0-9])/g, '$1 ');
+  for (const m of t.matchAll(RB)) { if (m.index > i) out.push(t.slice(i, m.index)); out.push(el('ruby', {}, m[1], el('rt', {}, m[2]))); i = m.index + m[0].length; }
+  if (i < t.length) out.push(t.slice(i)); return out;
+}
+const P = (t, c = '') => el('p', { className: c + (KANA ? '' : ' rb') }, tx(t));
+let ac, R, touched = false;
+addEventListener('pointerdown', () => touched = true, { once: true });
+function say(t, lang = 'ja-JP') { try { speechSynthesis.cancel(); if (!R.s || !touched || !t) return; const u = new SpeechSynthesisUtterance(plain(t)); u.lang = lang; u.rate = .95; speechSynthesis.speak(u); } catch (e) {} }
+function tone(fs) {
+  if (!R.s) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); fs.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .25); }); } catch (e) {}
+}
+const day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function hanamaru(great) {
+  let d = ''; const p = (k, x, y) => d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  if (great) { for (let k = 0; k <= 80; k++) { const t = k / 80 * Math.PI * 4.4 - 1.6, r = 1.5 + k / 80 * 15; p(k, 50 + r * Math.cos(t), 50 + r * Math.sin(t)); } for (let k = 0; k <= 200; k++) { const t = k / 200 * Math.PI * 2 + 1.2; p(k, 50 + 30 * Math.cos(t) + 9 * Math.cos(8 * t), 50 + 30 * Math.sin(t) + 9 * Math.sin(8 * t)); } }
+  else for (let k = 0; k <= 70; k++) { const t = k / 70 * Math.PI * 2.15 - 2, r = 34 + k / 70 * 4; p(k, 50 + r * Math.cos(t), 50 + r * Math.sin(t)); }
+  return svg('0 0 100 100', `<path d="${d}"/>`, 'hm');
+}
+
+// ---------- 答えの入れ方 ----------
+// どれも el と lock() を持ち、答えが決まったら done(正しいか, まちがいの種類) を呼ぶ
+function choice(opts, done, two) {
+  const bs = [], order = shuffle(opts);
+  order.forEach(o => bs.push(el('button', { className: 'op' + (KANA ? '' : ' rb'), ariaLabel: o.label || null, on: () => { const me = bs[order.indexOf(o)]; if (me.disabled) return; if (!o.ok) { me.classList.add('ng'); me.disabled = true; } done(!!o.ok, o.why); } }, o.node ? o.node() : tx(o.t))));
+  return { el: el('div', { className: 'ops' + (two ? ' two' : '') }, bs), lock: () => bs.forEach((x, i) => { x.disabled = true; if (order[i].ok) x.classList.add('ok'); }) };
+}
+function number(ans, done, unit = '', max = 4) {
+  let v = ''; const out = el('output', {}, ''), ok = el('button', { className: 'key go', disabled: true, on: () => { if (v === '') return; const n = +v; if (n !== ans) { v = ''; show(); } done(n === ans, n); } }, 'こたえる');
+  const show = () => { out.textContent = v; ok.disabled = v === ''; }, put = d => { if (v.length < max) { v = v === '0' ? d : v + d; show(); tone([520]); } };
+  const ks = [...'12345', 'けす', ...'67890'].map(d => el('button', { className: 'key', style: d === 'けす' ? 'font-size:17px' : '', on: () => d === 'けす' ? (v = v.slice(0, -1), show()) : put(d) }, d));
+  const pad = el('div', { className: 'pad' }, ks, ok), key = e => { if (!pad.isConnected) return removeEventListener('keydown', key); if (pad.hidden) return; if (/^\d$/.test(e.key)) put(e.key); else if (e.key === 'Backspace') { v = v.slice(0, -1); show(); } else if (e.key === 'Enter' && !ok.disabled && document.activeElement.tagName !== 'BUTTON') ok.click(); };
+  addEventListener('keydown', key);
+  return { el: el('div', {}, el('div', { className: 'ansb' }, out, el('span', {}, tx(unit))), pad), lock: () => { v = String(ans); out.textContent = v; pad.hidden = true; } };
+}
+
+// ---------- 進行と記録 ----------
+/* A = { key, kana, modes: [{ id, t, levels: [{ id, t }], make(level) → p, build(p, level) → 問題 }], note }
+   問題 = { say, view: [部品], input(done) → { el, lock }, hint(why), ans: [部品] }。p は JSON にできる値だけ（にがてに残すため） */
+function start(A) {
+  KANA = A.kana; const KEY = A.key; R = { s: true, d: {}, k: {}, n: [], m: A.modes[0].id, l: {} };
+  const good = v => v && v.d && v.k && Array.isArray(v.n);
+  try { for (const k of [KEY, KEY + '.bak']) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (good(v)) { R = { ...R, ...v }; break; } } } catch (e) {}
+  const save = () => { try { const o = localStorage.getItem(KEY); if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, JSON.stringify(R)); } catch (e) {} };
+  const T = (k, j) => A.kana ? k : j, mode = id => A.modes.find(m => m.id === id);
+  let rd, cur, w, miss, over;
+  const lvOf = m => (m.levels.find(l => l.id === R.l[m.id]) || m.levels[0]).id;
+  const alive = x => { const m = mode(x.m); return m && m.levels.some(l => l.id === x.l); };
+  function round() {
+    let qs = [];
+    if (R.m === 'nigate') { R.n = R.n.filter(alive); qs = shuffle(R.n).slice(0, 10).map(x => ({ ...x })); }
+    else { const m = mode(R.m), l = lvOf(m), seen = new Set(); for (let t = 0; qs.length < 10 && t < 400; t++) { const p = m.make(l), s = JSON.stringify(p); if (seen.has(s) && t < 300) continue; seen.add(s); qs.push({ m: m.id, l, p }); } }
+    rd = { qs, i: 0, res: [] }; ask();
+  }
+  function ask() { miss = 0; over = false; cur = rd.qs[rd.i]; draw(); if (cur) say(cur.q.say); }
+  function done(ok, why) {
+    if (over) return; const q = cur.q, fb = $('fb');
+    if (!ok && miss === 0) { miss = 1; tone([420, 370]); fb.replaceChildren(el('div', { className: 'fb ng' }, el('b', { className: 't' }, T('おしい！ もういちど', 'おしい！ もう一度')), P(q.hint ? q.hint(why) : 'よく 見[み]て みよう。'))); fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    over = true; w.lock(); const first = ok && miss === 0; rd.res.push(first);
+    const d = R.d[day()] = R.d[day()] || [0, 0]; d[1]++; if (first) d[0]++;
+    const kk = cur.m + '/' + cur.l, s = R.k[kk] = R.k[kk] || [0, 0]; s[1]++; if (first) s[0]++;
+    const id = JSON.stringify([cur.m, cur.l, cur.p]), i = R.n.findIndex(x => JSON.stringify([x.m, x.l, x.p]) === id);
+    if (first) { if (i >= 0 && ++R.n[i].c >= 2) R.n.splice(i, 1); } else if (i >= 0) R.n[i].c = 0; else R.n = [...R.n, { m: cur.m, l: cur.l, p: cur.p, c: 0 }].slice(-60);
+    save(); tone(ok ? [660, 880, 1100] : [392, 330]);
+    fb.replaceChildren(el('div', { className: 'fb ' + (ok ? 'ok' : 'ng') }, el('b', { className: 't' }, ok ? (first ? one(['せいかい！', 'すごい！', 'そのとおり！']) : 'できたね！') : 'こたえは これだよ'), q.ans),
+      el('button', { className: 'bt go', id: 'nx', on: next }, rd.i === rd.qs.length - 1 ? 'けっかを みる' : T('つぎの もんだい', 'つぎの問題')));
+    $('modes').lastChild.textContent = `にがて ${R.n.length}`; dots(); rec(); $('nx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function next() { rd.i++; if (rd.i < rd.qs.length) ask(); else { draw(); tone([523, 659, 784, 1047]); } scrollTo({ top: 0, behavior: 'smooth' }); }
+  const dots = () => $('dots') && $('dots').replaceChildren(...rd.qs.map((_, i) => el('i', { className: i < rd.res.length ? (rd.res[i] ? 'o' : 'x') : i === rd.i ? 'c' : '' })));
+  function draw() {
+    $('snd').setAttribute('aria-pressed', !!R.s); R.n = R.n.filter(alive);
+    const go = id => { R.m = id; save(); round(); };
+    $('modes').replaceChildren(...A.modes.map(m => el('button', { ariaPressed: R.m === m.id, on: () => go(m.id) }, m.t)), el('button', { ariaPressed: R.m === 'nigate', on: () => go('nigate') }, `にがて ${R.n.length}`));
+    const m = mode(R.m); $('lv').hidden = !m || m.levels.length < 2;
+    if (m) $('lv').replaceChildren(...m.levels.map(l => el('button', { ariaPressed: lvOf(m) === l.id, on: () => { R.l[m.id] = l.id; save(); round(); } }, l.t)));
+    const st = $('stage');
+    if (!rd.qs.length) st.replaceChildren(el('div', { className: 'cd center' }, el('p', { className: 'q' }, T('にがてな もんだいは ないよ！', 'にがてな問題はないよ！')), el('p', {}, T('まちがえた もんだいが ここに たまるよ。', 'まちがえた問題がここにたまるよ。'))));
+    else if (rd.i >= rd.qs.length) {
+      const s = rd.res.filter(Boolean).length, n = rd.qs.length;
+      st.replaceChildren(el('div', { className: 'cd center' }, hanamaru(s === n), el('p', { className: 'score' }, `${s} / ${n}`), el('p', { className: 'q' }, s === n ? 'ぜんぶ せいかい！ はなまる！' : s >= n * .7 ? 'よく できました！' : 'さいごまで がんばったね！'), el('button', { className: 'bt go', on: round }, 'もういちど やる')));
+    } else {
+      cur.q = mode(cur.m).build(cur.p, cur.l); w = cur.q.input(done);
+      st.replaceChildren(el('div', { className: 'cd' }, el('div', { className: 'hd' }, el('div', { className: 'dots', id: 'dots' }), el('button', { className: 'ic', ariaLabel: 'よみあげる', innerHTML: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>', on: () => { touched = true; const s = R.s; R.s = true; say(cur.q.say); R.s = s; } })), cur.q.view, w.el, el('div', { id: 'fb', ariaLive: 'polite' })));
+      dots();
+    }
+    rec();
+  }
+  function rec() {
+    const W = '日月火水木金土', t = R.d[day()] || [0, 0];
+    $('rec').replaceChildren(el('h2', {}, T(`きょう ${t[0]}もん せいかい`, `今日 ${t[0]}問 正かい`)), el('div', { className: 'wk' }, [6, 5, 4, 3, 2, 1, 0].map(n => { const d = new Date(); d.setDate(d.getDate() - n); const v = (R.d[day(n)] || [0])[0]; return el('div', { className: v >= 10 ? 'full' : '' }, A.kana ? 'にちげつかすいもくきんど'.match(/にち|げつ|か|すい|もく|きん|ど/g)[d.getDay()] : W[d.getDay()], el('b', {}, v || '・')); })));
+  }
+  $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };
+  let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R.d = {}; R.k = {}; R.n = []; try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; round(); };
+  if (R.m !== 'nigate' && !mode(R.m)) R.m = A.modes[0].id;
+  if (A.init) A.init();
+  round();
+  return { round };
+}

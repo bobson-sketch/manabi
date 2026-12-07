@@ -1,0 +1,9 @@
+/* VOICE: いっしょに考える先生。  IDEA: 教科書の余白にかくテープ図。  PICTURE: 問題文と、色分けしたテープ図。
+   COLOUR and TYPE: 藍の表紙、白い紙、黄と空色のテープ。  LAYOUT: 文、式、計算の順に下へ進む。 */
+:root{--bg:light-dark(#5a6fd8,#151a38);--paper:light-dark(#fff,#242b54);--ink:light-dark(#1a2150,#eef0ff);--on:light-dark(#fff,#d5dbff);--soft:light-dark(#5b6288,#b3badf);--line:light-dark(#d3d8ef,#4c5590);--card:light-dark(#eef0fc,#323b6e);--chip:light-dark(#dfe4ff,#333d78);--go:light-dark(#1a2150,#a9b6ff);--got:light-dark(#fff,#151a38)}
+/*AFTER*/
+.lv button{color:var(--ink)}.em1{font-size:46px;display:block;text-align:center;margin-bottom:4px}
+.shiki{margin:0 0 10px;padding:8px 14px;border-radius:14px;background:light-dark(#fff3c4,#5a4c14);font-weight:900;font-size:24px;text-align:center;line-height:1.5}
+.stp{font-weight:700;font-size:16px;color:var(--soft);margin:0 0 6px}
+.tape{display:block;width:100%;max-width:520px;height:auto;margin:6px auto}.tape text{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:15px;fill:var(--ink);text-anchor:middle}
+.tape .a{fill:light-dark(#ffd766,#a87f14)}.tape .b{fill:light-dark(#9fd2ff,#2f6ba3)}.tape .n{fill:none;stroke-dasharray:5 4}.tape rect{stroke:var(--ink);stroke-width:1.8}.tape path{fill:none;stroke:var(--ink);stroke-width:1.6}

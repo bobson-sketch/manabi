@@ -1,0 +1,10 @@
+/* VOICE: 町たんけんの案内役。  IDEA: 折りたたんだ地形図。  PICTURE: 大きな記号 1 つと、ます目の町の地図。
+   COLOUR and TYPE: 地図の若草と薄茶の等高線、墨の記号。  LAYOUT: 記号、選択肢、一覧。 */
+:root{--bg:light-dark(#8ccb6e,#14261a);--paper:light-dark(#fff,#22392a);--ink:light-dark(#1c3320,#eef8ec);--on:light-dark(#14290f,#d2ecc9);--soft:light-dark(#566b55,#aecbad);--line:light-dark(#d3e2ca,#47664c);--card:light-dark(#eff7e9,#2e4c38);--chip:light-dark(#d3edc4,#31533b);--go:light-dark(#1c3320,#a8e08c);--got:light-dark(#fff,#14261a)}
+/*AFTER*/
+.sg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto}.sg .f{fill:currentColor;stroke:none}.sg text{fill:currentColor;stroke:none;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;text-anchor:middle}
+.one{width:150px;height:150px;margin:0 auto 14px;border-radius:20px;background:light-dark(#fbf8ec,#16291c);display:grid;place-items:center}.op .sg{width:60px;height:60px}
+.map{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;max-width:360px;margin:0 auto 12px;padding:6px;border-radius:16px;background:light-dark(#e9dfc0,#54482a)}
+.map div{aspect-ratio:1;border-radius:6px;background:light-dark(#fbf8ec,#16291c);display:grid;place-items:center}.map .sg{width:74%;height:74%}.map .me{box-shadow:inset 0 0 0 4px #ff9a2e}.map .hit{box-shadow:inset 0 0 0 4px var(--ok)}
+.cmp{width:56px;height:70px;display:block;margin:0 auto 4px}.cmp path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.cmp text{font:900 15px "Zen Maru Gothic",sans-serif;fill:currentColor;text-anchor:middle}
+.tbl{color:var(--on)}.tbl summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}#chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;text-align:center}#chart div{background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 3px;font-weight:700;font-size:15px;line-height:1.7}#chart .sg{width:44px;height:44px}
