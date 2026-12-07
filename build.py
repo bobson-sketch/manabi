@@ -9,18 +9,8 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTM
 APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo"]
 rd = lambda p: open(p, encoding="utf-8").read()
 GF = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">'
-SW = 'if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});\nif("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});'
-SWJS = """// ネットワーク優先。つながるときは常に最新を取り、つながらないときだけキャッシュから返す
-const CACHE = "manabi-%s";
-self.addEventListener("install", e => self.skipWaiting());
-self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
-self.addEventListener("fetch", e => {
-  const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
-  e.respondWith(fetch(req).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(k => k.put(req, c)); } return res; })
-    .catch(() => caches.open(CACHE).then(k => k.match(req, { ignoreSearch: true })).then(r => r || Response.error())));
-});
-"""
+SW = 'if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});\nif("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});\ntry{if(sessionStorage.getItem("manabi")){const a=document.createElement("a");a.href="/manabi/";a.textContent="← まなびに もどる";a.style.cssText="display:flex;align-items:center;min-height:44px;padding:0 16px;background:#ffc94d;color:#3b2a06;font-weight:700;font-size:16px;text-decoration:none";document.body.prepend(a)}}catch(e){}'
+swjs = lambda name, fonts="true", more="[]": rd("sw-common.js").replace("@NAME@", name).replace("@FONTS@", fonts).replace("MORE = []", "MORE = " + more)
 def build(a, fonts):
     m = json.loads(rd(f"{a}/app.json")); color = m["color"]
     head = f'<meta name="apple-mobile-web-app-title" content="{m["short"]}">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="theme-color" content="{color}">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-192.png">\n<link rel="stylesheet" href="fonts/fonts.css">'
@@ -31,7 +21,7 @@ def build(a, fonts):
         assert "{{" not in s, re.findall(r"\{\{\w+", s); return s
     os.makedirs("out", exist_ok=True); open(f"out/{a}.html", "w", encoding="utf-8").write(make(GF, ""))
     page = make(head, SW); assert not re.search(r'https?://(?!www\.w3\.org)', page), a
-    open(f"{a}/index.html", "w", encoding="utf-8").write(page); open(f"{a}/sw.js", "w").write(SWJS % a)
+    open(f"{a}/index.html", "w", encoding="utf-8").write(page); open(f"{a}/sw.js", "w", encoding="utf-8").write(swjs("manabi-" + a))
     ic = lambda n, s, p: dict(src=n, sizes=f"{s}x{s}", type="image/png", purpose=p)
     json.dump(dict(name=m["title"], short_name=m["short"], id="./", lang="ja", start_url="./", scope="./", display="standalone", background_color=color, theme_color=color, icons=[ic("icon-192.png", 192, "any"), ic("icon-512.png", 512, "any"), ic("icon-maskable-192.png", 192, "maskable"), ic("icon-maskable-512.png", 512, "maskable")]), open(f"{a}/manifest.webmanifest", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if fonts:
@@ -48,4 +38,7 @@ def build(a, fonts):
         assert out and len(out) % 3 == 0; open(f"{a}/fonts/fonts.css", "w").write("\n".join(out) + "\n")
     print(a, len(page), "字")
 if __name__ == "__main__":
+    # 入り口。絵はほかのリポジトリの分も保存する
+    icons = re.findall(r'<img src="([^"]+)"', rd("index.html"))
+    open("sw.js", "w", encoding="utf-8").write(swjs("manabi-top", "false", json.dumps(icons)))
     for a in [x for x in sys.argv[1:] if x[0] != "-"] or APPS: build(a, "--no-fonts" not in sys.argv)
