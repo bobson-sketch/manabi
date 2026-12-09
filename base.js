@@ -17,7 +17,11 @@ function tx(t) {
 const P = (t, c = '') => el('p', { className: c + (KANA ? '' : ' rb') }, tx(t));
 let ac, R, touched = false;
 addEventListener('pointerdown', () => touched = true, { once: true });
-function say(t, lang = 'ja-JP') { try { speechSynthesis.cancel(); if (!R.s || !touched || !t) return; const u = new SpeechSynthesisUtterance(plain(t)); u.lang = lang; u.rate = .95; speechSynthesis.speak(u); } catch (e) {} }
+// 読み上げ用。ひらがなや「」のすぐあとの助詞「は」「へ」を、声に出すとおりの「わ」「え」にする。分かち書きの空白が残っているうちに使う
+// 漢字・カタカナ・数字のあとは声のほうが正しく読むので変えない（数字のあとを「わ」にすると「3羽」と読まれる）。「はは」「せいは（制覇）」と、ことば 1 つだけの読み上げも変えない
+const koe = t => { t = String(t); return /[ 　、。？！?!「]/.test(t.trim()) ? t.replace(/([ぁ-ゖ」□])([はへ])(?=[ 　、。？！?!「『（(…〜0-9０-９]|$)/g, (m, a, b, i, s) => { const w = s.slice(0, i + 2).split(/[ 　、。？！?!「『（(・]/).pop(); return /^(はは|せいは|へへ+)$/.test(w) ? m : a + (b === 'は' ? 'わ' : 'え'); }) : t; };
+const spoken = t => koe(String(t).replace(RB, '$1')).replace(/ /g, '');
+function say(t, lang = 'ja-JP') { try { speechSynthesis.cancel(); if (!R.s || !touched || !t) return; const u = new SpeechSynthesisUtterance(spoken(t)); u.lang = lang; u.rate = .95; speechSynthesis.speak(u); } catch (e) {} }
 function tone(fs) {
   if (!R.s) return;
   try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); fs.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .25); }); } catch (e) {}

@@ -6,7 +6,7 @@
 """
 import json, os, re, sys, urllib.parse, urllib.request
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
-APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi", "robot", "todofuken", "stamp"]
+APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi", "robot", "todofuken", "kotoba", "stamp"]
 RULE = "1 回まちがえるとヒントを出し、2 回まちがえると答えと考え方を出します。まちがえた問題は「にがて」にたまり、2 回続けて 1 回目で正解すると消えます。記録はこの端末のブラウザにだけ残ります。"
 DEMO = 'if(!SB.total(R)){R.b=40;SB.save(R);draw()}$("stage").after(el("p",{style:"color:var(--on);font-weight:700;margin:0"},"これは見本です。ためしに開けられるように、スタンプを 40 こ入れてあります。"),card(el("h2",{},"見本：へんてこの 12 枚"),el("div",{className:"al"},WEIRD.map(s=>el("button",{on:()=>{view=s.id;draw();scrollTo({top:0})}},H("span","",art(s)),tx(s.t))))));'
 rd = lambda p: open(p, encoding="utf-8").read()
@@ -38,6 +38,11 @@ def build(a, fonts):
         if bad: sys.exit("\n".join(bad))
         mp = json.loads(rd("todofuken/map.json")); D = [[x["n"], x["c"], mp["p"][str(x["i"])]["d"], mp["p"][str(x["i"])]["b"], mp["p"][str(x["i"])]["c"], mp["p"][str(x["i"])]["n"], [[q["k"], q["t"]] for q in x["q"]]] for x in o]
         assert js.count("/*PREF*/[]") == 1; js = js.replace("/*PREF*/[]", "[\n" + ",\n".join(json.dumps(d, ensure_ascii=False, separators=(",", ":")) for d in D) + "\n]"); m["note"] = [s.replace("{{n}}", str(sum(len(x["q"]) for x in o))) for s in m["note"]]
+    if a == "kotoba":
+        sys.path.insert(0, "kotoba"); import kotoba as C; o, bad = C.load()
+        if bad: sys.exit("\n".join(bad))
+        assert js.count("/*DATA*/{}") == 1; js = rd("base.js") + rd("kotoba/mon.js") + rd("kotoba/app.js").replace("/*DATA*/{}", "{\n" + ",\n".join(f'"{k}":' + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in o.items()) + "\n}")
+        m["note"] = [s.replace("{{n}}", str(len(o["n"]))).replace("{{w}}", str(len(o["w"]))) for s in m["note"]]
     if a == "stamp":
         # 絵は「どっちが すごい？」とロボットのものを使い、名前もそこから取る
         sys.path.insert(0, "dotchi"); import items as I

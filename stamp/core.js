@@ -10,7 +10,7 @@ const SB = (() => {
   const fair = (o, all) => Math.min(num(all), num(o) * 2), old = k => () => map(obj(raw(k)).days, v => fair(obj(v).o, num(obj(v).o) + num(obj(v).n))), arr = k => () => map(obj(raw(k)).d, v => Array.isArray(v) ? fair(v[0], v[1]) : 0), one = k => () => map(obj(raw(k)).d, v => v);
   // [id, 入り口からの道, 名前, 1 日の目標, 数え方の単位, 日付ごとの数を読む]
   const APPS = [
-    ['fushigi', '../fushigi-zukan/', 'ふしぎ ずかん', 10, 'まい', one('fushigi-rec-v1')], ['dotchi', 'dotchi/', 'どっちが すごい？', 10, 'もん', arr('dotchi-rec-v1')], ['robot', 'robot/', 'ロボット めいろ', 3, 'めん', one('robot-rec-v1')],
+    ['fushigi', '../fushigi-zukan/', 'ふしぎ ずかん', 10, 'まい', one('fushigi-rec-v1')], ['dotchi', 'dotchi/', 'どっちが すごい？', 10, 'もん', arr('dotchi-rec-v1')], ['robot', 'robot/', 'ロボット めいろ', 3, 'めん', one('robot-rec-v1')], ['kotoba', 'kotoba/', 'ことば あそび', 10, 'もん', arr('kotoba-rec-v1')],
     ['moji', '../moji-renshu/', 'もじ', 5, 'もじ', () => map(raw('kanaRen.days'), v => v)], ['tashihiki', 'tashihiki/', 'たしざん ひきざん', 10, 'もん', arr('tashihiki-rec-v1')], ['okane', 'okane/', 'おかね', 10, 'もん', arr('okane-rec-v1')], ['tokei', '../tokei-renshu/', 'とけい', 10, 'もん', old('tokei-rec-v1')],
     ['kanji', '../kanji-renshu/', '漢字', 10, 'もん', old('kanji3-rec-v1')], ['keisan', '../keisan-renshu/', '計算', 10, 'もん', old('keisan-rec-v1')], ['bunshodai', 'bunshodai/', '文章題', 5, 'もん', arr('bunshodai-rec-v1')], ['romaji', 'romaji/', 'ローマ字', 10, 'もん', arr('romaji-rec-v1')], ['chizukigo', 'chizukigo/', '地図記号', 10, 'もん', arr('chizukigo-rec-v1')], ['todofuken', 'todofuken/', '都道府県', 10, 'もん', arr('todofuken-rec-v1')]
   ].map(([id, href, name, need, unit, read]) => ({ id, href, name, need, unit, read }));
@@ -19,10 +19,10 @@ const SB = (() => {
   const save = S => { try { const o = localStorage.getItem(KEY), n = JSON.stringify(S); if (o === n) return; if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, n); } catch (e) {} };
   // 日付ごとの数を持つ前から使っていた 2 つは、これまでの合計をまとめて数える
   const before = () => { const f = obj(obj(raw('fushigi-rec-v1')).r), fd = Object.values(one('fushigi-rec-v1')()).reduce((a, b) => a + b, 0), m = obj(raw('kanaRen.rec')), md = Object.values(map(raw('kanaRen.days'), v => v)).reduce((a, b) => a + b, 0); return Math.floor(Math.max(0, Object.values(f).reduce((a, v) => a + num(Array.isArray(v) ? v[0] : 0), 0) - fd) / 10) + Math.floor(Math.max(0, Object.values(m).reduce((a, v) => a + (obj(v).t ? 1 : 0) + (obj(v).f ? 1 : 0), 0) - md) / 5); };
-  // 使っているアプリと「いっしょに」の 3 つから、いちばん長く遊んでいないものを選ぶ。1 日のあいだは変えない
+  // 使っているアプリと「いっしょに」の 4 つから、いちばん長く遊んでいないものを選ぶ。1 日のあいだは変えない
   function advise(S, D) {
     const t = day(); if (S.r && S.r.d === t && APPS.some(a => a.id === S.r.a)) return;
-    const last = a => Object.entries(D[a.id]).filter(([d, n]) => n > 0 && d < t).map(([d]) => d).sort().pop() || '', c = APPS.filter((a, i) => i < 3 || Object.values(D[a.id]).some(n => n > 0)), y = obj(S.r).a;
+    const last = a => Object.entries(D[a.id]).filter(([d, n]) => n > 0 && d < t).map(([d]) => d).sort().pop() || '', c = APPS.filter((a, i) => i < 4 || Object.values(D[a.id]).some(n => n > 0)), y = obj(S.r).a;
     let h = 0; for (const x of t) h = h * 31 + x.charCodeAt(0) >>> 0; const p = c.filter(a => a.id !== y || c.length < 2).sort((a, b) => last(a) < last(b) ? -1 : last(a) > last(b) ? 1 : (APPS.indexOf(a) + h) % APPS.length - (APPS.indexOf(b) + h) % APPS.length); S.r = { d: t, a: p[0].id };
   }
   // 各アプリの記録を読み、まだ渡していないスタンプを足す。S を返す

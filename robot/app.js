@@ -61,7 +61,7 @@ function play(g, o) {
   const paint = () => bd.replaceChildren(H('div', '', board(g, th, false, hint ? path() : null)).firstChild, rb);
   const put = (s, t) => { rb.classList.toggle('no', !t); rb.style.setProperty('--t', (t || 0) + 'ms'); rb.style.transform = `translate(${s.x * 100}%,${s.y * 100}%)`; const want = s.d * 90; ang += ((want - ang) % 360 + 540) % 360 - 180; rb.firstChild.style.transform = `rotate(${ang}deg) scale(.88)`; bd.querySelectorAll('.sr').forEach((e, i) => e.classList.toggle('g', !!(s.m >> i & 1))); };
   const home0 = () => { const b = MZ.begin(g); if (g.k === 1) b.d = 2; put(b, 0); };
-  const say0 = (t, c = '') => { ms.className = 'ms ' + c + (KANA ? '' : ' rb'); ms.replaceChildren(...tx(t)); };
+  let said = ''; const say0 = (t, c = '') => { said = t; ms.className = 'ms ' + c + (KANA ? '' : ' rb'); ms.replaceChildren(...tx(t)); };
   const count = () => MZ.size(prog) + fn.length;
   function add(k) {
     bad = null; const isRep = k === 'rep', v = isRep ? { n: 2, b: [] } : k;
@@ -108,7 +108,7 @@ function play(g, o) {
   }
   function end(r) {
     timer = 0; on = false;
-    if (!r.ok) { fails++; say0({ hit: 'かべに ぶつかった！ 赤[あか]い わくの カードを なおそう。', loop: 'ぐるぐる まわって、ゴールに つかないよ。', star: 'ゴールに ついたけど、星[ほし]が のこって いるよ。', short: 'ゴールに とどかなかったよ。つづきを たそう。' }[r.why], 'ng'); say(ms.textContent); timer = setTimeout(() => { timer = 0; home0(); }, 900); return draw(); }
+    if (!r.ok) { fails++; say0({ hit: 'かべに ぶつかった！ 赤[あか]い わくの カードを なおそう。', loop: 'ぐるぐる まわって、ゴールに つかないよ。', star: 'ゴールに ついたけど、星[ほし]が のこって いるよ。', short: 'ゴールに とどかなかったよ。つづきを たそう。' }[r.why], 'ng'); say(said); timer = setTimeout(() => { timer = 0; home0(); }, 900); return draw(); }
     const n = count(), s = shown ? 1 : n <= sol.n ? 3 : n <= sol.n + 2 ? 2 : 1, h0 = have(), d = R.d[day()] = (R.d[day()] || 0) + 1, msg = o.done(s); save(); rb.classList.add('yay'); tone([523, 659, 784, 1047]);
     say0(''); const nb = have() > h0 ? BOT[have() - 1] : null, word = s === 3 ? 'かんぺき！' : 'ゴール！'; say(word);
     ed.replaceChildren(...[el('div', { className: 'center' }, H('div', '', stars(s, true)), Tx('p', word, 'q'), Tx('p', s === 3 ? `${n}枚[まい]は、いちばん 少[すく]ない 枚数[まいすう]だよ。` : shown ? 'つぎは、じぶんの 力[ちから]で やって みよう。' : `${n}枚[まい]で できたね。${sol.n}枚[まい]でも できるよ。`), msg ? Tx('p', msg) : null,

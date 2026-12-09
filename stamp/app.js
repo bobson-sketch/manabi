@@ -24,7 +24,7 @@ function fx(k) {
       else { const o = ac.createOscillator(); o.type = w; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + len); if (vib) { const l = ac.createOscillator(), q = ac.createGain(); l.frequency.value = vib; q.gain.value = a * .18; l.connect(q).connect(o.frequency); l.start(t); l.stop(t + len); } o.connect(g); o.start(t); o.stop(t + len + .02); } } } catch (e) {}
 }
 const PITCH = { growl: .3, sigh: .4, burp: .3, cat: 1.7, chick: .1, laugh: 1.8, cry: 1.7, duck: .2, blink: 1.5, kiss: 1.9, pig: .6, slurp: .5, fart: 1.2, fart2: 1.8 };
-function talk(t, k) { try { speechSynthesis.cancel(); if (!R.s) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.rate = .95; u.pitch = PITCH[k] ?? 1; speechSynthesis.speak(u); } catch (e) {} }
+function talk(t, k) { try { speechSynthesis.cancel(); if (!R.s) return; const u = new SpeechSynthesisUtterance(spoken(t)); u.lang = 'ja-JP'; u.rate = .95; u.pitch = PITCH[k] ?? 1; speechSynthesis.speak(u); } catch (e) {} }
 function live(box, s, out) { // できあがった絵。押したものが動いて、名前やせりふを読む
   if (odd(s)) return box.querySelectorAll('.sp').forEach(g => g.addEventListener('click', () => { g.classList.remove('wob'); void g.getBoundingClientRect(); g.classList.add('wob'); out.textContent = g.dataset.n; fx(g.dataset.s); clearTimeout(live.t); live.t = setTimeout(() => talk(g.dataset.n, g.dataset.s), 450); }));
   box.querySelectorAll('.sp').forEach(g => g.addEventListener('click', () => { g.classList.remove('hop'); void g.getBoundingClientRect(); g.classList.add('hop'); out.textContent = g.dataset.n; touched = true; tone([660, 880]); say(g.dataset.n); }));
