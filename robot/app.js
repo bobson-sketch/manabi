@@ -55,7 +55,7 @@ const bar = (t, back, ...k) => el('div', { className: 'bar' }, el('button', { cl
 // ---------- あそぶ ----------
 /* o = { title, th 見た目の世界, back, next（なければ出さない）, done(星) → 一言, tip } */
 function play(g, o) {
-  let prog = [], fn = [], at = prog, sel = null, fails = 0, hint = 0, shown = false, on = false, ang = (g.k === 1 ? 2 : g.d) * 90, bad = null; const sol = MZ.solve(g), maxc = g.lim || 40, th = o.th || g.k;
+  let prog = [], fn = [], at = prog, sel = null, fails = 0, miss = 0, peek = false, tnd = false, hint = 0, shown = false, on = false, ang = (g.k === 1 ? 2 : g.d) * 90, bad = null; const sol = MZ.solve(g), maxc = g.lim || 40, th = o.th || g.k;
   const bd = el('div', { className: 'bd' }), ms = el('p', { className: 'ms', ariaLive: 'polite' }), ed = el('div'), rb = el('div', { className: 'rb0 no', style: `width:${100 / g.w}%` }, H('div', '', bot()));
   const path = () => [MZ.begin(g), ...MZ.run(g, sol.prog, sol.fn || []).steps];
   const paint = () => bd.replaceChildren(H('div', '', board(g, th, false, hint ? path() : null)).firstChild, rb);
@@ -88,7 +88,7 @@ function play(g, o) {
     const h = ed.querySelector('.hn'); if (h) { if (hint >= 2 && fails < 4) h.remove(); else h.onclick = help; }
   }
   function help() {
-    hint++; if (hint === 1) { paint(); home0(); say0(`赤[あか]い 点[てん]の 道[みち]を とおるよ。いちばん 少[すく]ないと ${sol.n}枚[まい]。`); }
+    hint++; if (hint >= 2) peek = true; if (hint === 1) { paint(); home0(); say0(`赤[あか]い 点[てん]の 道[みち]を とおるよ。いちばん 少[すく]ないと ${sol.n}枚[まい]。`); }
     else if (hint === 2) { const c = JSON.parse(JSON.stringify(sol)); fn = (c.fn || []).slice(0, 2); prog = fn.length ? [] : c.prog.slice(0, Math.max(1, Math.ceil(c.prog.length / 3))); at = fn.length ? fn : prog; sel = null; say0('はじめの カードを おいたよ。つづきを かんがえよう。'); }
     else { const c = JSON.parse(JSON.stringify(sol)); prog = c.prog; fn = c.fn || []; at = prog; sel = null; shown = true; say0('これが こたえ。スタートを おして、うごきを 見[み]て みよう。'); }
     bad = null; draw();
@@ -108,10 +108,15 @@ function play(g, o) {
   }
   function end(r) {
     timer = 0; on = false;
-    if (!r.ok) { fails++; say0({ hit: 'かべに ぶつかった！ 赤[あか]い わくの カードを なおそう。', loop: 'ぐるぐる まわって、ゴールに つかないよ。', star: 'ゴールに ついたけど、星[ほし]が のこって いるよ。', short: 'ゴールに とどかなかったよ。つづきを たそう。' }[r.why], 'ng'); say(said); timer = setTimeout(() => { timer = 0; home0(); }, 900); return draw(); }
+    if (!r.ok) { fails++; say0({ hit: 'かべに ぶつかった！ 赤[あか]い わくの カードを なおそう。', loop: 'ぐるぐる まわって、ゴールに つかないよ。', star: 'ゴールに ついたけど、星[ほし]が のこって いるよ。', short: 'ゴールに とどかなかったよ。つづきを たそう。' }[r.why], 'ng'); say(said);
+      // かべに ぶつかる・ぐるぐる・星の とりのこしの あとは、2〜3.5 秒 カードも スタートも おせない。カードを でたらめに かえて ためすのを ふせぐ
+      if (r.why !== 'short') { miss++; const t = 2000 + Math.min(1500, plain(said).length * 30); ed.classList.add('held'); ms.append(el('i', { className: 'tm', style: `animation-duration:${t}ms` })); setTimeout(() => { ed.classList.remove('held'); const b = ms.querySelector('.tm'); if (b) b.remove(); }, t); }
+      timer = setTimeout(() => { timer = 0; home0(); }, 900); return draw(); }
+    // こたえを 見ずに、ぶつかる・ぐるぐるが 1かいまでで ゴールした めいろは「ていねい」。1日 3つで きんの ハンコ（R.tn = { 日付: 数 }、R.gd = { 日付: 1 }）
+    let tn = 0; if (!peek && !shown && miss <= 1 && !tnd) { tnd = true; const dd = day(); R.tn = R.tn || {}; R.gd = R.gd || {}; tn = R.tn[dd] = (R.tn[dd] || 0) + 1; if (tn === 3) R.gd[dd] = 1; }
     const n = count(), s = shown ? 1 : n <= sol.n ? 3 : n <= sol.n + 2 ? 2 : 1, h0 = have(), d = R.d[day()] = (R.d[day()] || 0) + 1, msg = o.done(s); save(); rb.classList.add('yay'); tone([523, 659, 784, 1047]);
     say0(''); const nb = have() > h0 ? BOT[have() - 1] : null, word = s === 3 ? 'かんぺき！' : 'ゴール！'; say(word);
-    ed.replaceChildren(...[el('div', { className: 'center' }, H('div', '', stars(s, true)), Tx('p', word, 'q'), Tx('p', s === 3 ? `${n}枚[まい]は、いちばん 少[すく]ない 枚数[まいすう]だよ。` : shown ? 'つぎは、じぶんの 力[ちから]で やって みよう。' : `${n}枚[まい]で できたね。${sol.n}枚[まい]でも できるよ。`), msg ? Tx('p', msg) : null,
+    ed.replaceChildren(...[el('div', { className: 'center' }, H('div', '', stars(s, true)), Tx('p', word, 'q'), Tx('p', s === 3 ? `${n}枚[まい]は、いちばん 少[すく]ない 枚数[まいすう]だよ。` : shown ? 'つぎは、じぶんの 力[ちから]で やって みよう。' : `${n}枚[まい]で できたね。${sol.n}枚[まい]でも できるよ。`), msg ? Tx('p', msg) : null, tn === 3 ? el('div', { className: 'gold' }, el('b', {}, '🥇 きんの ハンコ！'), Tx('p', 'きょう 3つ ていねいに できたね。スタンプちょうに 1こ おまけ。')) : tn ? Tx('p', `ていねいに できた！ きょう ${Math.min(tn, 3)}つめ${tn < 3 ? '（3つで きんの ハンコ）' : ''}`) : null,
       nb ? el('div', {}, H('div', '', bot(have() - 1)), Tx('p', `新[あたら]しい ロボット「${nb[0]}」が なかまに なった！`, 'q')) : null), o.next ? el('button', { className: 'bt go', id: 'nx', on: o.next }, 'つぎの めいろ') : null, s < 3 ? el('button', { className: 'bt', style: 'width:100%;margin-top:10px', on: () => { rb.classList.remove('yay'); shown = false; home0(); draw(); } }, 'カードを へらして みる') : null, el('button', { className: 'bt', style: 'width:100%;margin-top:10px', on: o.back }, 'もどる')].filter(Boolean));
     const im = ed.querySelector('.center>div>div>svg'); if (nb && im) im.setAttribute('style', 'width:120px;height:120px;display:block;margin:0 auto');
     rec(); $('nx') && $('nx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -185,5 +190,5 @@ $('modes').hidden = $('lv').hidden = true;
 $('aa').onclick = () => { R.j = !R.j; save(); aa(); home(); };
 $('snd').setAttribute('aria-pressed', !!R.s);
 $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };
-let sure = 0; document.querySelector('.foot .del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } Object.assign(R, { st: {}, x: 0, d: {}, dy: {}, lv: {}, my: [], sk: 0 }); try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; home(); };
+let sure = 0; document.querySelector('.foot .del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } Object.assign(R, { st: {}, x: 0, d: {}, dy: {}, lv: {}, my: [], sk: 0, tn: {}, gd: {} }); try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; home(); };
 aa(); home();
