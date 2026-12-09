@@ -64,7 +64,7 @@ const bag = []; const theme = () => { if (R.th !== '*') return R.th; if (!bag.le
 
 // ---------- 部品 ----------
 const hue = x => x[0][0] === 'd' ? `filter:hue-rotate(${(+x[0].slice(1) * 67) % 360}deg)` : '';
-const em = (x, st = '') => el('span', { className: 'em', ariaHidden: 'true', style: hue(x) + ';' + st }, x[1]);
+const em = (x, st = '', c = '') => PIC[x[0]] ? el('span', { className: 'em pic' + c, ariaHidden: 'true', style: st, innerHTML: `<svg viewBox="0 0 100 100">${PIC[x[0]]}</svg>` }) : el('span', { className: 'em' + c, ariaHidden: 'true', style: hue(x) + ';' + st }, x[1]);
 const long = x => { const w = Math.max(...(KANA ? x[2].replace(RB, '$2') : plain(x[2].replace(/ /g, '|')).replace(/\|/g, ' ')).split(/[ （）・]/).map(t => t.length)); return w > 9 ? ' l2' : w > 7 ? ' l1' : ''; };
 const Tx = (tag, t, c = '', ...k) => el(tag, { className: c + (KANA ? '' : ' rb') }, tx(t), ...k);
 const stage = (...k) => { $('stage').replaceChildren(...k.flat(9).filter(Boolean)); scrollTo({ top: 0 }); };
@@ -75,11 +75,11 @@ const seg = (opts, cur, set, cls) => el('div', { className: cls }, opts.map(([id
 // くらべた絵。2 つを同じものさしで並べる
 function picture(p, t) {
   const m = p.map(x => mid(x, t)), mx = Math.max(...m);
-  if (t === 'S') return el('div', { className: 'rc' }, p.map((x, i) => el('div', { className: 'ln' }, el('span', { className: 'em f', ariaHidden: 'true', style: `--to:calc((100% - 44px) * ${(m[i] / mx).toFixed(4)});${hue(x)}` }, x[1]))));
+  if (t === 'S') return el('div', { className: 'rc' }, p.map((x, i) => el('div', { className: 'ln' }, em(x, `--to:calc((100% - 44px) * ${(m[i] / mx).toFixed(4)})`, ' f'))));
   if (t === 'Y') return el('div', { className: 'yr' }, p.map((x, i) => el('div', {}, em(x), el('s', { style: `width:max(3px,calc((100% - 46px) * ${(m[i] / mx).toFixed(5)}));background:${i ? 'var(--blul)' : 'var(--redl)'}` }))));
   if (t === 'D') return el('div', { className: 'sea' }, p.map((x, i) => el('span', { style: `left:${i ? 72 : 28}%;top:${(22 + 160 * m[i] / mx).toFixed(1)}px` }, em(x), el('span', {}, tx(val(x, t))))));
   if (t === 'W') {
-    const s = m[0] > m[1] ? -1 : 1, d = 5 + Math.min(11, 4 * Math.log10(mx / Math.min(...m)) * 2), y = (x, k) => `<text x="${x}" y="78" font-size="38" text-anchor="middle" style="font-family:'Apple Color Emoji','Noto Color Emoji',sans-serif;${hue(p[k])}">${p[k][1]}</text>`;
+    const s = m[0] > m[1] ? -1 : 1, d = 5 + Math.min(11, 4 * Math.log10(mx / Math.min(...m)) * 2), y = (x, k) => PIC[p[k][0]] ? `<svg x="${x - 22}" y="42" width="44" height="44" viewBox="0 0 100 100">${PIC[p[k][0]]}</svg>` : `<text x="${x}" y="78" font-size="38" text-anchor="middle" style="font-family:'Apple Color Emoji','Noto Color Emoji',sans-serif;${hue(p[k])}">${p[k][1]}</text>`;
     return svg('0 0 220 140', `<path d="M110 90L88 132H132Z" fill="var(--soft)"/><g class="bm" style="transform:rotate(${s * d}deg)"><rect x="14" y="84" width="192" height="8" rx="4" fill="var(--ink)"/>${y(38, 0)}${y(182, 1)}</g>`, 'see');
   }
   if (t === 'T') { const lo = Math.min(...m), k = v => mx === v ? 94 : 94 * Math.max(.1, lo < 0 ? .16 : lo / mx); return el('div', { className: 'tm' }, p.map((x, i) => el('div', {}, el('u', {}, el('s', { style: `height:${k(m[i]).toFixed(1)}%;background:${m[i] <= 0 ? '#3c8ff0' : m[i] < 60 ? '#f2a51e' : '#e2362a'}` })), em(x)))); }
@@ -90,7 +90,7 @@ const WHAT = { Y: '生[い]きる 長[なが]さ', P: '直径[ちょっけい]' 
 function explain(q) {
   const { p, t } = q, h = big(p[0], p[1], t), l = h === p[0] ? p[1] : p[0];
   const line = t === 'T' ? `${num(mid(h, t) - mid(l, t))}度[ど]も ちがうよ！` : `${h[2]}の ${WHAT[t] || TH[t][1]}は、${l[2]}の やく ${times(h, l, t)}倍[ばい]！`;
-  return el('div', { className: 'cmpx' }, picture(p, t), Tx('p', line, 't'), [h, l].map(x => x[3][t][2] ? el('p', { className: 'n' + (KANA ? '' : ' rb') }, ico(x[1]), tx(`${x[2]}：${x[3][t][2]}`)) : null));
+  return el('div', { className: 'cmpx' }, picture(p, t), Tx('p', line, 't'), [h, l].map(x => x[3][t][2] ? el('p', { className: 'n' + (KANA ? '' : ' rb') }, em(x, '', ' i'), tx(`${x[2]}：${x[3][t][2]}`)) : null));
 }
 const fresh = w => [w.nw.length ? Tx('p', `✨ 図鑑[ずかん]に ${w.nw.map(x => x[2]).join('と ')}が 入[はい]ったよ！`, 'new') : null, w.up ? Tx('p', `${w.up[1]} 「${w.up[2]}」に なった！`, 'new') : null];
 

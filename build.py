@@ -28,7 +28,7 @@ def items(m):
     return data, f'<details class="src"><summary>数字の出典</summary><ol>{src}</ol></details>'
 def build(a, fonts):
     m = json.loads(rd(f"{a}/app.json")); color = m["color"]; js = rd("base.js") + rd(f"{a}/app.js"); src = ""
-    if a == "dotchi": data, src = items(m); assert js.count("/*ITEMS*/[]") == 1; js = js.replace("/*ITEMS*/[]", data)
+    if a == "dotchi": data, src = items(m); assert js.count("/*ITEMS*/[]") == 1; js = rd("dotchi/pics.js") + js.replace("/*ITEMS*/[]", data)
     head = f'<meta name="apple-mobile-web-app-title" content="{m["short"]}">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="theme-color" content="{color}">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-192.png">\n<link rel="stylesheet" href="fonts/fonts.css">'
     def make(h, sw, more=""):
         s = rd("shell.html")

@@ -111,7 +111,7 @@ L 0.76 sd:wombat ~ 30 inches \(76
 S 58 sd:leopard ~ 36 miles an hour \(58
 W 75 sd:leopard ~ 165 pounds \(36 to 75
 Y 18 sd:leopard ~ about 18 years
-@ a30 a 🐂 アメリカバイソン
+@ a30 a 🦬 アメリカバイソン
 W 998 ng:mammals/facts/american-bison ~ 930 to 2,200 pounds
 S 56 ng:mammals/facts/american-bison ~ 35 miles an hour
 L 3.5 ng:mammals/facts/american-bison ~ 7 to 11\.5 feet
@@ -722,5 +722,5 @@ T -79 https://www.nifs.ac.jp/edu/h-renkei/infoPDF/008.pdf ~ -79℃
 T 100 pc:Water ~ 沸点 100
 @ g21 g 🧊 水[みず]が こおる 温度[おんど]
 T 0 pc:Water ~ 融点 0
-@ g22 g 🤒 人[ひと]の 体[からだ]
+@ g22 g 🧍 人[ひと]の 体[からだ]
 T 37 https://www.terumo-taion.jp/health/temperature/01.html ~ 37℃は平熱
