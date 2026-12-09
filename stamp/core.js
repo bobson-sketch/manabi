@@ -1,0 +1,36 @@
+// ---------- スタンプの数え方（画面なし）。入り口とスタンプ帳の両方で使う ----------
+/* ほかのアプリの記録は読むだけで、書きかえない。同じドメインなので localStorage から読める
+   スタンプ: 1 つのアプリで 1 日の目標をこなすと 1 こ。「きょうの おすすめ」なら 2 こ
+   自分の記録 = { g: { 日付: { アプリ: こ数 } }, b: はじめにもらった分, r: { d: 日付, a: おすすめ }, n: いまの絵, o: 開けたます, a: [[絵, できた日]], q: 次の絵の候補, s: 音 } */
+const SB = (() => {
+  const KEY = 'manabi-stamp-v1', day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const raw = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, obj = v => v && typeof v === 'object' ? v : {};
+  const num = v => Math.max(0, Math.floor(+v) || 0), map = (o, f) => { const r = {}; for (const [d, v] of Object.entries(obj(o))) if (/^\d{4}-\d\d-\d\d$/.test(d)) r[d] = num(f(v)); return r; };
+  // 解いた数で数える。ただし、1 回目の正解が半分より少なければ、その 2 倍まで。苦手な単元でももらえて、でたらめに押すともらいにくい
+  const fair = (o, all) => Math.min(num(all), num(o) * 2), old = k => () => map(obj(raw(k)).days, v => fair(obj(v).o, num(obj(v).o) + num(obj(v).n))), arr = k => () => map(obj(raw(k)).d, v => Array.isArray(v) ? fair(v[0], v[1]) : 0), one = k => () => map(obj(raw(k)).d, v => v);
+  // [id, 入り口からの道, 名前, 1 日の目標, 数え方の単位, 日付ごとの数を読む]
+  const APPS = [
+    ['fushigi', '../fushigi-zukan/', 'ふしぎ ずかん', 10, 'まい', one('fushigi-rec-v1')], ['dotchi', 'dotchi/', 'どっちが すごい？', 10, 'もん', arr('dotchi-rec-v1')], ['robot', 'robot/', 'ロボット めいろ', 3, 'めん', one('robot-rec-v1')],
+    ['moji', '../moji-renshu/', 'もじ', 5, 'もじ', () => map(raw('kanaRen.days'), v => v)], ['tashihiki', 'tashihiki/', 'たしざん ひきざん', 10, 'もん', arr('tashihiki-rec-v1')], ['okane', 'okane/', 'おかね', 10, 'もん', arr('okane-rec-v1')], ['tokei', '../tokei-renshu/', 'とけい', 10, 'もん', old('tokei-rec-v1')],
+    ['kanji', '../kanji-renshu/', '漢字', 10, 'もん', old('kanji3-rec-v1')], ['keisan', '../keisan-renshu/', '計算', 10, 'もん', old('keisan-rec-v1')], ['bunshodai', 'bunshodai/', '文章題', 5, 'もん', arr('bunshodai-rec-v1')], ['romaji', 'romaji/', 'ローマ字', 10, 'もん', arr('romaji-rec-v1')], ['chizukigo', 'chizukigo/', '地図記号', 10, 'もん', arr('chizukigo-rec-v1')]
+  ].map(([id, href, name, need, unit, read]) => ({ id, href, name, need, unit, read }));
+  const ok = v => v && typeof v === 'object' && v.g && typeof v.g === 'object' && Array.isArray(v.o) && Array.isArray(v.a);
+  const load = () => { for (const k of [KEY, KEY + '.bak']) { const v = raw(k); if (ok(v)) return { b: 0, r: {}, n: null, q: null, s: true, ...v }; } return null; };
+  const save = S => { try { const o = localStorage.getItem(KEY), n = JSON.stringify(S); if (o === n) return; if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, n); } catch (e) {} };
+  // 日付ごとの数を持つ前から使っていた 2 つは、これまでの合計をまとめて数える
+  const before = () => { const f = obj(obj(raw('fushigi-rec-v1')).r), fd = Object.values(one('fushigi-rec-v1')()).reduce((a, b) => a + b, 0), m = obj(raw('kanaRen.rec')), md = Object.values(map(raw('kanaRen.days'), v => v)).reduce((a, b) => a + b, 0); return Math.floor(Math.max(0, Object.values(f).reduce((a, v) => a + num(Array.isArray(v) ? v[0] : 0), 0) - fd) / 10) + Math.floor(Math.max(0, Object.values(m).reduce((a, v) => a + (obj(v).t ? 1 : 0) + (obj(v).f ? 1 : 0), 0) - md) / 5); };
+  // 使っているアプリと「いっしょに」の 3 つから、いちばん長く遊んでいないものを選ぶ。1 日のあいだは変えない
+  function advise(S, D) {
+    const t = day(); if (S.r && S.r.d === t && APPS.some(a => a.id === S.r.a)) return;
+    const last = a => Object.entries(D[a.id]).filter(([d, n]) => n > 0 && d < t).map(([d]) => d).sort().pop() || '', c = APPS.filter((a, i) => i < 3 || Object.values(D[a.id]).some(n => n > 0)), y = obj(S.r).a;
+    let h = 0; for (const x of t) h = h * 31 + x.charCodeAt(0) >>> 0; const p = c.filter(a => a.id !== y || c.length < 2).sort((a, b) => last(a) < last(b) ? -1 : last(a) > last(b) ? 1 : (APPS.indexOf(a) + h) % 12 - (APPS.indexOf(b) + h) % 12); S.r = { d: t, a: p[0].id };
+  }
+  // 各アプリの記録を読み、まだ渡していないスタンプを足す。S を返す
+  function sync() {
+    const D = Object.fromEntries(APPS.map(a => { try { return [a.id, a.read()]; } catch (e) { return [a.id, {}]; } })); let S = load(); if (!S) S = { g: {}, b: before(), r: {}, n: null, o: [], a: [], q: null, s: true };
+    advise(S, D); for (const a of APPS) for (const [d, n] of Object.entries(D[a.id])) if (n >= a.need && d <= day()) { const g = S.g[d] ||= {}; g[a.id] = Math.max(num(g[a.id]), d === S.r.d && S.r.a === a.id ? 2 : 1); }
+    save(S); const t = day(); return { S, today: Object.fromEntries(APPS.map(a => [a.id, D[a.id][t] || 0])) };
+  }
+  const total = S => num(S.b) + Object.values(S.g).reduce((a, g) => a + Object.values(obj(g)).reduce((x, n) => x + num(n), 0), 0);
+  return { APPS, sync, save, total, day, KEY };
+})();

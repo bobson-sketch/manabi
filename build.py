@@ -6,8 +6,9 @@
 """
 import json, os, re, sys, urllib.parse, urllib.request
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
-APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi", "robot"]
+APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi", "robot", "stamp"]
 RULE = "1 回まちがえるとヒントを出し、2 回まちがえると答えと考え方を出します。まちがえた問題は「にがて」にたまり、2 回続けて 1 回目で正解すると消えます。記録はこの端末のブラウザにだけ残ります。"
+DEMO = 'if(!SB.total(R)){R.b=40;SB.save(R);draw()}$("stage").after(el("p",{style:"color:var(--on);font-weight:700;margin:0"},"これは見本です。ためしに開けられるように、スタンプを 40 こ入れてあります。"),card(el("h2",{},"見本：へんてこの 12 枚"),el("div",{className:"al"},WEIRD.map(s=>el("button",{on:()=>{view=s.id;draw();scrollTo({top:0})}},H("span","",art(s)),tx(s.t))))));'
 rd = lambda p: open(p, encoding="utf-8").read()
 GF = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">'
 SW = 'if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});\nif("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});\ntry{if(sessionStorage.getItem("manabi")){const a=document.createElement("a");a.href="/manabi/";a.textContent="← まなびに もどる";a.style.cssText="display:flex;align-items:center;min-height:44px;padding:0 16px;background:#ffc94d;color:#3b2a06;font-weight:700;font-size:16px;text-decoration:none";document.body.prepend(a)}}catch(e){}'
@@ -32,13 +33,19 @@ def build(a, fonts):
     if a == "robot":
         w = [[l[2:] for l in rd("robot/stages.txt").split("\n") if l[:2] == f"{k} "] for k in range(1, 7)]; assert all(len(x) == 24 for x in w) and js.count("/*STAGES*/[]") == 1
         js = js.replace("// ---------- ロボット めいろ ----------", rd("robot/core.js") + "// ---------- ロボット めいろ ----------", 1).replace("/*STAGES*/[]", json.dumps(w, separators=(",", ":"))); m["note"] = [s.replace("{{n}}", str(sum(map(len, w)))) for s in m["note"]]
+    if a == "stamp":
+        # 絵は「どっちが すごい？」とロボットのものを使い、名前もそこから取る
+        sys.path.insert(0, "dotchi"); import items as I
+        r = rd("robot/app.js"); sc = rd("stamp/scenes.js"); ks = set(re.findall(r"A\('(\w+)'", sc)); nm = {x["i"]: I.kana(x["n"]) for x in I.load()[0] if x["i"] in ks}; assert len(nm) == len(ks), ks - set(nm)
+        bots = r[r.index("const BOT = "):r.index("\n\n// ---------- 絵")] + "\n" + r[r.index("const P0 = "):r.index("const STAR = ")]
+        js = rd("base.js") + rd("stamp/core.js") + rd("dotchi/pics.js") + bots + "const NAMES = " + json.dumps(nm, ensure_ascii=False, separators=(",", ":")) + ";\n" + sc + rd("stamp/weird.js") + rd("stamp/app.js"); m["note"] = [s.replace("{{n}}", str(sc.count("{ id: 's") + rd("stamp/weird.js").count("{ id: 'w"))) for s in m["note"]]
     head = f'<meta name="apple-mobile-web-app-title" content="{m["short"]}">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="theme-color" content="{color}">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-192.png">\n<link rel="stylesheet" href="fonts/fonts.css">'
     def make(h, sw, more=""):
         s = rd("shell.html")
         for k, v in dict(title=m["title"], head=h, css=rd(f"{a}/app.css") + rd("base.css") + rd(f"{a}/app.css").split("/*AFTER*/")[-1], topextra=m.get("topextra", ""), extra=m.get("extra", ""), note="".join(f"<p>{p}</p>\n" for p in m["note"]) + more, rule=m.get("rule", RULE), js=js, sw=sw).items():
             s = s.replace("{{" + k + "}}", v)
         assert "{{" not in s, re.findall(r"\{\{\w+", s); return s
-    os.makedirs("out", exist_ok=True); open(f"out/{a}.html", "w", encoding="utf-8").write(make((f'<meta name="claude:search" content="{m["search"]}">\n' if "search" in m else "") + GF, "", src))
+    os.makedirs("out", exist_ok=True); open(f"out/{a}.html", "w", encoding="utf-8").write(make((f'<meta name="claude:search" content="{m["search"]}">\n' if "search" in m else "") + GF, DEMO if a == "stamp" else "", src))
     page = make(head, SW); assert not re.search(r'https?://(?!www\.w3\.org)', page), a
     open(f"{a}/index.html", "w", encoding="utf-8").write(page); open(f"{a}/sw.js", "w", encoding="utf-8").write(swjs("manabi-" + a))
     ic = lambda n, s, p: dict(src=n, sizes=f"{s}x{s}", type="image/png", purpose=p)
@@ -58,6 +65,8 @@ def build(a, fonts):
     print(a, len(page), "字")
 if __name__ == "__main__":
     # 入り口。絵はほかのリポジトリの分も保存する
+    t = rd("index.html"); A, B = "/*STAMP*/\n", "/*END*/"; assert t.count(A) == 1 and t.count(B) == 1
+    open("index.html", "w", encoding="utf-8").write(t[:t.index(A) + len(A)] + rd("stamp/core.js") + t[t.index(B):])
     icons = re.findall(r'<img src="([^"]+)"', rd("index.html"))
     open("sw.js", "w", encoding="utf-8").write(swjs("manabi-top", "false", json.dumps(icons)))
     for a in [x for x in sys.argv[1:] if x[0] != "-"] or APPS: build(a, "--no-fonts" not in sys.argv)

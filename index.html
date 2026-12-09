@@ -17,12 +17,17 @@ body{margin:0;background:light-dark(#ffc94d,#2a210c);color:light-dark(#3b2a06,#f
 main{max-width:720px;margin:0 auto;padding:18px max(4vw,14px) 40px}h1{font-size:32px;margin:0 0 4px}h2{font-size:19px;margin:20px 0 8px}
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 a{display:flex;align-items:center;gap:10px;min-height:72px;padding:10px 12px;border-radius:18px;background:light-dark(#fff,#43361a);color:inherit;text-decoration:none;line-height:1.3;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bk{grid-column:1/-1;background:#e8503f;color:#fff;margin:10px 0 4px}.bk small{display:block;font-size:15px;font-weight:700}.bk b{font-size:20px}
+li{position:relative}.pg{position:absolute;left:12px;right:12px;bottom:6px;height:6px;border-radius:3px;background:light-dark(#efe6d2,#5d4d28);overflow:hidden;pointer-events:none}.pg i{display:block;height:100%;background:light-dark(#e8503f,#ff8a78)}
+.hk{position:absolute;left:26px;bottom:2px;width:38px;height:38px;border-radius:50%;background:light-dark(#fff,#43361a);pointer-events:none}.hk path{fill:none;stroke:#e2362a;stroke-width:6;stroke-linecap:round}
+.os a{box-shadow:0 4px 0 rgba(0,0,0,.15),inset 0 0 0 4px #e8503f}.os::before{content:"おすすめ 2こ";position:absolute;left:10px;top:-9px;background:#e8503f;color:#fff;font-size:12px;line-height:1.5;border-radius:8px;padding:0 8px;z-index:1}
 a img{width:46px;height:46px;border-radius:11px;flex:none}a:focus-visible{outline:3px solid currentColor}
 #off{margin:22px 0 0;font-size:15px;font-weight:500}
 </style>
 </head>
 <body><main>
 <h1>まなび</h1>
+<a class="bk" href="stamp/"><img src="stamp/icon-180.png" alt=""><span><b>スタンプちょう</b><small id="sb">あそぶと スタンプが たまるよ</small></span></a>
 <h2>いっしょに</h2><ul><li><a href="../fushigi-zukan/"><img src="../fushigi-zukan/icon-180.png" alt="">ふしぎ ずかん</a></li>
 <li><a href="dotchi/"><img src="dotchi/icon-180.png" alt="">どっちが すごい？</a></li>
 <li><a href="robot/"><img src="robot/icon-180.png" alt="">ロボット めいろ</a></li></ul>
@@ -40,6 +45,55 @@ a img{width:46px;height:46px;border-radius:11px;flex:none}a:focus-visible{outlin
 <p id="off" aria-live="polite"></p>
 </main>
 <script>
+{
+/*STAMP*/
+// ---------- スタンプの数え方（画面なし）。入り口とスタンプ帳の両方で使う ----------
+/* ほかのアプリの記録は読むだけで、書きかえない。同じドメインなので localStorage から読める
+   スタンプ: 1 つのアプリで 1 日の目標をこなすと 1 こ。「きょうの おすすめ」なら 2 こ
+   自分の記録 = { g: { 日付: { アプリ: こ数 } }, b: はじめにもらった分, r: { d: 日付, a: おすすめ }, n: いまの絵, o: 開けたます, a: [[絵, できた日]], q: 次の絵の候補, s: 音 } */
+const SB = (() => {
+  const KEY = 'manabi-stamp-v1', day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const raw = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, obj = v => v && typeof v === 'object' ? v : {};
+  const num = v => Math.max(0, Math.floor(+v) || 0), map = (o, f) => { const r = {}; for (const [d, v] of Object.entries(obj(o))) if (/^\d{4}-\d\d-\d\d$/.test(d)) r[d] = num(f(v)); return r; };
+  // 解いた数で数える。ただし、1 回目の正解が半分より少なければ、その 2 倍まで。苦手な単元でももらえて、でたらめに押すともらいにくい
+  const fair = (o, all) => Math.min(num(all), num(o) * 2), old = k => () => map(obj(raw(k)).days, v => fair(obj(v).o, num(obj(v).o) + num(obj(v).n))), arr = k => () => map(obj(raw(k)).d, v => Array.isArray(v) ? fair(v[0], v[1]) : 0), one = k => () => map(obj(raw(k)).d, v => v);
+  // [id, 入り口からの道, 名前, 1 日の目標, 数え方の単位, 日付ごとの数を読む]
+  const APPS = [
+    ['fushigi', '../fushigi-zukan/', 'ふしぎ ずかん', 10, 'まい', one('fushigi-rec-v1')], ['dotchi', 'dotchi/', 'どっちが すごい？', 10, 'もん', arr('dotchi-rec-v1')], ['robot', 'robot/', 'ロボット めいろ', 3, 'めん', one('robot-rec-v1')],
+    ['moji', '../moji-renshu/', 'もじ', 5, 'もじ', () => map(raw('kanaRen.days'), v => v)], ['tashihiki', 'tashihiki/', 'たしざん ひきざん', 10, 'もん', arr('tashihiki-rec-v1')], ['okane', 'okane/', 'おかね', 10, 'もん', arr('okane-rec-v1')], ['tokei', '../tokei-renshu/', 'とけい', 10, 'もん', old('tokei-rec-v1')],
+    ['kanji', '../kanji-renshu/', '漢字', 10, 'もん', old('kanji3-rec-v1')], ['keisan', '../keisan-renshu/', '計算', 10, 'もん', old('keisan-rec-v1')], ['bunshodai', 'bunshodai/', '文章題', 5, 'もん', arr('bunshodai-rec-v1')], ['romaji', 'romaji/', 'ローマ字', 10, 'もん', arr('romaji-rec-v1')], ['chizukigo', 'chizukigo/', '地図記号', 10, 'もん', arr('chizukigo-rec-v1')]
+  ].map(([id, href, name, need, unit, read]) => ({ id, href, name, need, unit, read }));
+  const ok = v => v && typeof v === 'object' && v.g && typeof v.g === 'object' && Array.isArray(v.o) && Array.isArray(v.a);
+  const load = () => { for (const k of [KEY, KEY + '.bak']) { const v = raw(k); if (ok(v)) return { b: 0, r: {}, n: null, q: null, s: true, ...v }; } return null; };
+  const save = S => { try { const o = localStorage.getItem(KEY), n = JSON.stringify(S); if (o === n) return; if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, n); } catch (e) {} };
+  // 日付ごとの数を持つ前から使っていた 2 つは、これまでの合計をまとめて数える
+  const before = () => { const f = obj(obj(raw('fushigi-rec-v1')).r), fd = Object.values(one('fushigi-rec-v1')()).reduce((a, b) => a + b, 0), m = obj(raw('kanaRen.rec')), md = Object.values(map(raw('kanaRen.days'), v => v)).reduce((a, b) => a + b, 0); return Math.floor(Math.max(0, Object.values(f).reduce((a, v) => a + num(Array.isArray(v) ? v[0] : 0), 0) - fd) / 10) + Math.floor(Math.max(0, Object.values(m).reduce((a, v) => a + (obj(v).t ? 1 : 0) + (obj(v).f ? 1 : 0), 0) - md) / 5); };
+  // 使っているアプリと「いっしょに」の 3 つから、いちばん長く遊んでいないものを選ぶ。1 日のあいだは変えない
+  function advise(S, D) {
+    const t = day(); if (S.r && S.r.d === t && APPS.some(a => a.id === S.r.a)) return;
+    const last = a => Object.entries(D[a.id]).filter(([d, n]) => n > 0 && d < t).map(([d]) => d).sort().pop() || '', c = APPS.filter((a, i) => i < 3 || Object.values(D[a.id]).some(n => n > 0)), y = obj(S.r).a;
+    let h = 0; for (const x of t) h = h * 31 + x.charCodeAt(0) >>> 0; const p = c.filter(a => a.id !== y || c.length < 2).sort((a, b) => last(a) < last(b) ? -1 : last(a) > last(b) ? 1 : (APPS.indexOf(a) + h) % 12 - (APPS.indexOf(b) + h) % 12); S.r = { d: t, a: p[0].id };
+  }
+  // 各アプリの記録を読み、まだ渡していないスタンプを足す。S を返す
+  function sync() {
+    const D = Object.fromEntries(APPS.map(a => { try { return [a.id, a.read()]; } catch (e) { return [a.id, {}]; } })); let S = load(); if (!S) S = { g: {}, b: before(), r: {}, n: null, o: [], a: [], q: null, s: true };
+    advise(S, D); for (const a of APPS) for (const [d, n] of Object.entries(D[a.id])) if (n >= a.need && d <= day()) { const g = S.g[d] ||= {}; g[a.id] = Math.max(num(g[a.id]), d === S.r.d && S.r.a === a.id ? 2 : 1); }
+    save(S); const t = day(); return { S, today: Object.fromEntries(APPS.map(a => [a.id, D[a.id][t] || 0])) };
+  }
+  const total = S => num(S.b) + Object.values(S.g).reduce((a, g) => a + Object.values(obj(g)).reduce((x, n) => x + num(n), 0), 0);
+  return { APPS, sync, save, total, day, KEY };
+})();
+/*END*/
+// 各アプリの、きょうの進みぐあいとスタンプを出す。うまくいかなくても、リンクはそのまま使える
+const HANA = (() => { let d = ""; const p = (k, x, y) => d += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); for (let k = 0; k <= 60; k++) { const t = k / 60 * 13.2 - 1.6, r = 2 + k / 60 * 17; p(k, 50 + r * Math.cos(t), 50 + r * Math.sin(t)); } for (let k = 0; k <= 120; k++) { const t = k / 120 * 6.283 + 1.2; p(k, 50 + 33 * Math.cos(t) + 8 * Math.cos(8 * t), 50 + 33 * Math.sin(t) + 8 * Math.sin(8 * t)); } return `<svg class="hk" viewBox="0 0 100 100" role="img" aria-label="スタンプ もらった"><path d="${d}"/></svg>`; })();
+const paint = () => { try {
+  const { S, today } = SB.sync(), g = S.g[SB.day()] || {}, n = Math.max(0, SB.total(S) - S.a.reduce((a, x) => a + x[2], 0) - S.o.length);
+  document.querySelectorAll(".pg,.hk").forEach(e => e.remove()); document.querySelectorAll(".os").forEach(e => e.classList.remove("os"));
+  for (const a of SB.APPS) { const l = document.querySelector(`li>a[href="${a.href}"]`); if (!l) continue; const li = l.parentNode; if (g[a.id]) li.insertAdjacentHTML("beforeend", HANA); else { if (S.r.a === a.id) li.classList.add("os"); if (today[a.id]) li.insertAdjacentHTML("beforeend", `<span class="pg"><i style="width:${Math.min(100, 100 * today[a.id] / a.need)}%"></i></span>`); } }
+  document.getElementById("sb").textContent = n ? `スタンプが ${n}こ あるよ！` : "あそぶと スタンプが たまるよ";
+} catch (e) {} };
+paint(); addEventListener("pageshow", e => { if (e.persisted) paint(); }); document.addEventListener("visibilitychange", () => { if (!document.hidden) paint(); });
+}
 // この入り口から開いたアプリにだけ「まなびに もどる」を出す
 try { sessionStorage.setItem("manabi", "1"); } catch (e) {}
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
