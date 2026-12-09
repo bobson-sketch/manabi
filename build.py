@@ -6,7 +6,7 @@
 """
 import json, os, re, sys, urllib.parse, urllib.request
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
-APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi"]
+APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi", "robot"]
 RULE = "1 回まちがえるとヒントを出し、2 回まちがえると答えと考え方を出します。まちがえた問題は「にがて」にたまり、2 回続けて 1 回目で正解すると消えます。記録はこの端末のブラウザにだけ残ります。"
 rd = lambda p: open(p, encoding="utf-8").read()
 GF = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">'
@@ -29,6 +29,9 @@ def items(m):
 def build(a, fonts):
     m = json.loads(rd(f"{a}/app.json")); color = m["color"]; js = rd("base.js") + rd(f"{a}/app.js"); src = ""
     if a == "dotchi": data, src = items(m); assert js.count("/*ITEMS*/[]") == 1; js = rd("dotchi/pics.js") + js.replace("/*ITEMS*/[]", data)
+    if a == "robot":
+        w = [[l[2:] for l in rd("robot/stages.txt").split("\n") if l[:2] == f"{k} "] for k in range(1, 7)]; assert all(len(x) == 24 for x in w) and js.count("/*STAGES*/[]") == 1
+        js = js.replace("// ---------- ロボット めいろ ----------", rd("robot/core.js") + "// ---------- ロボット めいろ ----------", 1).replace("/*STAGES*/[]", json.dumps(w, separators=(",", ":"))); m["note"] = [s.replace("{{n}}", str(sum(map(len, w)))) for s in m["note"]]
     head = f'<meta name="apple-mobile-web-app-title" content="{m["short"]}">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="theme-color" content="{color}">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-192.png">\n<link rel="stylesheet" href="fonts/fonts.css">'
     def make(h, sw, more=""):
         s = rd("shell.html")
