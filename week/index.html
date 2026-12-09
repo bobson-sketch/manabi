@@ -82,6 +82,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const D = [6, 5, 4, 3, 2, 1, 0].map(n => SB.day(n)), T = SB.day(), W = '日月火水木金土';
 const wd = d => W[new Date(d + 'T12:00').getDay()], sum = o => D.reduce((a, d) => a + (+((o || {})[d]) || 0), 0);
 const U = { もん: '問', まい: '枚', めん: '面', もじ: '字' }, u = a => U[a.unit] || a.unit;
+const KZ = { c: 'くり上がりを わすれる', b: 'くり下がりを まちがえる', d: '小数点の いちが ずれる', s: 'かけ算で 十のくらいの 答えを ずらさない', m: 'かけ算の くり上がりを たし わすれる', r: 'あまりが わる数より 大きい', f: '分母も たして しまう' }, kzn = z => z[0] === 'k' ? `${z.slice(1)}のだんの 九九` : KZ[z] || z;
 const KM = { y: '読み', k: '書き', o: '送りがな' }, TL = { 1: 'ちょうど', 2: 'はん', 3: '5ふん', 4: '1ぷん' };
 function look(a) {
   const R = raw(KEY[a.id] || a.id + '-rec-v1'), c = {}, o = {}; let cnt = {}; try { cnt = a.read() || {}; } catch (e) {}
@@ -95,6 +96,7 @@ function look(a) {
   else if (Array.isArray(R.weak)) { x.weak = R.weak.length; x.due = R.weak.filter(w => (w.t || '') <= T).length; x.hard = R.weak.filter(w => (w.x || 0) >= 2 && w.q).sort((p, q) => q.x - p.x).slice(0, 5).map(w => `${w.q}（${w.x}回まちがい）`); }
   else if (R.items && typeof R.items === 'object') { const w = Object.entries(R.items).filter(([, v]) => v && v.w); x.weak = w.length; x.due = w.filter(([, v]) => (v.t || '') <= T).length; x.hard = w.filter(([, v]) => (+v.n || 0) >= 2).sort((p, q) => q[1].n - p[1].n).slice(0, 5).map(([id, v]) => `${id.slice(2)}（${KM[id[0]] || ''}・${v.n}回まちがい）`); }
   if (R.nm && R.k) { const ms = [...new Set(Object.keys(R.k).map(k => k.split('/')[0]))]; for (const m of ms) { const ls = (R.nm.l || {})[m]; if (!ls || Object.keys(ls).length < 2) continue; const l = (R.l || {})[m] || Object.keys(ls)[0]; x.lv.push(`${(R.nm.m || {})[m] || m}「${ls[l] || l}」`); } }
+  if (R.mt && typeof R.mt === 'object') { const o = {}; for (const d of D) for (const [z, n] of Object.entries(R.mt[d] || {})) o[z] = (o[z] || 0) + (+n || 0); x.kz = Object.entries(o).sort((p, q) => q[1] - p[1]).map(([z, n]) => `${kzn(z)} ${n}回`); }
   if (a.id === 'tokei') { const p = raw('tokei-prefs'); if (TL[p.lv]) x.lv.push(`レベル${p.lv}「${TL[p.lv]}」`); }
   x.n = sum(c); x.ok = D.reduce((s, d) => s + (o[d] || 0), 0); x.okn = D.reduce((s, d) => s + (o[d] == null ? 0 : c[d]), 0); x.days = D.filter(d => c[d] > 0).length; x.rate = x.okn ? Math.round(x.ok / x.okn * 100) : null;
   return x;
@@ -114,6 +116,7 @@ function draw() {
   const card = x => `<div class="box ap"><h3><img src="../${x.a.href}icon-180.png" alt="">${esc(x.a.name)}</h3>
     <p>今週 <span class="num">${x.days}日・${x.n}${u(x.a)}</span>${x.rate != null ? `・1回目で正解 <span class="${x.okn >= 20 && x.rate < 60 ? 'bad' : 'num'}">${x.rate}%</span>` : ''}${x.gd ? `・<span class="nw">🥇 ${x.gd}日</span>` : ''}</p>
     ${x.weak != null ? `<p>にがて <span class="num">${x.weak}問</span>（ふくしゅうの日が来たもの ${x.due}問）${x.kf ? `・今週やっつけた <span class="num">${x.kf}問</span>` : ''}</p>` : ''}
+    ${x.kz && x.kz.length ? `<p>まちがいの くせ: ${x.kz.map(esc).join('、')}</p>` : ''}
     ${x.lv.length ? `<p>いまの段階: ${x.lv.map(esc).join('、')}</p>` : ''}
     ${x.hard.length ? `<details><summary>なかなか消えない にがて</summary><ul>${x.hard.map(h => `<li>${esc(h)}</li>`).join('')}</ul></details>` : ''}</div>`;
   document.getElementById('out').innerHTML = !act.length ? '<div class="box"><p>この 7 日間に、この端末で遊んだ記録は ありません。</p></div>' :
