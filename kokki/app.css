@@ -1,0 +1,18 @@
+/* VOICE: せかいを まわる 旅の なかま。  IDEA: 旗を 集めて、ずかんを うめる。  PICTURE: 万国旗が ならぶ 運動会の 空。
+   COLOUR and TYPE: ラズベリー色の 地、生成りの 紙、金の わく。  LAYOUT: 問い、大きな 旗、選択肢、こっき ずかん。 */
+:root{--bg:light-dark(#b8336a,#2e0f1d);--paper:light-dark(#fffaf3,#43182b);--ink:light-dark(#3a1324,#fdeef4);--on:light-dark(#fff,#f5d2e1);--soft:light-dark(#7a5363,#d5a9bb);--line:light-dark(#ecd2dc,#6d3550);--card:light-dark(#fbeaf1,#56213a);--chip:light-dark(#f6d9e5,#642a45);--go:light-dark(#3a1324,#ffd35c);--got:light-dark(#fff,#2e0f1d);--gold:#e8b400}
+/*AFTER*/
+.fl{display:inline-block;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.fq{display:block;text-align:center;font-size:clamp(112px,38vw,184px);margin:-6px 0 8px}
+.op .fo{font-size:clamp(62px,19vw,92px)}.ops .op:has(.fo){padding:4px 0}
+.kc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:10px 14px;margin:6px 0 0;text-align:left}
+.kc .fm{font-size:64px}.kc .tx{grid-column:1/-1;margin:0}.kc h3{margin:0;font-size:22px;font-weight:900;line-height:1.4}.kc p{margin:0 0 2px;line-height:1.7}.kc .z{font-size:14px;font-weight:700;color:var(--soft)}
+.fl.off{filter:grayscale(1);opacity:.45}
+.cmp{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:4px 0 6px}.cmp div{text-align:center;line-height:1.3;border-radius:12px;padding:2px 6px}.cmp .fs{font-size:52px}.cmp small{display:block;font-size:13px;font-weight:700}.cmp .me{background:var(--chip)}
+.zk h2{margin:0 0 4px;font-size:19px;font-weight:900}.zk .lg{margin:0 0 8px;font-size:14px;color:var(--soft);font-weight:700}
+.zk details{border-top:2px solid var(--line);padding:6px 0}.zk summary{font-weight:900;font-size:17px;cursor:pointer;padding:4px 0}
+.zg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:6px 0 4px}
+.zg button{font-size:34px;line-height:1;padding:6px 0;border-radius:12px;background:var(--card);border:3px solid transparent;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.zg button:not(.g1):not(.g3){filter:grayscale(1);opacity:.4}.zg .g3{border-color:var(--gold)}.zg .on{background:var(--chip);border-color:var(--ink)}
+.zg .nu{animation:pop .5s ease-out 2}@keyframes pop{50%{transform:scale(1.25)}}
+.zk .kc{margin:0 0 8px}

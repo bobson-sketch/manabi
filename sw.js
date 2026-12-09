@@ -1,5 +1,5 @@
 // オンラインで 1 回開けば、電波がなくても使えるようにする。つながるときは常に最新を取る
-const CACHE = "manabi-top", MORE = ["stamp/icon-180.png", "../fushigi-zukan/icon-180.png", "dotchi/icon-180.png", "robot/icon-180.png", "kotoba/icon-180.png", "../moji-renshu/icon-180.png", "tashihiki/icon-180.png", "okane/icon-180.png", "../tokei-renshu/icon-180.png", "../kanji-renshu/icon-180.png", "../keisan-renshu/icon-180.png", "bunshodai/icon-180.png", "romaji/icon-180.png", "chizukigo/icon-180.png", "jikan/icon-180.png", "todofuken/icon-180.png"];
+const CACHE = "manabi-top", MORE = ["stamp/icon-180.png", "../fushigi-zukan/icon-180.png", "dotchi/icon-180.png", "robot/icon-180.png", "kotoba/icon-180.png", "kokki/icon-180.png", "../moji-renshu/icon-180.png", "tashihiki/icon-180.png", "okane/icon-180.png", "../tokei-renshu/icon-180.png", "../kanji-renshu/icon-180.png", "../keisan-renshu/icon-180.png", "bunshodai/icon-180.png", "romaji/icon-180.png", "chizukigo/icon-180.png", "jikan/icon-180.png", "todofuken/icon-180.png"];
 const at = p => new URL(p, self.location).href;
 // 要るファイルをそろえる。all が真なら全部取り直し、偽なら足りない分だけ取る。ページとフォントがそろわなければ失敗にする
 async function save(all) {
