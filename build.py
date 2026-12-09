@@ -61,7 +61,8 @@ def build(a, fonts):
             s = s.replace("{{" + k + "}}", v)
         assert "{{" not in s, re.findall(r"\{\{\w+", s); return s
     os.makedirs("out", exist_ok=True); open(f"out/{a}.html", "w", encoding="utf-8").write(make((f'<meta name="claude:search" content="{m["search"]}">\n' if "search" in m else "") + GF, DEMO if a == "stamp" else "", src))
-    page = make(head, SW); assert not re.search(r'https?://(?!www\.w3\.org)', page), a
+    # 子ども用にだけ、アプリの中で スタンプを知らせる帯を付ける（スタンプちょう自身は除く）
+    page = make(head, SW + ("" if a == "stamp" else "\n{\n" + rd("stamp/core.js") + rd("stamp/hint.js") + "}")); assert not re.search(r'https?://(?!www\.w3\.org)', page), a
     open(f"{a}/index.html", "w", encoding="utf-8").write(page); open(f"{a}/sw.js", "w", encoding="utf-8").write(swjs("manabi-" + a))
     ic = lambda n, s, p: dict(src=n, sizes=f"{s}x{s}", type="image/png", purpose=p)
     json.dump(dict(name=m["title"], short_name=m["short"], id="./", lang="ja", start_url="./", scope="./", display="standalone", background_color=color, theme_color=color, icons=[ic("icon-192.png", 192, "any"), ic("icon-512.png", 512, "any"), ic("icon-maskable-192.png", 192, "maskable"), ic("icon-maskable-512.png", 512, "maskable")]), open(f"{a}/manifest.webmanifest", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

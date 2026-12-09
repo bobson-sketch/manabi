@@ -20,8 +20,9 @@ a{display:flex;align-items:center;gap:10px;min-height:72px;padding:10px 12px;bor
 .bk{grid-column:1/-1;background:#e8503f;color:#fff;margin:10px 0 4px}.bk small{display:block;font-size:15px;font-weight:700}.bk b{font-size:20px}
 li{position:relative}.pg{position:absolute;left:12px;right:12px;bottom:6px;height:6px;border-radius:3px;background:light-dark(#efe6d2,#5d4d28);overflow:hidden;pointer-events:none}.pg i{display:block;height:100%;background:light-dark(#e8503f,#ff8a78)}
 .hk{position:absolute;left:26px;bottom:2px;width:38px;height:38px;border-radius:50%;background:light-dark(#fff,#43361a);pointer-events:none}.hk path{fill:none;stroke:#e2362a;stroke-width:6;stroke-linecap:round}
-.os a{box-shadow:0 4px 0 rgba(0,0,0,.15),inset 0 0 0 4px #e8503f}.os::before{content:"おすすめ 2こ";position:absolute;left:10px;top:-9px;background:#e8503f;color:#fff;font-size:12px;line-height:1.5;border-radius:8px;padding:0 8px;z-index:1}
+.os a{box-shadow:0 4px 0 rgba(0,0,0,.15),inset 0 0 0 4px #e8503f}.os::before{content:"おすすめ スタンプ2こ";white-space:nowrap;position:absolute;left:10px;top:-9px;background:#e8503f;color:#fff;font-size:12px;line-height:1.5;border-radius:8px;padding:0 8px;z-index:1}
 a img{width:46px;height:46px;border-radius:11px;flex:none}a:focus-visible{outline:3px solid currentColor}
+.pt{position:absolute;right:10px;bottom:-9px;background:light-dark(#fff,#43361a);color:light-dark(#c2331f,#ff9d8c);border:2px solid currentColor;font-size:12px;line-height:1.4;border-radius:8px;padding:0 7px;z-index:1;pointer-events:none}
 #off{margin:22px 0 0;font-size:15px;font-weight:500}
 </style>
 </head>
@@ -94,8 +95,8 @@ const SB = (() => {
 const HANA = (() => { let d = ""; const p = (k, x, y) => d += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); for (let k = 0; k <= 60; k++) { const t = k / 60 * 13.2 - 1.6, r = 2 + k / 60 * 17; p(k, 50 + r * Math.cos(t), 50 + r * Math.sin(t)); } for (let k = 0; k <= 120; k++) { const t = k / 120 * 6.283 + 1.2; p(k, 50 + 33 * Math.cos(t) + 8 * Math.cos(8 * t), 50 + 33 * Math.sin(t) + 8 * Math.sin(8 * t)); } return `<svg class="hk" viewBox="0 0 100 100" role="img" aria-label="スタンプ もらった"><path d="${d}"/></svg>`; })();
 const paint = () => { try {
   const { S, today } = SB.sync(), g = S.g[SB.day()] || {}, n = Math.max(0, SB.total(S) - S.a.reduce((a, x) => a + x[2], 0) - S.o.length);
-  document.querySelectorAll(".pg,.hk").forEach(e => e.remove()); document.querySelectorAll(".os").forEach(e => e.classList.remove("os"));
-  for (const a of SB.APPS) { const l = document.querySelector(`li>a[href="${a.href}"]`); if (!l) continue; const li = l.parentNode; if (g[a.id]) li.insertAdjacentHTML("beforeend", HANA); else { if (S.r.a === a.id) li.classList.add("os"); if (today[a.id]) li.insertAdjacentHTML("beforeend", `<span class="pg"><i style="width:${Math.min(100, 100 * today[a.id] / a.need)}%"></i></span>`); } }
+  document.querySelectorAll(".pg,.hk,.pt").forEach(e => e.remove()); document.querySelectorAll(".os").forEach(e => e.classList.remove("os"));
+  for (const a of SB.APPS) { const l = document.querySelector(`li>a[href="${a.href}"]`); if (!l) continue; const li = l.parentNode; if (g[a.id]) li.insertAdjacentHTML("beforeend", HANA); else { if (S.r.a === a.id) li.classList.add("os"); if (today[a.id]) li.insertAdjacentHTML("beforeend", `<span class="pg"><i style="width:${Math.min(100, 100 * today[a.id] / a.need)}%"></i></span><span class="pt">あと ${a.need - today[a.id]}${a.unit}</span>`); } }
   document.getElementById("sb").textContent = n ? `スタンプが ${n}こ あるよ！` : "あそぶと スタンプが たまるよ";
 } catch (e) {} };
 paint(); addEventListener("pageshow", e => { if (e.persisted) paint(); }); document.addEventListener("visibilitychange", () => { if (!document.hidden) paint(); });

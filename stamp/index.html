@@ -32,6 +32,7 @@ main *{word-break:keep-all;overflow-wrap:anywhere}
 .hk path{fill:none;stroke:#e2362a;stroke-width:5;stroke-linecap:round}
 .td{display:flex;flex-wrap:wrap;gap:7px}.td span{background:var(--card);border-radius:12px;padding:6px 10px;font-weight:700;font-size:15px;line-height:1.3}
 @media(min-width:620px){.al{grid-template-columns:repeat(4,minmax(0,1fr))}.cal div{aspect-ratio:1.5}}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:8px}.how .hw{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:14px;background:var(--card);color:inherit;font:inherit;font-weight:700;font-size:17px;line-height:1.35;padding:10px 12px;cursor:pointer}.how small{display:block;font-size:13px;font-weight:700;opacity:.75;margin-top:2px}.how .hi{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:30px}.how .hi svg{width:44px;height:44px;background:#fff;border-radius:50%}.how .hb{flex:none;width:76px;text-align:center;border-radius:9px;color:#fff;font-size:14px;line-height:1.6}.hb.os{background:#e8503f}.hb.rv{background:#2f7de1}.hb.up{background:#2fa84f}
 :root{color-scheme:light dark;--ok:light-dark(#087a4c,#6fdca6);--ng:light-dark(#b4372b,#ff9d8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -106,6 +107,7 @@ main *{word-break:keep-all;overflow-wrap:anywhere}
 .hk path{fill:none;stroke:#e2362a;stroke-width:5;stroke-linecap:round}
 .td{display:flex;flex-wrap:wrap;gap:7px}.td span{background:var(--card);border-radius:12px;padding:6px 10px;font-weight:700;font-size:15px;line-height:1.3}
 @media(min-width:620px){.al{grid-template-columns:repeat(4,minmax(0,1fr))}.cal div{aspect-ratio:1.5}}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:8px}.how .hw{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:14px;background:var(--card);color:inherit;font:inherit;font-weight:700;font-size:17px;line-height:1.35;padding:10px 12px;cursor:pointer}.how small{display:block;font-size:13px;font-weight:700;opacity:.75;margin-top:2px}.how .hi{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:30px}.how .hi svg{width:44px;height:44px;background:#fff;border-radius:50%}.how .hb{flex:none;width:76px;text-align:center;border-radius:9px;color:#fff;font-size:14px;line-height:1.6}.hb.os{background:#e8503f}.hb.rv{background:#2f7de1}.hb.up{background:#2fa84f}
 
 </style>
 </head>
@@ -684,13 +686,24 @@ function show(s) {
   const out = el('p', { className: 'nm', ariaLive: 'polite' }, 'おすと うごくよ'), box = el('div', { className: 'pic' }, H('div', '', art(s)).firstChild); live(box, s, out);
   return el('div', { className: 'cd' }, el('p', { className: 'ttl' }, tx(s.t)), box, out, el('button', { className: 'bt go', on: () => { view = null; draw(); } }, 'もどる'));
 }
+// スタンプの もらいかたと、もんだいの しくみ。子どもが読めるように かなで書き、おすと 読みあげる
+const HOW = [
+  [H('span', 'hi', HANA), 'どの アプリでも、10もん やると スタンプ 1こ', 'もじは 5もじ、ロボットは 3めん、ぶんしょうだいは 5もん'],
+  [el('span', { className: 'hb os' }, 'おすすめ'), '「おすすめ」の アプリは 2こ', 'まなびの いりぐちで、あかい しるしが ついているよ。まいにち かわるよ'],
+  [el('span', { className: 'hi' }, '🥇'), 'ていねいに やると、きんの ハンコで ＋1こ', '10もんの うち 8もんを 1かいめで せいかい。ロボットは こたえを みないで 3つ ゴール'],
+  [el('span', { className: 'hb rv' }, 'ふくしゅう'), 'まちがえた もんだいは、つぎの ひに また でるよ', '2かい つづけて できたら おわり'],
+  [el('span', { className: 'hb up' }, 'すすむ'), '2かい つづけて よく できると、つぎの だんかいへ', 'むずかしかったら ひとつ まえに もどるよ']
+];
+function how() {
+  return card(el('h2', {}, 'スタンプの もらいかた'), el('ul', { className: 'how' }, HOW.map(([i, a, b]) => el('li', {}, el('button', { className: 'hw', ariaLabel: a + '。' + b, on: () => talk(a + '。' + b) }, i, el('span', {}, a, el('small', {}, b)))))));
+}
 function diary() { // 4 週間のこよみ。もらった数を出す
   const t = new Date(), off = 21 + t.getDay(), c = []; for (let i = off; i > off - 28; i--) { const d = new Date(t); d.setDate(d.getDate() - i); const k = SB.day(i), n = Object.values(R.g[k] || {}).reduce((a, b) => a + b, 0); c.push(i < 0 ? el('div', { style: 'opacity:.35' }, d.getDate()) : el('div', { className: i ? '' : 't', ariaLabel: `${d.getMonth() + 1}がつ ${d.getDate()}にち スタンプ ${n}こ`, innerHTML: n ? `${HANA}<u>${n}</u>` : String(d.getDate()) })); }
   const g = Object.entries(R.g[SB.day()] || {}), a = SB.APPS.find(x => x.id === R.r.a), got = a && (R.g[SB.day()] || {})[a.id];
-  return card(el('h2', {}, 'きょうの スタンプ'), el('div', { className: 'td' }, g.length ? g.map(([i, n]) => el('span', {}, `${(R.k || {})[SB.day()]?.[i] ? '🥇' : ''}${yomi(i)} ${n}こ`)) : el('span', {}, 'まだ ないよ')), el('p', { style: 'font-size:14px;margin:8px 0 0' }, '10もんの うち 8もん いじょうを 1かいめで せいかいすると、きんの ハンコで 1こ おまけ（1にち 1かい）。ロボットは、こたえを みないで ていねいに 3つ ゴールすると もらえるよ。'), a && !got ? el('p', { style: 'font-weight:700;margin:10px 0 0' }, `きょうの おすすめは「${yomi(a.id)}」。${a.need}${a.unit}で 2こ もらえるよ。`) : null, el('h2', { style: 'margin-top:16px' }, 'こよみ'), el('div', { className: 'cal' }, [...'にげかすもきど'].map(x => el('b', {}, x)), c));
+  return card(el('h2', {}, 'きょうの スタンプ'), el('div', { className: 'td' }, g.length ? g.map(([i, n]) => el('span', {}, `${(R.k || {})[SB.day()]?.[i] ? '🥇' : ''}${yomi(i)} ${n}こ`)) : el('span', {}, 'まだ ないよ')), a && !got ? el('p', { style: 'font-weight:700;margin:10px 0 0' }, `きょうの おすすめは「${yomi(a.id)}」。${a.need}${a.unit}で 2こ もらえるよ。`) : null, el('h2', { style: 'margin-top:16px' }, 'こよみ'), el('div', { className: 'cal' }, [...'にげかすもきど'].map(x => el('b', {}, x)), c));
 }
 const YOMI = { kanji: 'かんじ', keisan: 'けいさん', bunshodai: 'ぶんしょうだい', romaji: 'ローマじ', chizukigo: 'ちずきごう', todofuken: 'とどうふけん' }, yomi = i => YOMI[i] || SB.APPS.find(a => a.id === i)?.name || i;
-function draw() { $('stage').replaceChildren(...(view ? [show(BYS[view])] : [now(), album(), diary()])); $('snd').setAttribute('aria-pressed', !!R.s); }
+function draw() { $('stage').replaceChildren(...(view ? [show(BYS[view])] : [now(), how(), album(), diary()])); $('snd').setAttribute('aria-pressed', !!R.s); }
 $('modes').hidden = $('lv').hidden = $('rec').hidden = true;
 $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };
 let sure = 0; $('del').textContent = 'えと アルバムを けす'; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'えと アルバムを けす'; }, 5000); return; } R.n = null; R.o = []; R.a = []; R.q = null; save(); sure = 0; b.textContent = 'けしました'; view = null; draw(); };
