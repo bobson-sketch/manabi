@@ -119,7 +119,7 @@ function handInput(w, l) {
 // ---------- 出題 ----------
 const near = (w, l) => { const s = SET[l].filter(x => x !== w && roma(x) !== roma(w)); const r = roma(w), sc = x => { const y = roma(x); return (y[0] === r[0]) + (y.at(-1) === r.at(-1)) + (y.length === r.length) + Math.random(); }; return s.sort((a, b) => sc(b) - sc(a)).slice(0, 3); };
 const mk = l => ({ w: one(SET[l]) });
-start({ key: 'romaji-rec-v1', kana: false, modes: [
+start({ key: 'romaji-rec-v1', kana: false, step: ['read', 'make', 'type', 'hand'], modes: [
   { id: 'read', t: 'よむ', levels: LV, make: mk, build: ({ w }, l) => ({ say: 'なんと よむかな？', view: [P('なんと 読[よ]む？', 'q'), el('div', { className: 'big' }, Math.random() < .4 && l > 'd' ? macron(spell(w, l)) : spell(w, l))], input: d => choice([{ t: w, ok: 1 }, ...near(w, l).map(t => ({ t }))], d, true), hint: () => '前[まえ]から すこしずつ 声[こえ]に 出[だ]して 読[よ]んで みよう。', ans: [el('p', { className: 'tin' }, `${w} = ${spell(w, l)}`), rule(w, l)] }) },
   { id: 'make', t: 'つくる', levels: LV, make: mk, build: ({ w }, l) => ({ say: w, view: [P('ローマ字[じ]で 書[か]くと？', 'q'), sta(w, l)], input: spellInput(w, l), hint: spellHint(w, l), ans: answer(w, l) }) },
   { id: 'type', t: 'キーボード', levels: LV, make: mk, build: ({ w }, l) => ({ say: w, view: [P('キーボードで 打[う]って みよう', 'q')], input: typeInput(w), hint: () => '黄色[きいろ]い キーを おして みよう。「ん」は n を 2回[かい] 打[う]つよ。', ans: [el('p', { className: 'tin' }, `${w} → ${typed(w)}`), /ん/.test(w) ? P('書[か]く ときは n 1つ、打[う]つ ときは nn。') : null] }) },

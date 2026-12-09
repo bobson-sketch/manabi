@@ -129,7 +129,7 @@ const nz = q => NZ.find(x => x[1] === q) || NZ[0];
 const deal = l => { deck = shuffle(NZ.filter(x => x[0] === l)).sort((a, b) => (R.z[a[1]] || 0) - (R.z[b[1]] || 0)).map(x => x[1]); };
 function nazo({ q }) { const x = nz(q), h = host(x[1]), n = x[2].replace(/ /g, ''); return { say: x[1], view: [h.view], input: h.play(d => texts(x[2], x.slice(3, 5), (ok, w) => { if (ok) R.z[q] = (R.z[q] || 0) + 1; d(ok, w); })), hint: w => `「${w}」じゃ ないよ。こたえは ${n.length}もじで、「${n[0]}」から はじまるよ。`, ans: [P(`こたえは「${x[2]}」。${x[5]}`)] }; }
 
-start({ key: 'kotoba-rec-v1', kana: true, modes: [
+start({ key: 'kotoba-rec-v1', kana: true, step: ['nazo', 'siri', 'nara', 'ango', 'saka', 'naka'], modes: [
   { id: 'nazo', t: 'なぞなぞ', levels: LV, begin: deal, make: l => { if (!deck.length) deal(l); return { q: deck.shift() }; }, build: nazo },
   { id: 'siri', t: 'しりとり', levels: LV, make: maze, build: siri },
   { id: 'nara', t: 'ならべかえ', levels: LV, make: l => { const w = one(NARA[l]); return { w, o: mix(w) }; }, build: nara },

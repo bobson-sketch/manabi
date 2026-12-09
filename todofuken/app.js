@@ -49,7 +49,7 @@ const CL = [{ id: 'z', t: 'ぜんぶ' }, { id: 'R', t: '郷土料理' }, { id: '
 // 県名とちがう名前の県庁所在地
 const DIF = ALL.filter(i => i !== 13 && SN(i).slice(0, -1) !== plain(CAP(i)).slice(0, -1) && SN(i) !== '北海道' || i === 1);
 const TRIP = [{ id: 'a', t: 'ちかい' }, { id: 'b', t: 'ふつう' }, { id: 'c', t: 'とおい' }], STEP = { a: [2, 3], b: [4, 6], c: [7, 20] };
-start({ key: 'todofuken-rec-v1', kana: false, modes: [
+start({ key: 'todofuken-rec-v1', kana: false, step: ['trip'], modes: [
   { id: 'map', t: 'ちず', levels: LV, make: l => ({ i: one(of(l)) }), build: ({ i }) => { let s; const r = rgOf(i); return { say: `${NM(i)}は、どこかな？`, view: [P(`「${NM(i)}」は どこ？ 地図[ちず]を おして こたえよう。`, 'q')], input: win(i, d => { let end = false; const out = el('div', {}, s = japan({ show: r, dim: 1, tap: k => { if (end) return; if (k !== i) paint(s, k, 'ng'); d(k === i, k); } })); return { el: out, lock: () => { end = true; out.replaceChildren(s = japan({ show: r, dim: 1, cls: { [i]: 'ok' }, tag: r })); } }; }), hint: k => `そこは ${NM(k)}。${NM(i)}は、${where(i)}`, ans: [fact(i)] }; } },
   { id: 'name', t: 'なまえ', levels: LV, make: l => ({ i: one(of(l)) }), build: ({ i }) => ({ say: '色のついたところは、どこかな？', view: [P('色[いろ]の ついた ところは、どこ？', 'q'), japan({ show: rgOf(i), dim: 1, cls: { [i]: 'hi' } })], input: win(i, d => names(i, others(i, rgOf(i)), d)), hint: () => where(i), ans: [fact(i)] }) },
   { id: 'shape', t: 'かたち', levels: LV, make: l => ({ i: one(of(l)) }), build: ({ i }, l) => ({ say: 'この形は、どこかな？', view: [P('この 形[かたち]は、どこ？', 'q'), shape(i)], input: win(i, d => names(i, others(i, l === 'z' ? ALL : of(l)), d)), hint: () => where(i), ans: [japan({ show: rgOf(i), dim: 1, cls: { [i]: 'ok' }, tag: [i] }), fact(i)] }) },

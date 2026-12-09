@@ -133,7 +133,7 @@ function qu({ k, x }) {
     hint: () => `1${big}は 60${small}だよ。`, ans: [P(k === 'hm' || k === 'ms' ? `60×${HH(x)}＝${60 * HH(x)}、${60 * HH(x)}＋${MM(x)}で ${S}。` : `${x}の 中[なか]に 60は ${HH(x)}こ。のこりは ${MM(x)}${small}。だから ${A}。`)] };
 }
 
-start({ key: 'jikan-rec-v1', kana: false, modes: [
+start({ key: 'jikan-rec-v1', kana: false, step: ['ato', 'mae', 'kan', 'bun'], modes: [
   { id: 'ato', t: '〇分後', levels: LV3, make: l => span(l, false), build: qa },
   { id: 'mae', t: '〇分前', levels: LV3, make: l => span(l, true), build: qb },
   { id: 'kan', t: 'かかった時間', levels: LV3, make: l => span(l, false), build: qk },

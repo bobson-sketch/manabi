@@ -56,7 +56,7 @@ function mkMap(l) {
   const free = shuffle(g.map((v, i) => v < 0 ? i : -1).filter(i => i >= 0)); for (let i = 0; i < 3; i++) g[free[i]] = sy[k++];
   return { g, at: y * 5 + x, d: one(ds) };
 }
-start({ key: 'chizukigo-rec-v1', kana: false, modes: [
+start({ key: 'chizukigo-rec-v1', kana: false, step: ['map'], modes: [
   { id: 'name', t: '名前', levels: LV, make: l => ({ i: one(of(l)) }), build: ({ i }, l) => ({ say: 'この記号は、なにかな？', view: [P('この 記号[きごう]は 何[なに]？', 'q'), el('div', { className: 'one' }, sg(i))], input: d => choice([{ t: S[i][1], ok: 1 }, ...others(i, l).map(x => ({ t: S[x][1] }))], d, true), hint: () => S[i][4] ? `${S[i][4]}だよ。` : `${[...plain(S[i][1])].length}文字[もじ]の 名前[なまえ]だよ。`, ans: info(i) }) },
   { id: 'sign', t: '記号', levels: LV, make: l => ({ i: one(of(l)) }), build: ({ i }, l) => ({ say: S[i][1] + 'の記号は、どれかな？', view: [P(`「${S[i][1]}」の 記号[きごう]は どれ？`, 'q')], input: d => choice([i, ...others(i, l)].map(x => ({ ok: x === i, label: '記号', node: () => sg(x, 60) })), d, true), hint: () => S[i][4] ? `${S[i][4]}を さがそう。` : 'よく にた 記号[きごう]に 気[き]をつけよう。', ans: info(i) }) },
   { id: 'from', t: '由来', levels: LV, make: l => ({ i: one(of(l, s => s[4])) }), build: ({ i }, l) => ({ say: S[i][4] + 'から生まれた記号は、どれかな？', view: [P(`${S[i][4]}。何[なに]の 記号[きごう]？`, 'q')], input: d => choice([i, ...others(i, l, s => s[4])].map(x => ({ ok: x === i, t: S[x][1] })), d, true), hint: () => `${S[i][3]}を 表[あらわ]す 記号[きごう]だよ。`, ans: info(i) }) },

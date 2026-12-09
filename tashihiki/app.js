@@ -14,7 +14,7 @@ function addF(a, b) { // 右の 青を おすと、左の 箱の あいた と�
 function subF(a) { const s = a > 10 ? [fill(10, 'r'), fill(a - 10, 'r')] : [fill(a, 'r')]; return frames(s, (i, j) => s[i][j] = s[i][j] === 'r' ? 'g' : 'r'); }
 const eq = t => el('div', { className: 'big' }, t), N = (n, d) => number(n, d, '', 2);
 const pick = (f, ok) => { for (;;) { const p = f(); if (ok(p)) return p; } };
-start({ key: 'tashihiki-rec-v1', kana: true, modes: [
+start({ key: 'tashihiki-rec-v1', kana: true, step: ['ten', 'add', 'sub'], modes: [
   { id: 'ten', t: 'あと いくつ', levels: [{ id: 'a', t: '5を つくる' }, { id: 'b', t: '10を つくる' }], make: l => ({ a: rnd(l === 'a' ? 0 : 1, l === 'a' ? 5 : 9) }), build: ({ a }, l) => { const t = l === 'a' ? 5 : 10; return { say: `${a}は、あと いくつで ${t}かな？`, view: [P(`${a}は あと いくつで ${t}？`, 'q'), frames([fill(a, 'r', t)])], input: d => N(t - a, d), hint: () => 'はこの あいて いる ところを かぞえて みよう。', ans: [P(`${a} と ${t - a} で ${t}。`)] }; } },
   { id: 'add', t: 'たしざん', levels: [{ id: 'a', t: '10まで' }, { id: 'b', t: '20まで' }, { id: 'c', t: 'くりあがり' }],
     make: l => l === 'a' ? pick(() => ({ a: rnd(0, 9), b: rnd(0, 9) }), p => p.a + p.b <= 10 && p.a + p.b > 0 && (p.a && p.b || Math.random() < .25)) : l === 'b' ? pick(() => ({ a: rnd(10, 18), b: rnd(1, 9) }), p => p.a % 10 + p.b < 10) : pick(() => ({ a: rnd(2, 9), b: rnd(2, 9) }), p => p.a + p.b > 10),

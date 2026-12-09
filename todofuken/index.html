@@ -84,6 +84,7 @@ main{padding-top:10px;padding-bottom:16px;display:grid;gap:10px;grid-template-co
 .held{pointer-events:none;opacity:.55;transition:opacity .2s}.fb .tm{display:block;height:5px;width:100%;border-radius:3px;background:var(--ng);opacity:.45;margin:6px 0 2px;animation:tm linear forwards}@keyframes tm{to{width:0}}
 .dots i.r{border-style:dashed}.re{display:inline-block;margin:0 0 8px;padding:2px 12px;border-radius:99px;background:var(--ng);color:#fff;font-weight:900;font-size:15px}
 .gold{margin:6px auto 10px;padding:8px 14px;border-radius:16px;background:light-dark(#fff3c4,#4a3a08);border:3px solid #e8b400;max-width:420px}.gold b{display:block;font-size:22px;font-weight:900}.gold p{margin:2px 0}.center .sm{font-size:14px;color:var(--soft)}
+.re.rv{background:#2f7de1}.step{margin:6px auto 10px;padding:10px 14px;border-radius:16px;background:light-dark(#e8f1ff,#14304f);border:3px solid #2f7de1;max-width:420px}.step.up{background:light-dark(#e6f7ea,#123d22);border-color:#2fa84f}.step b{display:block;font-size:20px;font-weight:900}.step p{margin:4px 0 8px}.step .bt{width:100%}
 
 .jm{display:block;width:100%;max-height:43svh;border-radius:18px;background:var(--sea);margin:0 0 12px;touch-action:manipulation}.jm path{fill:var(--land);stroke:var(--edge);stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-width:1.3}.jm .off{opacity:.45}.jm.tap path:not(.off){cursor:pointer}
 .jm .hi{fill:var(--hit)}.jm .ok{fill:#35b36b}.jm .ng{fill:#e26b5e}.jm .via{fill:#ffd35c}.jm .goal{fill:#e2362a}.jm .now{fill:var(--hit)}.jm .nb{fill:light-dark(#d9f0c4,#7fa06a)}
@@ -178,7 +179,7 @@ function number(ans, done, unit = '', max = 4) {
 /* A = { key, kana, modes: [{ id, t, levels: [{ id, t }], make(level) → p, build(p, level) → 問題 }], note }
    問題 = { say, view: [部品], input(done) → { el, lock }, hint(why), ans: [部品] }。p は JSON にできる値だけ（にがてに残すため） */
 function start(A) {
-  KANA = A.kana; const KEY = A.key; R = { s: true, d: {}, k: {}, n: [], m: A.modes[0].id, l: {}, gd: {} };
+  KANA = A.kana; const KEY = A.key; R = { s: true, d: {}, k: {}, n: [], m: A.modes[0].id, l: {}, gd: {}, h: {} };
   const good = v => v && v.d && v.k && Array.isArray(v.n);
   try { for (const k of [KEY, KEY + '.bak']) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (good(v)) { R = { ...R, ...v }; break; } } } catch (e) {}
   const save = () => { try { const o = localStorage.getItem(KEY); if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, JSON.stringify(R)); } catch (e) {} };
@@ -187,11 +188,16 @@ function start(A) {
   const lvOf = m => (m.levels.find(l => l.id === R.l[m.id]) || m.levels[0]).id;
   const alive = x => { const m = mode(x.m); return m && m.levels.some(l => l.id === x.l); };
   function round() {
-    let qs = [];
+    let qs = [], rv = [];
     if (R.m === 'nigate') { R.n = R.n.filter(alive); qs = shuffle(R.n).slice(0, 10).map(x => ({ ...x })); }
-    else { const m = mode(R.m), l = lvOf(m), seen = new Set(); if (m.begin) m.begin(l); for (let t = 0; qs.length < 10 && t < 400; t++) { const p = m.make(l), s = JSON.stringify(p); if (seen.has(s)) continue; // 種類が 10 に足りない段階では、重ねずに短い回にする
-      seen.add(s); qs.push({ m: m.id, l, p }); } }
-    rd = { qs, i: 0, res: [], fix: 0, n: qs.length }; ask();
+    else { const m = mode(R.m), l = lvOf(m), seen = new Set(); if (m.begin) m.begin(l);
+      // 5. 忘れかけたころに もう一度: 前の日までに まちがえて、きょうが「つぎに出す日」（R.n[].t）に なった問題を 3 問まで まぜる。同じ遊び方のものを先に
+      const due = R.n.filter(x => alive(x) && (x.t || '') <= day()); rv = [...shuffle(due.filter(x => x.m === m.id)), ...shuffle(due.filter(x => x.m !== m.id))].slice(0, 3).map(x => ({ m: x.m, l: x.l, p: x.p, rv: 1 }));
+      for (const x of rv) if (x.m === m.id) seen.add(JSON.stringify(x.p));
+      for (let t = 0; qs.length < 10 - rv.length && t < 400; t++) { const p = m.make(l), s = JSON.stringify(p); if (seen.has(s)) continue; // 種類が 10 に足りない段階では、重ねずに短い回にする
+      seen.add(s); qs.push({ m: m.id, l, p }); }
+      for (const x of rv) qs.splice(rnd(0, qs.length), 0, x); }
+    rd = { qs, i: 0, res: [], fix: 0, n: qs.length, lv: R.m === 'nigate' ? null : lvOf(mode(R.m)) }; ask();
   }
   function ask() { miss = 0; over = false; cur = rd.qs[rd.i]; draw(); if (cur) say(cur.q.say); }
   function done(ok, why) {
@@ -207,14 +213,22 @@ function start(A) {
     const d = R.d[day()] = R.d[day()] || [0, 0]; d[1]++; if (first) d[0]++;
     const kk = cur.m + '/' + cur.l, s = R.k[kk] = R.k[kk] || [0, 0]; s[1]++; if (first) s[0]++;
     const id = JSON.stringify([cur.m, cur.l, cur.p]), i = R.n.findIndex(x => JSON.stringify([x.m, x.l, x.p]) === id);
-    if (first) { if (i >= 0 && ++R.n[i].c >= 2) R.n.splice(i, 1); } else if (i >= 0) R.n[i].c = 0; else R.n = [...R.n, { m: cur.m, l: cur.l, p: cur.p, c: 0 }].slice(-60);
+    if (first) { if (i >= 0) { if (++R.n[i].c >= 2) R.n.splice(i, 1); else R.n[i].t = day(-3); } } else if (i >= 0) { R.n[i].c = 0; R.n[i].t = day(-1); } else R.n = [...R.n, { m: cur.m, l: cur.l, p: cur.p, c: 0, t: day(-1) }].slice(-60);
     save(); tone(ok ? [660, 880, 1100] : [392, 330]);
     fb.replaceChildren(el('div', { className: 'fb ' + (ok ? 'ok' : 'ng') }, el('b', { className: 't' }, ok ? (first ? one(['せいかい！', 'すごい！', 'そのとおり！']) : 'できたね！') : 'こたえは これだよ'), q.ans),
       el('button', { className: 'bt go', id: 'nx', on: next }, rd.i === rd.qs.length - 1 ? 'けっかを みる' : T('つぎの もんだい', 'つぎの問題')));
     $('modes').lastChild.textContent = `にがて ${R.n.length}`; dots(); rec(); $('nx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   // 4. 10 問のうち 8 問いじょうを 1 回目で正解した回は「きんの ハンコ」。R.gd = { 日付: 回数 }。スタンプちょうが 1 日 1 こ 足す
-  function next() { rd.i++; if (rd.i < rd.qs.length) ask(); else { rd.gold = rd.n >= 10 && rd.res.filter(Boolean).length >= 8; if (rd.gold) { rd.had = (R.gd[day()] || 0) > 0; R.gd[day()] = (R.gd[day()] || 0) + 1; save(); } draw(); tone(rd.gold ? [523, 659, 784, 1047, 1319] : [523, 659, 784, 1047]); } scrollTo({ top: 0, behavior: 'smooth' }); }
+  // 6. 段階が やさしい順に ならぶ遊び方（A.step）は、同じ段階で 2 回つづけて 8 わり いじょうなら 1 つ上げ、2 回つづけて 5 わり みまんなら 1 つ下げる。
+  //    ふくしゅうと もう一度の問題は 数えない。R.h = { '遊び方/段階': [直近 2 回の正解の わりあい] }
+  function step() {
+    const m = mode(R.m), qs = rd.qs.filter(x => !x.re && !x.rv); if (!m || !rd.lv || !(A.step || []).includes(m.id) || qs.length < 5) return;
+    const k = m.id + '/' + rd.lv, h = R.h[k] = [...(R.h[k] || []), qs.filter(x => x.ok).length / qs.length].slice(-2), ls = m.levels, i = ls.findIndex(x => x.id === rd.lv);
+    if (h.length < 2) return; const to = h.every(v => v >= .8) ? ls[i + 1] : h.every(v => v < .5) ? ls[i - 1] : null;
+    if (to) { rd.step = { to, from: ls[i], up: ls.indexOf(to) > i }; R.l[m.id] = to.id; delete R.h[k]; delete R.h[m.id + '/' + to.id]; }
+  }
+  function next() { rd.i++; if (rd.i < rd.qs.length) ask(); else { rd.gold = rd.n >= 10 && rd.res.filter(Boolean).length >= 8; step(); if (rd.gold) { rd.had = (R.gd[day()] || 0) > 0; R.gd[day()] = (R.gd[day()] || 0) + 1; } save(); draw(); tone(rd.gold ? [523, 659, 784, 1047, 1319] : [523, 659, 784, 1047]); } scrollTo({ top: 0, behavior: 'smooth' }); }
   const dots = () => $('dots') && $('dots').replaceChildren(...rd.qs.map((x, i) => el('i', { className: (x.re ? 'r ' : '') + (x.ok === true ? 'o' : x.ok === false ? 'x' : i === rd.i ? 'c' : '') })));
   function draw() {
     $('snd').setAttribute('aria-pressed', !!R.s); R.n = R.n.filter(alive);
@@ -229,10 +243,13 @@ function start(A) {
       st.replaceChildren(el('div', { className: 'cd center' }, hanamaru(s === n), el('p', { className: 'score' }, `${s} / ${n}`), el('p', { className: 'q' }, s === n ? 'ぜんぶ せいかい！ はなまる！' : s >= n * .7 ? 'よく できました！' : 'さいごまで がんばったね！'),
         rd.fix ? P(T(`まちがえた もんだいを ${rd.fix}もん なおしたね！`, `まちがえた問題[もんだい]を ${rd.fix}問[もん] なおしたね！`)) : null,
         rd.gold ? el('div', { className: 'gold' }, el('b', {}, '🥇 きんの ハンコ！'), P(rd.had ? 'きょうの きんの ハンコは もう もらって いるよ。また あした ねらおう。' : 'スタンプちょうに 1こ おまけ。1かいめで ていねいに こたえたね。')) : n >= 10 ? P(T('1かいめで 8もん せいかいすると、きんの ハンコが もらえるよ。', '1回[かい]目[め]で 8問[もん] 正[せい]かいすると、きんの ハンコが もらえるよ。'), 'sm') : null,
-        el('button', { className: 'bt go', on: round }, 'もういちど やる')));
+        rd.step ? el('div', { className: 'step' + (rd.step.up ? ' up' : '') }, el('b', {}, rd.step.up ? T('つぎの だんかいへ すすもう！', 'つぎの段階[だんかい]へ 進[すす]もう！') : T('ひとつ まえで れんしゅう しよう', 'ひとつ前[まえ]で 練習[れんしゅう]しよう')),
+          P(rd.step.up ? T(`2かい つづけて よく できたね。つぎは「${plain(rd.step.to.t)}」だよ。`, `2回[かい] つづけて よく できたね。つぎは「${rd.step.to.t}」だよ。`) : T(`「${plain(rd.step.to.t)}」で なれてから、また「${plain(rd.step.from.t)}」に もどろう。`, `「${rd.step.to.t}」で なれてから、また「${rd.step.from.t}」に もどろう。`)),
+          el('button', { className: 'bt', on: () => { R.l[R.m] = rd.step.from.id; save(); round(); } }, T(`「${plain(rd.step.from.t)}」で もういちど`, `「${plain(rd.step.from.t)}」で もう一度`))) : null,
+        el('button', { className: 'bt go', on: round }, rd.step ? T(`「${plain(rd.step.to.t)}」を やる`, `「${plain(rd.step.to.t)}」をやる`) : 'もういちど やる')));
     } else {
       cur.q = mode(cur.m).build(cur.p, cur.l); w = cur.q.input(done);
-      st.replaceChildren(el('div', { className: 'cd' }, el('div', { className: 'hd' }, el('div', { className: 'dots', id: 'dots' }), el('button', { className: 'ic', ariaLabel: 'よみあげる', innerHTML: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>', on: () => { touched = true; const s = R.s; R.s = true; say(cur.q.say); R.s = s; } })), cur.re ? el('p', { className: 're' }, T('もういちど！ さっき まちがえた もんだい', 'もう一度！ さっきまちがえた問題')) : null, cur.q.view, w.el, el('div', { id: 'fb', ariaLive: 'polite' })));
+      st.replaceChildren(el('div', { className: 'cd' }, el('div', { className: 'hd' }, el('div', { className: 'dots', id: 'dots' }), el('button', { className: 'ic', ariaLabel: 'よみあげる', innerHTML: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>', on: () => { touched = true; const s = R.s; R.s = true; say(cur.q.say); R.s = s; } })), cur.re ? el('p', { className: 're' }, T('もういちど！ さっき まちがえた もんだい', 'もう一度！ さっきまちがえた問題')) : cur.rv ? el('p', { className: 're rv' }, T('ふくしゅう！ まえに まちがえた もんだい', 'ふくしゅう！ 前にまちがえた問題')) : null, cur.q.view, w.el, el('div', { id: 'fb', ariaLive: 'polite' })));
       dots();
     }
     rec();
@@ -242,7 +259,7 @@ function start(A) {
     $('rec').replaceChildren(el('h2', {}, T(`きょう ${t[0]}もん せいかい`, `今日 ${t[0]}問 正かい`)), el('div', { className: 'wk' }, [6, 5, 4, 3, 2, 1, 0].map(n => { const d = new Date(); d.setDate(d.getDate() - n); const v = (R.d[day(n)] || [0])[0]; return el('div', { className: v >= 10 ? 'full' : '' }, A.kana ? 'にちげつかすいもくきんど'.match(/にち|げつ|か|すい|もく|きん|ど/g)[d.getDay()] : W[d.getDay()], el('b', {}, v || '・')); })));
   }
   $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };
-  let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R.d = {}; R.k = {}; R.n = []; R.gd = {}; try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; round(); };
+  let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R.d = {}; R.k = {}; R.n = []; R.gd = {}; R.h = {}; try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; round(); };
   if (R.m !== 'nigate' && !mode(R.m)) R.m = A.modes[0].id;
   if (A.init) A.init();
   round();
@@ -347,7 +364,7 @@ const CL = [{ id: 'z', t: 'ぜんぶ' }, { id: 'R', t: '郷土料理' }, { id: '
 // 県名とちがう名前の県庁所在地
 const DIF = ALL.filter(i => i !== 13 && SN(i).slice(0, -1) !== plain(CAP(i)).slice(0, -1) && SN(i) !== '北海道' || i === 1);
 const TRIP = [{ id: 'a', t: 'ちかい' }, { id: 'b', t: 'ふつう' }, { id: 'c', t: 'とおい' }], STEP = { a: [2, 3], b: [4, 6], c: [7, 20] };
-start({ key: 'todofuken-rec-v1', kana: false, modes: [
+start({ key: 'todofuken-rec-v1', kana: false, step: ['trip'], modes: [
   { id: 'map', t: 'ちず', levels: LV, make: l => ({ i: one(of(l)) }), build: ({ i }) => { let s; const r = rgOf(i); return { say: `${NM(i)}は、どこかな？`, view: [P(`「${NM(i)}」は どこ？ 地図[ちず]を おして こたえよう。`, 'q')], input: win(i, d => { let end = false; const out = el('div', {}, s = japan({ show: r, dim: 1, tap: k => { if (end) return; if (k !== i) paint(s, k, 'ng'); d(k === i, k); } })); return { el: out, lock: () => { end = true; out.replaceChildren(s = japan({ show: r, dim: 1, cls: { [i]: 'ok' }, tag: r })); } }; }), hint: k => `そこは ${NM(k)}。${NM(i)}は、${where(i)}`, ans: [fact(i)] }; } },
   { id: 'name', t: 'なまえ', levels: LV, make: l => ({ i: one(of(l)) }), build: ({ i }) => ({ say: '色のついたところは、どこかな？', view: [P('色[いろ]の ついた ところは、どこ？', 'q'), japan({ show: rgOf(i), dim: 1, cls: { [i]: 'hi' } })], input: win(i, d => names(i, others(i, rgOf(i)), d)), hint: () => where(i), ans: [fact(i)] }) },
   { id: 'shape', t: 'かたち', levels: LV, make: l => ({ i: one(of(l)) }), build: ({ i }, l) => ({ say: 'この形は、どこかな？', view: [P('この 形[かたち]は、どこ？', 'q'), shape(i)], input: win(i, d => names(i, others(i, l === 'z' ? ALL : of(l)), d)), hint: () => where(i), ans: [japan({ show: rgOf(i), dim: 1, cls: { [i]: 'ok' }, tag: [i] }), fact(i)] }) },

@@ -45,7 +45,7 @@ function zukan() {
 const TQ = { H: 'ほしが ある', T: 'つきが ある', S: 'たいようが ある', B: 'とりが いる', I: 'いきものが いる', P: 'はっぱや きが ある', X: 'じゅうじが ある', M: 'ちずが ある', W: 'もじが かいて ある' };
 const has = (c, t) => { const g = KM[c][4]; return t === 'I' ? /[BA]/.test(g) : g.includes(t); }, clean = c => KM[c][4][0] !== '!';
 const big = z => one(ALL.filter(c => KM[c][2] === z && KM[c][3] === 'a'));
-start({ key: 'kokki-rec-v1', kana: true, modes: [
+start({ key: 'kokki-rec-v1', kana: true, step: ['name', 'flag', 'mark', 'kazu', 'doko'], modes: [
   { id: 'name', t: 'なまえ', levels: LV, make: l => ({ c: pick(pool(l)) }), build: ({ c }, l) => ({ say: 'この はたは、どこの くにかな？', view: [P('この はたは、どこの くに？', 'q'), flag(c, 'fq')],
     input: win(c, d => choice([{ t: NM(c), ok: 1 }, ...others(c, l).map(x => ({ t: NM(x), why: x }))], d, true)), hint: x => `「${NM(x)}」の はたは ${fl(x)}。こたえは ${zone(c)}の くにだよ。`, ans: [card(c)] }) },
   { id: 'flag', t: 'はた', levels: LV, make: l => ({ c: pick(pool(l)) }), build: ({ c }, l) => ({ say: `${NM(c)}の はたは、どれかな？`, view: [P(`「${NM(c)}」の はたは どれ？`, 'q')],
