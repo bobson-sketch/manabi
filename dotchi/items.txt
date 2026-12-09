@@ -1,0 +1,726 @@
+# 比べるもの。「@ 番号 種類 絵 名前」の下に、テーマごとの数字を 1 行ずつ書く
+# 数字の行: テーマ 値（または 小〜大） 出典 ~ 出典ページの文に合う正規表現 [# 子どもに見せるひとこと]
+# テーマ: L 長さm  W 重さkg  H 高さm  S 速さkm/時  Y 寿命(年)  T 温度℃  D 深さm  P 星の直径km
+# L と W は、おとなの大きいものの数字。番号は子どもの記録のキー。公開したら変えない・使いまわさない
+# 種類: a りくの動物  o 水の生きもの  b とりと虫  d 恐竜  v のりもの  t たてもの  n しぜん  x うちゅう  g もの・ひと
+@ a01 a 🐘 アフリカゾウ
+W 6800 sd:elephant ~ males can reach 12,000 to 15,000 pounds \(6,800
+H 3.2 sd:elephant ~ 10 to 10\.5 \(3 to 3\.2 meters # 足[あし]から かたまでの 高[たか]さ
+Y 38-47 sd:elephant ~ 38 to 47 years
+@ a02 a 🦁 ライオン
+W 260 sd:lion ~ 570 pounds \(150 to 260 kilograms
+L 3.5 sd:lion ~ 8\.3 feet \(1\.7 to 2\.5 meters.*70 to 105 centimeters # しっぽも 入[い]れた 長[なが]さ
+Y 17 sd:lion ~ 17 years on average
+@ a03 a 🐯 トラ
+W 325 sd:tiger ~ 716 pounds \(75 to 325
+L 4 sd:tiger ~ 9\.5 feet \(1\.5 to 2\.9 meters.*\.7 to 1\.1 meters # しっぽも 入[い]れた 長[なが]さ
+Y 16 sd:tiger ~ About 16 years
+@ a04 a 🦓 シマウマ
+W 450 sd:zebra ~ 990 pounds \(218 to 450
+S 64 sd:zebra ~ 40 miles per hour \(64
+Y 12-17 sd:zebra ~ 12-17 years
+@ a05 a 🦒 キリン
+H 5.5 sd:giraffe ~ 18 feet \(5\.5 meters # 動物[どうぶつ]で いちばん せが 高[たか]い
+W 1360 sd:giraffe ~ 3,000 pounds \(1,360
+S 56 sd:giraffe ~ 34\.7 miles per hour \(56
+Y 15-20 sd:giraffe ~ 15 to 20 years
+@ a06 a 🐆 チーター
+S 112 sd:cheetah ~ 70 miles per hour \(112 # 陸[りく]の 動物[どうぶつ]で いちばん 速[はや]い
+W 65 sd:cheetah ~ 143 pounds \(38 to 65
+L 2.2 sd:cheetah ~ 4\.4 feet \(1 to 1\.4 meters\).*66 to 84 centimeters # しっぽも 入[い]れた 長[なが]さ
+Y 12 sd:cheetah ~ 12 years on average
+@ a07 a 🦛 カバ
+W 4500 sd:hippo ~ 9,920 pounds \(1,600 to 4,500
+L 5 sd:hippo ~ 16\.5 feet \(3\.3 to 5 meters
+Y 36 sd:hippo ~ 36 years
+@ a08 a 🦏 クロサイ
+S 64 sd:rhinoceros ~ black rhino can thunder along at 40 miles per hour \(64 # 大[おお]きいのに 足[あし]が 速[はや]い
+Y 40-45 sd:rhinoceros ~ 40 to 45 years
+@ a09 a 🐻 ヒグマ
+W 680 sd:brown-bear ~ 1,500 pounds \(150 to 680
+L 3 sd:brown-bear ~ 9\.8 feet \(1\.8 to 3 meters
+Y 25-40 sd:brown-bear ~ 40 years in expert care, about 25 years
+@ a10 a 🐻‍❄️ ホッキョクグマ
+W 635 sd:polar-bear ~ 1,400 pounds \(300 to 635
+L 2.7 sd:polar-bear ~ 9 feet \(1\.8 to 2\.7
+S 10 sd:polar-bear ~ swim at a speed of up to 6 miles per hour # 泳[およ]ぐ 速[はや]さ
+Y 15-25 sd:polar-bear ~ Females 20–25 years; males 15–18
+@ a11 a 🐼 ジャイアントパンダ
+W 125 sd:giant-panda ~ 275 pounds \(86 to 125
+L 1.8 sd:giant-panda ~ 6 feet \(1\.5–1\.8
+Y 15-30 sd:giant-panda ~ 15 to 30 years
+@ a12 a 🦍 ゴリラ
+W 181 sd:gorilla ~ 400 pounds \(136 to 181
+H 1.75 sd:gorilla ~ 5\.7 feet \(1\.75
+Y 33-39 sd:gorilla ~ 33 years for males and 39
+@ a13 a 🐒 チンパンジー
+W 55 sd:chimpanzee ~ 120 pounds \(40 to 55
+Y 32-40 sd:chimpanzee ~ 32 years for males and 40
+@ a14 a 🐨 コアラ
+W 13 sd:koala ~ 29 pounds \(7 to 13
+L 0.8 sd:koala ~ 60 to 80 centimeters
+Y 10-15 sd:koala ~ 10 to 15 years
+@ a15 a 🦘 アカカンガルー
+W 85 sd:kangaroo-and-wallaby ~ male red kangaroo, 48 to 187 pounds \(22 to 85
+@ a16 a 🐺 ハイイロオオカミ
+W 62 sd:wolf ~ 136 pounds \(62
+S 61 sd:wolf ~ 38 miles per hour \(61
+Y 13-15 sd:wolf ~ 13 to 15 years
+@ a17 a 🐫 フタコブラクダ
+W 500 sd:camel ~ 1,100 pounds \(450 to 500
+L 3.5 sd:camel ~ 3\.2 to 3\.5 meters
+Y 17.8 sd:camel ~ 17\.8 years
+@ a18 a 🦥 ナマケモノ
+W 9 sd:two-toed-sloth ~ 20 pounds \(4\.5 to 9
+L 0.74 sd:two-toed-sloth ~ 54 to 74 centimeters
+Y 15 sd:two-toed-sloth ~ 15 years
+@ a19 a 🦔 ハリネズミ
+Y 3-10 sd:hedgehog ~ 3 to 8 years in the wilderness; up to 10
+@ a20 a 🦝 アライグマ
+W 16 sd:raccoon ~ 35 pounds \(5 to 16
+@ a21 a 🐗 イボイノシシ
+W 150 sd:warthog ~ 330 pounds \(60 to 150
+Y 11.5 sd:warthog ~ 11\.5 years
+@ a22 a 🦌 トナカイ
+S 80 sd:reindeer-caribou ~ run up to 50 miles per hour \(80
+W 240 sd:reindeer-caribou ~ 529 pounds \(65 to 240
+Y 15-18 sd:reindeer-caribou ~ 15 to 18 years
+@ a23 a 🐿️ プレーリードッグ
+W 1.4 sd:prairie-dog ~ 454 to 1,362 grams
+L 0.3 sd:prairie-dog ~ 12 inches \(30
+Y 3-5 sd:prairie-dog ~ 3 to 5 years
+@ a24 a 🐹 モルモット
+L 0.4 sd:guinea-pig ~ 8 to 16 inches \(20 to 40
+Y 4-8 sd:guinea-pig ~ 4 to 8 years
+@ a25 a 🐭 ハダカデバネズミ
+W 0.05 sd:naked-mole-rat ~ 30 to 50 grams
+L 0.1 sd:naked-mole-rat ~ 8 to 10 centimeters
+@ a26 a 🦊 フェネック
+W 1.6 sd:fennec-fox ~ 3\.5 pounds \(1\.6
+S 32 sd:fennec-fox ~ run 20 miles per hour # 耳[みみ]が 大[おお]きな 小[ちい]さい キツネ
+Y 10-13 sd:fennec-fox ~ 10 years in the wild; 13
+@ a27 a 🐾 ブチハイエナ
+S 60 sd:spotted-hyena ~ 37 miles per hour \(60
+W 86 sd:spotted-hyena ~ 190 pounds \(40 to 86
+Y 21 sd:spotted-hyena ~ 21 years
+@ a28 a 🐾 ウォンバット
+S 40 sd:wombat ~ 25 miles per hour \(40 # ころころの 体[からだ]なのに 速[はや]い
+W 40 sd:wombat ~ 88 pounds \(25 to 40
+L 0.76 sd:wombat ~ 30 inches \(76
+@ a29 a 🐆 ヒョウ
+S 58 sd:leopard ~ 36 miles an hour \(58
+W 75 sd:leopard ~ 165 pounds \(36 to 75
+Y 18 sd:leopard ~ about 18 years
+@ a30 a 🐂 アメリカバイソン
+W 998 ng:mammals/facts/american-bison ~ 930 to 2,200 pounds
+S 56 ng:mammals/facts/american-bison ~ 35 miles an hour
+L 3.5 ng:mammals/facts/american-bison ~ 7 to 11\.5 feet
+@ a31 a 🐰 ワタオウサギ
+S 29 ng:mammals/facts/eastern-cottontail-rabbit ~ 18 miles an hour # ジグザグに 走[はし]って にげる
+W 1.5 ng:mammals/facts/eastern-cottontail-rabbit ~ 28 to 54 ounces
+Y 3 ng:mammals/facts/eastern-cottontail-rabbit ~ Up to 3 years
+@ a32 a 🐹 カピバラ
+W 79 sd:capybara ~ 174 pounds \(27 to 79 # ネズミの なかまで いちばん 大[おお]きい
+L 1.3 sd:capybara ~ 100 to 130 centimeters
+Y 10-12 sd:capybara ~ 12 years in expert care, up to 10
+@ a33 a 🦛 コビトカバ
+W 270 sd:pygmy-hippopotamus ~ 600 pounds \(160 to 270
+L 1.75 sd:pygmy-hippopotamus ~ 1\.5 to 1\.75
+Y 31 sd:pygmy-hippopotamus ~ 31 years
+@ a34 a 🐒 ピグミーマーモセット
+W 0.14 sd:pygmy-marmoset ~ 85 to 140 grams # 手[て]のひらに のる サル
+L 0.39 sd:pygmy-marmoset ~ 12 to 16 centimeters.*17 to 23 centimeters # しっぽも 入[い]れた 長[なが]さ
+Y 12-18 sd:pygmy-marmoset ~ 12 years; up to 18
+@ a35 a 🦌 プロングホーン
+S 97 ls:59822-fastest-animals.html ~ Pronghorn: 60 mph \(97 # チーターの 次[つぎ]に 速[はや]いと いわれる
+W 59 sd:pronghorn ~ 129 pounds \(40 to 59
+Y 7-11 sd:pronghorn ~ 7 to 11 years
+@ a36 a 🐎 競走馬[きょうそうば]
+S 69 sd:cheetah ~ fastest racehorse runs 43 miles per hour \(69
+@ a37 a 🐕 犬[いぬ]
+Y 14.2 https://www.nippon.com/ja/japan-data/h01868/ ~ 犬の平均寿命は14\.2歳
+@ a38 a 🐈 猫[ねこ]
+Y 14.7 https://www.nippon.com/ja/japan-data/h01868/ ~ 猫の平均寿命は14\.7歳
+@ a39 a 🐊 イリエワニ
+L 7 sd:crocodilian ~ Saltwater crocodile reaches 23 feet \(7 meters
+W 908 sd:crocodilian ~ 2,000 pounds \(908
+@ a40 a 🐍 アナコンダ
+L 9 sd:anaconda ~ 30 feet \(9 meters
+Y 30 sd:anaconda ~ About 30 years
+@ a41 a 🐍 アミメニシキヘビ
+L 10 sd:python ~ reticulated python Python reticulatus, up to 33 feet # 世界[せかい]で いちばん 長[なが]い ヘビ
+W 113 sd:python ~ reticulated python, up to 250 pounds
+S 1.6 sd:python ~ 1 mile per hour \(1\.6 # はって 進[すす]む 速[はや]さ
+Y 35 sd:python ~ Up to 35 years
+@ a42 a 🐢 ガラパゴスゾウガメ
+S 0.26 sd:galapagos-giant-tortoise ~ 0\.16 miles per hour \(\.26
+W 260 sd:galapagos-giant-tortoise ~ 573 pounds \(260
+L 1.83 sd:galapagos-giant-tortoise ~ 6 feet \(1\.83
+@ a43 a 🐢 セーシェルゾウガメの ジョナサン
+Y 190 ls:longest-living-animals.html ~ Seychelles giant tortoise: 190\+ years # いちばん 長生[ながい]きの 陸[りく]の 動物[どうぶつ]
+@ a44 a 🦎 ムカシトカゲ
+Y 91 sd:tuatara ~ Up to 91 years
+L 0.8 sd:tuatara ~ 50 to 80 centimeters
+W 1.3 sd:tuatara ~ \.45 to 1\.3 kilograms
+@ a45 a 🐸 ゴライアスガエル
+W 3.3 sd:goliath-frog ~ 7\.2 pounds \(2\.7 to 3\.3 # 世界[せかい]で いちばん 大[おお]きい カエル
+L 0.75 sd:goliath-frog ~ 29\.5 inches \(75 centimeters\) with legs extended # 足[あし]を のばした 長[なが]さ
+Y 15 sd:goliath-frog ~ 15 years
+@ a46 a 🐸 ヤドクガエル
+Y 8-15 sd:poison-frog ~ 8 to 15 years
+@ a47 a 🐍 キングコブラ
+L 5.7 sd:cobra ~ 18\.5 feet \(5\.7 meters # 毒[どく]ヘビで いちばん 長[なが]い
+Y 20-30 sd:cobra ~ 20 to 30 years
+@ a48 a 🐾 クオッカ
+W 5 sd:quokka ~ 11 pounds \(2\.5 to 5
+Y 10 sd:quokka ~ About 10 years
+@ a49 a 🐾 レッサーパンダ
+W 6.2 sd:red-panda ~ 4\.5 to 6\.2 kilograms
+L 1.13 sd:red-panda ~ 51 to 64 centimeters.*28 to 49 centimeters # しっぽも 入[い]れた 長[なが]さ
+Y 8-15 sd:red-panda ~ 8 to 10 years; up to 15
+@ o01 o 🐋 シロナガスクジラ
+L 33.5 fi:blue-whale ~ Length Up to 110 feet
+W 150000 fi:blue-whale ~ Weight Up to 330,000 pounds # いままでで いちばん 重[おも]い 動物[どうぶつ]
+Y 80-90 fi:blue-whale ~ 80 to 90 years
+@ o02 o 🐋 ナガスクジラ
+L 26 fi:fin-whale ~ Length 75 to 85 feet
+W 73000 fi:fin-whale ~ 40 to 80 tons
+Y 80-90 fi:fin-whale ~ 80 to 90 years
+@ o03 o 🐳 マッコウクジラ
+L 16 fi:sperm-whale ~ 52 feet \(males
+W 41000 fi:sperm-whale ~ 45 tons \(males
+D 2000 https://www.nhm.ac.uk/discover/quick-questions/how-deep-can-a-whale-dive.html ~ Sperm whales also regularly dive 1,000 to 2,000 metres # もぐる 深[ふか]さ
+Y 60 fi:sperm-whale ~ Up to 60 years
+@ o04 o 🐋 ザトウクジラ
+L 18 fi:humpback-whale ~ Up to about 60 feet
+W 36000 fi:humpback-whale ~ Up to about 40 tons
+Y 80-90 fi:humpback-whale ~ 80 to 90 years
+@ o05 o 🐬 シャチ
+L 10 fi:killer-whale ~ Up to 32 feet
+W 10000 fi:killer-whale ~ Up to 11 tons
+Y 30-90 fi:killer-whale ~ 30 to 90 years
+@ o06 o 🐋 ホッキョククジラ
+L 19 fi:bowhead-whale ~ Up to 62 feet
+W 90000 fi:bowhead-whale ~ Up to 200,000 pounds
+Y 200 fi:bowhead-whale ~ live over 200 years # 200年[ねん]より 長[なが]く 生[い]きる ことも ある
+@ o07 o 🐋 シロイルカ
+L 4.9 fi:beluga-whale ~ Up to 16 feet
+Y 90 fi:beluga-whale ~ Up to 90 years
+@ o08 o 🐬 バンドウイルカ
+L 4 fi:common-bottlenose-dolphin ~ 6 to 13 feet
+W 635 fi:common-bottlenose-dolphin ~ 300 to 1,400 pounds
+Y 40-60 fi:common-bottlenose-dolphin ~ 40 to 60 years
+@ o09 o 🐋 イッカク
+L 5.5 fi:narwhal ~ 13 to 18 feet
+W 1600 fi:narwhal ~ 3,530 pounds
+D 1200 fi:narwhal ~ depths of 3,937 feet # もぐる 深[ふか]さ
+Y 50 fi:narwhal ~ Up to 50 years
+@ o10 o 🐢 アオウミガメ
+W 181 fi:green-turtle ~ 250 to 400 pounds
+L 1.2 fi:green-turtle ~ 3 to 4 feet
+Y 70 fi:green-turtle ~ 70 years or more
+@ o11 o 🐢 オサガメ
+W 454 fi:leatherback-turtle ~ 750 to 1,000 pounds # カメの なかで いちばん 大[おお]きい
+L 1.8 fi:leatherback-turtle ~ 5 to 6 feet
+D 1200 fi:leatherback-turtle ~ depths of approximately 4,000 feet # カメの なかで いちばん 深[ふか]く もぐる
+Y 50 fi:leatherback-turtle ~ 50 years or more
+@ o12 o 🦈 ホホジロザメ
+L 6.4 fi:white-shark ~ up to 21 feet
+W 2000 fi:white-shark ~ Up to 4,500 pounds
+Y 70 fi:white-shark ~ 70 years or more
+@ o13 o 🦈 ジンベエザメ
+L 19.8 https://oceana.org/marine-life/whale-shark/ ~ 19\.8 meters # 世界[せかい]で いちばん 大[おお]きい 魚[さかな]
+@ o14 o 🦈 ニシオンデンザメ
+Y 250-512 https://oceanservice.noaa.gov/facts/greenland-shark.html ~ lives at least 250 years.*272 and 512 # せぼねの ある 動物[どうぶつ]で いちばん 長生[ながい]き
+@ o15 o 🦈 ヨゴレ（サメ）
+L 3.4 fi:oceanic-whitetip-shark ~ Up to 11 feet
+Y 25 fi:oceanic-whitetip-shark ~ Up to 25 years
+@ o16 o 🐟 マンタ（オニイトマキエイ）
+L 7.9 fi:giant-manta-ray ~ width up to 26 feet # ひれを 広[ひろ]げた はば
+W 2400 fi:giant-manta-ray ~ Up to 5,300 pounds
+Y 45 fi:giant-manta-ray ~ Up to 45 years
+@ o17 o 🦭 キタゾウアザラシ
+W 2000 fi:northern-elephant-seal ~ 1,300 to 4,400 pounds
+L 4 fi:northern-elephant-seal ~ 10 to 13 feet
+Y 13-19 fi:northern-elephant-seal ~ 13 to 19 years
+@ o18 o 🦭 ゼニガタアザラシ
+W 129 fi:harbor-seal ~ 180 to 285 pounds
+L 1.8 fi:harbor-seal ~ About 5 to 6 feet
+Y 25-30 fi:harbor-seal ~ 25 to 30 years
+@ o19 o 🦭 カリフォルニアアシカ
+W 318 fi:california-sea-lion ~ 700 pounds \(males
+L 2.3 fi:california-sea-lion ~ 7\.5 feet \(males
+Y 20-30 fi:california-sea-lion ~ 20 to 30 years
+@ o20 o 🐬 イシイルカ
+S 55 fi:dalls-porpoise ~ 34 miles per hour # 小[ちい]さい イルカの なかまで いちばん 速[はや]い
+W 200 fi:dalls-porpoise ~ Up to 440 pounds
+L 2.4 fi:dalls-porpoise ~ 7 to 8 feet
+Y 15-20 fi:dalls-porpoise ~ 15 to 20 years
+@ o21 o 🐟 タイセイヨウクロマグロ
+L 4 fi:western-atlantic-bluefin-tuna ~ 13 feet and 2,000 pounds
+W 907 fi:western-atlantic-bluefin-tuna ~ 13 feet and 2,000 pounds
+D 1000 fi:western-atlantic-bluefin-tuna ~ depths of 500 to 1,000 meters # もぐる 深[ふか]さ
+@ o22 o 🐟 メカジキ
+S 80 fi:north-atlantic-swordfish ~ up to 50 mph
+W 528 fi:north-atlantic-swordfish ~ maximum size of about 1,165
+@ o23 o 🐋 アカボウクジラ
+D 2992 https://www.nhm.ac.uk/discover/quick-questions/how-deep-can-a-whale-dive.html ~ deepest recorded dive was 2,992 metres # 動物[どうぶつ]の もぐりっこの 世界記録[せかいきろく]
+L 7 fi:cuviers-beaked-whale ~ 15 to 23 feet
+W 3100 fi:cuviers-beaked-whale ~ 4,000 to 6,800 pounds
+Y 60 fi:cuviers-beaked-whale ~ Lifespan 60 years
+@ o24 o 🦭 ハワイモンクアザラシ
+D 550 fi:hawaiian-monk-seal ~ dive more than 1,800 feet # もぐる 深[ふか]さ
+W 272 fi:hawaiian-monk-seal ~ 400 to 600 pounds
+@ o25 o 🦭 ミナミゾウアザラシ
+W 3000 aa:seals/elephant-seals/ ~ weighing up to 3,000 kg
+D 2000 aa:seals/elephant-seals/ ~ up to 2 kilometres deep # もぐる 深[ふか]さ
+@ o26 o 🦭 ウェッデルアザラシ
+W 500 aa:seals/weddell-seal/ ~ around 400–500 kg
+L 3 aa:seals/weddell-seal/ ~ about 3 metres long
+D 720 aa:seals/weddell-seal/ ~ depths as great as 720 m # もぐる 深[ふか]さ
+@ o27 o 🐟 スネイルフィッシュ
+D 8336 https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html ~ snailfish at 8,336 metres # いちばん 深[ふか]い 海[うみ]で 撮影[さつえい]された 魚[さかな]
+@ o28 o ⚡ デンキウナギ
+L 2.4 ng:fish/facts/electric-eel ~ 6 to 8 feet
+W 20 ng:fish/facts/electric-eel ~ 44 pounds
+Y 15 ng:fish/facts/electric-eel ~ 15 years
+@ o29 o 🐠 クマノミ
+L 0.11 ng:fish/facts/clown-anemonefish ~ 4\.3 inches
+Y 6-10 ng:fish/facts/clown-anemonefish ~ 6 to 10 years
+@ o30 o 🎏 ニシキゴイ
+L 0.91 sd:koi ~ 3 feet \(91
+W 16 sd:koi ~ 35 pounds \(16
+Y 25-35 sd:koi ~ Typically 25 to 35 years
+@ o31 o 🦎 チュウゴクオオサンショウウオ
+L 1.8 sd:chinese-giant-salamander ~ nearly 6 feet in length \(1\.8 # カエルや イモリの なかまで いちばん 大[おお]きい
+@ o32 o 🦎 ウーパールーパー
+L 0.3 sd:axolotl ~ reach 12 inches in length
+@ o33 o 🐚 アイスランドガイの ミン
+Y 507 gw:oldest-mollusc ~ extraordinary 507 years # 貝[かい]の 長生[ながい]き 世界記録[せかいきろく]
+@ o34 o 🌿 ツノサンゴの なかま
+Y 4270 https://www.ifaw.org/journal/animals-longest-lifespans ~ black coral was estimated to be about 4,270 years
+@ o35 o 🧽 ガラスカイメン
+Y 10000 https://www.ifaw.org/journal/animals-longest-lifespans ~ live for more than 10,000 years # 海[うみ]の そこで くらす 動物[どうぶつ]
+@ o36 o 🔴 アメリカの 赤[あか]い ウニ
+Y 200 ls:longest-living-animals.html ~ Red sea urchins: 200 years
+@ o37 o 🐋 コククジラ
+L 15 fi:gray-whale ~ 42 to 49 feet
+W 41000 fi:gray-whale ~ About 90,000 pounds
+@ o38 o 🦦 マナティー
+S 24 sd:manatee ~ 15 miles per hour \(24 # いそいだ ときの 速[はや]さ
+@ o39 o 🐬 ネズミイルカ
+W 77 fi:harbor-porpoise ~ 135 to 170 pounds
+L 1.7 fi:harbor-porpoise ~ 5 to 5\.5 feet
+Y 24 fi:harbor-porpoise ~ About 24 years
+@ b01 b 🦅 ハヤブサ
+S 323 ng:birds/facts/peregrine-falcon ~ 200 miles \(323 # 空[そら]から いっきに おりる ときの 速[はや]さ
+@ b02 b 🐦 ダチョウ
+S 70 sd:ostrich ~ 43 miles per hour \(70 # とべないけれど 走[はし]るのは 速[はや]い
+H 2.7 sd:ostrich ~ 6\.9 to 9 feet \(21\. to 2\.7 meters # 世界[せかい]で いちばん せが 高[たか]い 鳥[とり]
+W 130 sd:ostrich ~ 287 pounds \(100 to 130
+Y 10 sd:ostrich ~ about 10 years
+@ b03 b 🐧 コウテイペンギン
+D 565 aa:penguins/emperor-penguin/ ~ deepest dive recorded was to 565 metres # もぐる 深[ふか]さ
+W 40 aa:penguins/emperor-penguin/ ~ up to 40 kg
+H 1.14 ng:birds/facts/emperor-penguin ~ Size: 45 inches
+Y 15-20 ng:birds/facts/emperor-penguin ~ 15 to 20 years
+@ b04 b 🐧 ケープペンギン
+S 24 sd:african-penguin ~ swim at speeds up to 15 mph # 泳[およ]ぐ 速[はや]さ
+D 122 sd:african-penguin ~ dive over 400 feet # もぐる 深[ふか]さ
+H 0.69 sd:african-penguin ~ 61 to 69 centimeters
+W 5 sd:african-penguin ~ 11 pounds \(2 to 5
+Y 18-22 sd:african-penguin ~ 18-22 years
+@ b05 b 🐦 ハチドリ
+S 150 sd:hummingbird ~ 93 miles per hour \(150 # ミドリハチドリの 速[はや]さ
+Y 6-12 sd:hummingbird ~ 6 to 12 years
+@ b06 b 🐦 マメハチドリ
+L 0.05 sd:hummingbird ~ bee hummingbird Mellisuga helenae, 2 inches \(5 centimeters # 世界[せかい]で いちばん 小[ちい]さい 鳥[とり]
+@ b07 b 🦅 オウギワシ
+S 80 sd:harpy-eagle ~ 50 miles per hour \(80
+W 9 sd:harpy-eagle ~ 20 pounds \(6\.3 to 9
+H 1.05 sd:harpy-eagle ~ 89 to 105 centimeters
+Y 25-35 sd:harpy-eagle ~ 25 to 35 years
+@ b08 b 🦩 オオフラミンゴ
+H 1.45 sd:flamingo ~ 120 to 145 centimeters
+W 4.1 sd:flamingo ~ 9 pounds \(2\.1 to 4\.1
+Y 20-50 sd:flamingo ~ 20 to 30 years in the wild; up to 50
+@ b09 b 🐦 エミュー
+H 1.9 sd:emu ~ 6\.2 feet \(1\.5 to 1\.9
+W 55 sd:emu ~ 121 pounds \(30 to 55
+Y 10-35 sd:emu ~ 35 years in zoos, 10 to 20
+@ b10 b 🐦 ヒクイドリ
+S 48 sd:southern-cassowary ~ 30 miles per hour \(48
+@ b11 b 🦅 カリフォルニアコンドル
+S 88 sd:california-condor ~ 55 miles per hour \(88
+W 11 sd:california-condor ~ 25 pounds \(7 to 11
+Y 60 sd:california-condor ~ up to 60 years
+@ b12 b 🦚 クジャク
+L 2.5 sd:peafowl ~ 180 to 250 centimeters # オスの かざり羽[ばね]も 入[い]れた 長[なが]さ
+W 6 sd:peafowl ~ 3\.8 to 6 kilograms
+Y 15-20 sd:peafowl ~ 15 to 20 years
+@ b13 b 🦇 メキシコオヒキコウモリ
+S 160 ls:59822-fastest-animals.html ~ Brazilian free-tailed bat: 100 mph \(160
+@ b14 b 🦜 スミレコンゴウインコ
+L 1 sd:macaw ~ 39\.4 inches \(100
+W 1.7 sd:macaw ~ 1,435 to 1,695 grams
+Y 25 sd:macaw ~ about 25 years
+@ b15 b 🐦 キーウィ
+W 5 sd:kiwi ~ 11 pounds \(1\.4 to 5
+H 0.65 sd:kiwi ~ 50 to 65 centimeters
+Y 30-50 sd:kiwi ~ Up to 50 years; 30
+@ b16 b 🪲 カブトムシ
+Y 0.17-0.25 https://kids.rurubu.jp/article/146711/ ~ 寿命は２～３ヶ月 # おとなに なってからの 長[なが]さ
+@ b17 b 🪲 ヘラクレスオオカブト
+Y 0.5-1.5 https://kids.rurubu.jp/article/146711/ ~ 半年ほどですが、長生きするものは１年半 # おとなに なってからの 長[なが]さ
+@ b18 b 🪲 オオクワガタ
+Y 2-3 https://kids.rurubu.jp/article/146711/ ~ 平均２～３年 # おとなに なってからの 長[なが]さ
+@ b19 b 🌳 セミ
+Y 0.04-0.08 https://hugkum.sho.jp/291313 ~ 成虫で2〜4週間 # おとなに なってからの 長[なが]さ。土[つち]の 中[なか]では 3〜5年[ねん]
+@ b20 b 🐝 女王[じょおう]バチ（ミツバチ）
+Y 5 sd:bee ~ Up to five years for a queen bee
+@ b21 b 🐜 アリの 女王[じょおう]
+Y 15 sd:ant ~ queens may live up to 15 years # 長生[ながい]きの しゅるいの 場合[ばあい]
+@ b22 b 🕷️ タランチュラ
+Y 25 sd:tarantula ~ Females live up to 25 years # メスの 場合[ばあい]
+@ b23 b 🦋 オオカバマダラ（チョウ）
+Y 0.5-0.67 ng:invertebrates/facts/monarch-butterfly ~ Six to eight months
+L 0.1 ng:invertebrates/facts/monarch-butterfly ~ 3\.7 to 4\.1 inches # 羽[はね]を 広[ひろ]げた はば
+@ b24 b 🐛 アフリカオオヤスデ
+L 0.3 sd:giant-african-millipede ~ 10 to 30 centimeters
+Y 5-7 sd:giant-african-millipede ~ 5 to 7 years
+@ b25 b 🪱 ミミズ
+L 0.36 ng:invertebrates/facts/earthworm ~ Up to 14 inches
+Y 6 ng:invertebrates/facts/earthworm ~ Up to 6 years
+@ b26 b 🍃 トンボ
+S 30 sd:dragonfly-and-damselfly ~ 20 miles per hour \(30
+@ d01 d 🦖 ティラノサウルス
+L 12 dd:tyrannosaurus ~ Length: ?12\.0m
+W 7000 dd:tyrannosaurus ~ Weight: ?7000kg
+@ d02 d 🦕 トリケラトプス
+L 9 dd:triceratops ~ Length: ?9\.0m
+W 10000 dd:triceratops ~ Weight: ?10000kg
+@ d03 d 🦕 ステゴサウルス
+L 9 dd:stegosaurus ~ Length: ?9\.0m
+@ d04 d 🦖 ヴェロキラプトル
+L 1.8 dd:velociraptor ~ Length: ?1\.8m
+W 7 dd:velociraptor ~ Weight: ?7kg # 映画[えいが]より ずっと 小[ちい]さい
+@ d05 d 🦕 ブラキオサウルス
+L 22 dd:brachiosaurus ~ Length: ?22\.0m
+W 46900 dd:brachiosaurus ~ Weight: ?46900kg
+@ d06 d 🦕 ディプロドクス
+L 26 dd:diplodocus ~ Length: ?26\.0m
+W 15000 dd:diplodocus ~ Weight: ?15000kg
+@ d07 d 🦕 アンキロサウルス
+L 8 dd:ankylosaurus ~ Length: ?8\.0m
+W 8000 dd:ankylosaurus ~ Weight: ?8000kg
+@ d08 d 🦖 スピノサウルス
+L 14 dd:spinosaurus ~ Length: ?14\.0m
+W 7400 dd:spinosaurus ~ Weight: ?7400kg
+@ d09 d 🦖 アロサウルス
+L 9.7 dd:allosaurus ~ Length: ?9\.7m
+W 2700 dd:allosaurus ~ Weight: ?2700kg
+@ d10 d 🦕 イグアノドン
+L 10 dd:iguanodon ~ Length: ?10\.0m
+W 4000 dd:iguanodon ~ Weight: ?4000kg
+@ d11 d 🦕 パラサウロロフス
+L 9 dd:parasaurolophus ~ Length: ?9\.0m
+W 5000 dd:parasaurolophus ~ Weight: ?5000kg
+@ d12 d 🦖 コンプソグナトゥス
+L 0.7 dd:compsognathus ~ Length: ?0\.7m
+W 3 dd:compsognathus ~ Weight: ?3kg
+@ d13 d 🦕 アルゼンチノサウルス
+L 35 dd:argentinosaurus ~ Length: ?35\.0m
+W 70000 dd:argentinosaurus ~ Weight: ?70000kg
+@ d14 d 🦖 ギガノトサウルス
+L 13 dd:giganotosaurus ~ Length: ?13\.0m
+@ d15 d 🦖 カルノタウルス
+L 8 dd:carnotaurus ~ Length: ?8\.0m
+@ d16 d 🦖 バリオニクス
+L 10 dd:baryonyx ~ Length: ?10\.0m
+W 2000 dd:baryonyx ~ Weight: ?2000kg
+@ d17 d 🦖 パキケファロサウルス
+L 3 dd:pachycephalosaurus ~ Length: ?3\.0m
+W 450 dd:pachycephalosaurus ~ Weight: ?450kg
+@ d18 d 🦖 デイノニクス
+L 3.4 dd:deinonychus ~ Length: ?3\.4m
+W 100 dd:deinonychus ~ Weight: ?100kg
+@ d19 d 🦖 ガリミムス
+L 6 dd:gallimimus ~ Length: ?6\.0m
+W 490 dd:gallimimus ~ Weight: ?490kg
+@ d20 d 🦖 オヴィラプトル
+L 2 dd:oviraptor ~ Length: ?2\.0m
+W 20 dd:oviraptor ~ Weight: ?20kg
+@ d21 d 🦕 プロトケラトプス
+L 1.8 dd:protoceratops ~ Length: ?1\.8m
+W 400 dd:protoceratops ~ Weight: ?400kg
+@ d22 d 🦖 テリジノサウルス
+L 10 dd:therizinosaurus ~ Length: ?10\.0m
+@ d23 d 🐦 ミクロラプトル
+L 0.8 dd:microraptor ~ Length: ?0\.8m
+W 1 dd:microraptor ~ Weight: ?1kg
+@ d24 d 🐦 始祖鳥[しそちょう]
+L 0.5 dd:archaeopteryx ~ Length: ?0\.5m
+@ d25 d 🦖 ディロフォサウルス
+L 7 dd:dilophosaurus ~ Length: ?7\.0m
+W 400 dd:dilophosaurus ~ Weight: ?400kg
+@ d26 d 🦖 コエロフィシス
+L 2 dd:coelophysis ~ Length: ?2\.0m
+W 27 dd:coelophysis ~ Weight: ?27kg
+@ d27 d 🦕 マイアサウラ
+L 9 dd:maiasaura ~ Length: ?9\.0m
+W 2500 dd:maiasaura ~ Weight: ?2500kg
+@ d28 d 🦕 エドモントサウルス
+L 13 dd:edmontosaurus ~ Length: ?13\.0m
+W 3400 dd:edmontosaurus ~ Weight: ?3400kg
+@ d29 d 🦕 スティラコサウルス
+L 5.5 dd:styracosaurus ~ Length: ?5\.5m
+W 2700 dd:styracosaurus ~ Weight: ?2700kg
+@ d30 d 🦖 ユタラプトル
+L 5.5 dd:utahraptor ~ Length: ?5\.5m
+W 350 dd:utahraptor ~ Weight: ?350kg
+@ d31 d 🦕 プシッタコサウルス
+L 2 dd:psittacosaurus ~ Length: ?2\.0m
+W 50 dd:psittacosaurus ~ Weight: ?50kg
+@ d32 d 🦕 プラテオサウルス
+L 7 dd:plateosaurus ~ Length: ?7\.0m
+W 4000 dd:plateosaurus ~ Weight: ?4000kg
+@ d33 d 🦕 マメンチサウルス
+L 22 dd:mamenchisaurus ~ Length: ?22\.0m
+@ d34 d 🦖 フクイラプトル
+L 4.2 dd:fukuiraptor ~ Length: ?4\.2m # 福井県[ふくいけん]で 見[み]つかった 恐竜[きょうりゅう]
+@ v01 v 🚄 新幹線[しんかんせん] N700S
+S 300 https://railway.jr-central.co.jp/train/shinkansen/n700s/ ~ 山 ?陽：300km/h # 山陽[さんよう] 新幹線[しんかんせん]を 走[はし]る とき
+L 25 https://railway.jr-central.co.jp/train/shinkansen/n700s/ ~ 中間車：25,000mm # まんなかの 車両[しゃりょう] 1両[りょう]の 長[なが]さ
+@ v02 v 🚅 リニア
+S 603 https://trafficnews.jp/post/39566 ~ 603km/h # 実験[じっけん]で 出[だ]した 世界記録[せかいきろく]
+@ v03 v ✈️ ジェット旅客機[りょかくき]（エアバス A350）
+S 916 https://trafficnews.jp/post/132666 ~ 916km/h
+@ v04 v ✈️ 2階[かい]だての 飛行機[ひこうき]（エアバス A380）
+L 72.7 https://www.cnn.co.jp/travel/35123358-2.html ~ ７２．７２メートル
+W 277000 https://www.cnn.co.jp/travel/35123358-2.html ~ 約２７万７０００キログラム # 人[ひと]や 荷物[にもつ]を のせない 重[おも]さ
+@ v05 v ✈️ ジャンボジェット（ボーイング 747-8）
+L 76.3 https://www.cnn.co.jp/travel/35123358-2.html ~ ７６．３メートル
+W 220128 https://www.cnn.co.jp/travel/35123358-2.html ~ ２２万１２８キログラム # 人[ひと]や 荷物[にもつ]を のせない 重[おも]さ
+@ v06 v 🚌 大型[おおがた]バス
+L 11 https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/kotsu/chiikikokyo/tsukau/busabout/kisochishiki.html ~ 11m×2\.5m
+@ v07 v 🚎 連節[れんせつ]バス
+L 18 https://bestcarweb.jp/?p=812895 ~ 全長18m # 2台[だい]つながった 長[なが]い バス
+@ v08 v 🚀 サターンV ロケット
+H 111 https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/ ~ 111 meters \(363 feet\) tall # 人[ひと]を 月[つき]まで はこんだ ロケット
+W 2800000 https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/ ~ weighed 2\.8 million kilograms # ねんりょうを いっぱいに した 重[おも]さ
+@ v09 v 🛰️ 国際宇宙[こくさいうちゅう]ステーション
+S 28000 https://nazology.kusuguru.co.jp/zukan/uchu/iss ~ 時速約2万8,000km # 90分[ぷん]で 地球[ちきゅう]を 1周[しゅう]
+L 109 https://www.nasa.gov/international-space-station/space-station-facts-and-figures/ ~ 356 feet \(109 meters\) end-to-end
+W 420000 https://nazology.kusuguru.co.jp/zukan/uchu/iss ~ 約420トン
+@ v10 v 🛰️ 探査機[たんさき] パーカー・ソーラー・プローブ
+S 700000 sn:mission/parker-solar-probe/ ~ 430,000 mph \(700,000 kph # 太陽[たいよう]の そばを 通[とお]る とき
+@ v11 v 🤿 しんかい6500
+D 6500 https://www.jamstec.go.jp/j/about/equipment/ships/shinkai6500.html ~ 6,?500 ?m # 人[ひと]が のって もぐる 船[ふね]
+@ t01 t 🗼 東京[とうきょう]スカイツリー
+H 634 https://news.livedoor.com/article/detail/11667056/ ~ 東京スカイツリー（634 m）
+@ t02 t 🗼 東京[とうきょう]タワー
+H 333 https://www.tokyotower.co.jp/about/ ~ 高さ333メートル
+@ t03 t 🏢 ブルジュ・ハリファ
+H 828 https://www.guinnessworldrecords.com/records/hall-of-fame/burj-khalifa-tallest-building-in-the-world.html ~ 828 m \(2,716 # 世界[せかい]で いちばん 高[たか]い ビル
+@ t04 t 🏢 上海[しゃんはい]タワー
+H 632 https://www.guinnessworldrecords.com/records/hall-of-fame/burj-khalifa-tallest-building-in-the-world.html ~ 632-m
+@ t05 t 🏢 あべのハルカス
+H 300 https://tabi-mag.jp/skyscraper-top50/ ~ あべのハルカス 300m
+@ t06 t 🏢 横浜[よこはま]ランドマークタワー
+H 296 https://tabi-mag.jp/skyscraper-top50/ ~ 横浜ランドマークタワー 296m
+@ t07 t 🗽 自由[じゆう]の 女神[めがみ]
+H 93 https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm ~ Ground to tip of torch 305'1" 92\.99m # 台[だい]も 入[い]れた 高[たか]さ
+@ t08 t 🧘 奈良[なら]の 大仏[だいぶつ]
+H 15 https://www.todaiji.or.jp/information/daibutsuden/ ~ 像高14\.98m
+@ t09 t 🧘 鎌倉[かまくら]の 大仏[だいぶつ]
+H 11.3 https://www.kotoku-in.jp/about.html ~ 像高約11\.3m
+W 121000 https://www.kotoku-in.jp/about.html ~ 重量約121t
+@ t10 t 🧍 牛久[うしく]大仏[だいぶつ]
+H 120 https://www.ana.co.jp/ja/vn/japan-travel-planner/ibaraki/0000006.html ~ 120メートルの青銅製 # 茨城県[いばらきけん]に 立[た]って いる 大仏[だいぶつ]
+@ t11 t 🛕 東寺[とうじ]の 五重塔[ごじゅうのとう]
+H 55 https://toji.or.jp/guide/gojunoto/ ~ 高さは約５５メートル # 木[き]で できた 日本一[にほんいち] 高[たか]い 塔[とう]
+@ t12 t 🌞 太陽[たいよう]の 塔[とう]
+H 70 https://taiyounotou-expo70.jp/about/ ~ 高さは約70メートル
+@ t13 t 🎡 オオサカホイール（観覧車[かんらんしゃ]）
+H 123 https://tabi-mag.jp/os0284/ ~ 高さ（123m）日本一
+@ t14 t 🗼 福岡[ふくおか]タワー
+H 234 https://www.fukuokatower.co.jp/ ~ 全長234m
+@ t15 t 🚇 六本木駅[ろっぽんぎえき]
+D 42.3 tb:subway-molestation/ ~ 六本木駅で地下42\.3m # 日本[にほん]の 地下鉄[ちかてつ]で いちばん 深[ふか]い 駅[えき]
+@ t16 t 🚇 青函[せいかん]トンネル
+D 240 https://www.jrhokkaido.co.jp/network/seikan/02.html ~ 最小土かぶりは100m、最大水深が140m # 海[うみ]の そこの 下[した]を 通[とお]る トンネル
+@ t17 t 🚢 タイタニック号[ごう]
+D 3800 https://trafficnews.jp/post/126676 ~ 3800 ?m # しずんで いる 深[ふか]さ
+@ n01 n 🏔️ エベレスト
+H 8848 sn:mars/facts/ ~ 8,848 meters # 世界[せかい]で いちばん 高[たか]い 山[やま]
+@ n02 n 🗻 富士山[ふじさん]
+H 3776 gs: ~ 富士山.{0,40}3776m
+@ n03 n ⛰️ 北岳[きただけ]
+H 3193 gs: ~ 北岳 【3D表示】 山梨県 [^【]{0,30}3193m # 日本[にほん]で 2番目[ばんめ]に 高[たか]い 山[やま]
+@ n04 n ⛰️ 高尾山[たかおさん]
+H 599 gs: ~ 高尾山 【3D表示】 東京都 関東山地 599m
+@ n05 n ⛰️ 筑波山[つくばさん]
+H 877 gs: ~ 筑波山 【3D表示】 茨城県 [^【]{0,20}877m
+@ n06 n 🌋 阿蘇山[あそさん]
+H 1592 gs: ~ 阿蘇山（高岳） 【3D表示】 熊本県 [^【]{0,30}1592m
+@ n07 n 🌋 桜島[さくらじま]
+H 1117 gs: ~ 桜島） 1117m
+@ n08 n ⛰️ 大雪山[たいせつざん]
+H 2291 gs: ~ 大雪山（旭岳） 【3D表示】 北海道 石狩山地 2291m
+@ n09 n ⛰️ 宮之浦岳[みやのうらだけ]
+H 1936 gs: ~ 宮之浦岳 【3D表示】 鹿児島県 [^【]{0,20}1936m # 屋久島[やくしま]に ある 山[やま]
+@ n10 n 🌲 レッドウッドの 木[き]
+H 112 https://www.nps.gov/redw/learn/nature/about-the-trees.htm ~ 367 feet \(112 m # 世界[せかい]で いちばん せの 高[たか]い しゅるいの 木[き]
+Y 2000 https://www.nps.gov/redw/learn/nature/about-the-trees.htm ~ ages of 2,000 years
+@ n11 n 🌲 シャーマン将軍[しょうぐん]の 木[き]
+H 83.8 https://www.nps.gov/seki/learn/nature/sherman.htm ~ 274\.9 83\.8 # 世界[せかい]で いちばん 大[おお]きい 木[き]
+@ n12 n 🌲 セコイアの 木[き]
+Y 3400 https://www.nps.gov/seki/learn/nature/bigtrees.htm ~ ages of up to 3,400 years
+@ n13 n 🌲 メトシェラの 木[き]
+Y 4765 https://www.nps.gov/brca/learn/nature/bristleconepine.htm ~ Methuselah" and is 4,765 years # ブリッスルコーンパインと いう マツの なかま
+@ n14 n 💦 称名滝[しょうみょうだき]
+H 350 https://hugkum.sho.jp/513160 ~ 約350m # 富山県[とやまけん]に ある 日本一[にほんいち]の 滝[たき]
+@ n15 n 💦 那智[なち]の 滝[たき]
+H 133 https://hugkum.sho.jp/513160 ~ 落差は約133m
+@ n16 n 🌊 チャレンジャー海淵[かいえん]
+D 10935 https://oceanservice.noaa.gov/facts/oceandepth.html ~ approximately 10,935 meters # 世界[せかい]で いちばん 深[ふか]い 海[うみ]
+@ n17 n 🌊 世界[せかい]の 海[うみ]の 平均[へいきん]
+D 3682 https://oceanservice.noaa.gov/facts/oceandepth.html ~ about 3,682 meters
+@ n18 n 🏞️ 田沢湖[たざわこ]
+D 423.4 gl: ~ 田沢湖 たざわこ 25\.80 249\.0 423\.4 # 日本[にほん]で いちばん 深[ふか]い 湖[みずうみ]
+@ n19 n 🏞️ 支笏湖[しこつこ]
+D 360.1 gl: ~ 支笏湖 しこつこ 78\.48 248\.0 360\.1
+@ n20 n 🏞️ 琵琶湖[びわこ]
+D 103.8 gl: ~ 琵琶湖 びわこ 669\.22 84\.547 103\.8 # 日本[にほん]で いちばん 広[ひろ]い 湖[みずうみ]
+@ n21 n 🏞️ 十和田湖[とわだこ]
+D 326.8 tb:lakedepth-top30/ ~ 十和田湖 とわだこ 青森県・秋田県 326\.8
+@ n22 n 🏞️ 摩周湖[ましゅうこ]
+D 211.4 tb:lakedepth-top30/ ~ 摩周湖 ましゅうこ 北海道 211\.4
+@ n23 n 🏞️ 洞爺湖[とうやこ]
+D 179.7 gl: ~ 洞爺湖 とうやこ 70\.72 83\.948 179\.7
+@ n24 n 🏞️ 中禅寺湖[ちゅうぜんじこ]
+D 163 tb:lakedepth-top30/ ~ 中禅寺湖 ちゅうぜんじこ 栃木県 163\.0
+@ n25 n 🏞️ 猪苗代湖[いなわしろこ]
+D 93.5 tb:lakedepth-top30/ ~ 猪苗代湖 いなわしろこ 福島県 93\.5
+@ n26 n 🏞️ 西湖[さいこ]
+D 71.5 tb:lakedepth-top30/ ~ 西湖 さいこ 山梨県 71\.5
+@ n27 n 🏞️ 芦[あし]ノ湖[こ]
+D 40.6 tb:lakedepth-top30/ ~ 芦ノ湖 あしのこ 神奈川県 40\.6
+@ n28 n 🏞️ サロマ湖[こ]
+D 19.6 tb:lakedepth-top30/ ~ サロマ湖 さろまこ 北海道 19\.6
+@ n29 n 🏞️ 浜名湖[はまなこ]
+D 13.1 gl: ~ 浜名湖 はまなこ 64\.91 0\.0 13\.1
+@ n30 n ⚡ かみなり
+T 27800 https://www.weather.gov/safety/lightning-temperature ~ 50,000 degrees Fahrenheit # かみなりが 通[とお]った 空気[くうき]の 温度[おんど]
+@ n31 n 🌋 キラウエア火山[かざん]の よう岩[がん]
+T 1170 https://www.usgs.gov/faqs/how-hot-a-hawaiian-volcano ~ about 1,170 degrees Celsius
+@ n32 n 🌊 海[うみ]の そこから ふき出[だ]す お湯[ゆ]
+T 371 https://oceanservice.noaa.gov/facts/vents.html ~ over 700° Fahrenheit # 水[みず]の 力[ちから]で おされて ふっとうしない
+@ n33 n 🥵 伊勢崎[いせさき]の いちばん 暑[あつ]い 日[ひ]
+T 41.8 jr: ~ 伊勢崎 41\.8 2025年8月5日 # 日本[にほん]で いちばん 高[たか]い 気温[きおん]
+@ n34 n 🥶 旭川[あさひかわ]の いちばん 寒[さむ]い 日[ひ]
+T -41 jr: ~ 旭川 \* -41\.0 # 日本[にほん]で いちばん 低[ひく]い 気温[きおん]
+@ n35 n 🏜️ デスバレーの いちばん 暑[あつ]い 日[ひ]
+T 57 https://www.nps.gov/deva/learn/nature/weather-and-climate.htm ~ 134°F \(57°C # 世界[せかい]で いちばん 高[たか]い 気温[きおん]
+@ n36 n 🌏 地球[ちきゅう]の まんなか
+T 5400 sn:earth/facts/ ~ 9,800 degrees Fahrenheit \(5,400
+@ n37 n 🌪️ 地球[ちきゅう]で いちばん 強[つよ]い 風[かぜ]
+S 400 sn:neptune/neptune-facts/ ~ 250 miles per hour \(400
+@ n38 n 🔊 音[おと]
+S 1225 https://www.grc.nasa.gov/www/k-12/BGP/sound.html ~ about 761 mph # 空気[くうき]の 中[なか]を つたわる 速[はや]さ
+@ x01 x ☀️ 太陽[たいよう]
+P 1400000 sn:sun/facts/ ~ 865,000 miles \(1\.4 million
+T 5500 sn:sun/facts/ ~ 10,000 °F \(5,500 # 表面[ひょうめん]の 温度[おんど]
+@ x02 x ☀️ 太陽[たいよう]の まんなか
+T 15000000 sn:sun/facts/ ~ 27 million degrees Fahrenheit \(15 million
+@ x03 x 🌑 水星[すいせい]
+P 4880 sn:mercury/facts/ ~ radius of 1,516 miles \(2,440
+T 430 sn:mercury/facts/ ~ 800°F \(430 # 昼[ひる]の 温度[おんど]
+@ x04 x 🌕 金星[きんせい]
+P 12104 sn:venus/facts/ ~ 7,521 miles \(12,104
+T 467 sn:venus/facts/ ~ 872 degrees Fahrenheit \(467 # いちばん あつい わく星[せい]
+@ x05 x 🌏 地球[ちきゅう]
+P 12756 sn:venus/facts/ ~ 12,756 kilometers\) for Earth
+@ x06 x 🔴 火星[かせい]
+P 6780 sn:mars/facts/ ~ radius of 2,106 miles \(3,390
+T -153 sn:mars/facts/ ~ -225 degrees Fahrenheit \(-153 # いちばん 寒[さむ]い とき
+@ x07 x 🟠 木星[もくせい]
+P 139822 sn:jupiter/jupiter-facts/ ~ \(69,911 kilometers # いちばん 大[おお]きい わく星[せい]
+@ x08 x 🪐 土星[どせい]
+P 120500 sn:saturn/facts/ ~ 74,897 miles \(120,500 # わっかは 入[い]れない 大[おお]きさ
+@ x09 x 🔵 天王星[てんのうせい]
+P 51118 sn:uranus/facts/ ~ 31,763 miles \(51,118
+T -224 sn:uranus/facts/ ~ -224\.2 degrees Celsius # いちばん 寒[さむ]い とき
+@ x10 x 🔵 海王星[かいおうせい]
+P 49528 sn:neptune/neptune-facts/ ~ 30,775 miles \(49,528
+@ x11 x ⚪ めい王星[おうせい]
+P 2377 sn:dwarf-planets/pluto/facts/ ~ 1,477 miles \(2,377
+T -232 sn:dwarf-planets/pluto/facts/ ~ -387°F \(-232
+@ x12 x 🌕 月[つき]
+P 3480 sn:moon/facts/ ~ 1,080 miles \(1,740
+T 127 sn:moon/facts/ ~ 260 degrees Fahrenheit \(127 # 昼[ひる]の 温度[おんど]
+@ x13 x 🌑 月[つき]の 夜[よる]
+T -173 sn:moon/facts/ ~ -280 degrees Fahrenheit \(-173
+@ x14 x 🪨 ケレス
+P 952 sn:dwarf-planets/ceres/facts/ ~ radius of 296 miles \(476 # 火星[かせい]と 木星[もくせい]の 間[あいだ]に ある 小[ちい]さな 星[ほし]
+@ x15 x ⚪ ガニメデ
+P 5260 sn:jupiter/jupiter-moons/ganymede/facts/ ~ \(5,260 kilometers # 木星[もくせい]の 月[つき]。水星[すいせい]より 大[おお]きい
+@ x16 x 🟡 タイタン
+P 5150 sn:saturn/moons/titan/facts/ ~ 1,600 miles \(2,575 # 土星[どせい]の 月[つき]
+T -179 sn:saturn/moons/titan/facts/ ~ -179 degrees Celsius
+@ x17 x ⚪ エウロパ
+P 3100 sn:jupiter/jupiter-moons/europa/europa-facts/ ~ 1,940 miles \(3,100 # 木星[もくせい]の 月[つき]。氷[こおり]の 下[した]に 海[うみ]が あると 考[かんが]えられて いる
+@ x18 x 🔵 トリトン
+T -235 sn:neptune/neptune-facts/ ~ minus 235 degrees Celsius # 海王星[かいおうせい]の 月[つき]
+@ x19 x 💨 金星[きんせい]の 風[かぜ]
+S 360 sn:venus/facts/ ~ 224 mph \(360 # 空[そら]の 高[たか]い 所[ところ]で ふく 風[かぜ]
+@ x20 x 🌀 木星[もくせい]の 風[かぜ]
+S 539 sn:jupiter/jupiter-facts/ ~ 335 miles per hour \(539
+@ x21 x 🌬️ 海王星[かいおうせい]の 風[かぜ]
+S 2000 sn:neptune/neptune-facts/ ~ 1,200 miles per hour \(2,000 # 地球[ちきゅう]の いちばん 強[つよ]い 風[かぜ]は 400km
+@ g01 g 👧 小学[しょうがく]1年生[ねんせい]くらいの 女[おんな]の子[こ]
+H 1.16 mx: ~ 6 歳 115\.8 # 6さいの 平均[へいきん]
+W 21 mx: ~ 18\.7 21\.0 23\.7 26\.9 # 6さいの 平均[へいきん]
+@ g02 g 👧 小学[しょうがく]3年生[ねんせい]くらいの 女[おんな]の子[こ]
+H 1.28 mx: ~ 8 127\.7 # 8さいの 平均[へいきん]
+W 26.9 mx: ~ 18\.7 21\.0 23\.7 26\.9 # 8さいの 平均[へいきん]
+@ g03 g 🚶 歩[ある]く 人[ひと]
+S 4.5 sd:galapagos-giant-tortoise ~ 2\.8 miles per hour \(4\.5
+@ g04 g 🏃 ウサイン・ボルト
+S 37.6 gw:fastest-run-100-metres-male ~ 9\.58 seconds # 100メートルを 9.58秒[びょう]で 走[はし]った ときの 平均[へいきん]
+@ g05 g ⚾ プロ野球[やきゅう]せん手[しゅ]の 世界一[せかいいち] 速[はや]い ボール
+S 170 gw:fastest-baseball-pitch-(male) ~ 170\.2686 km/h
+@ g06 g 🏸 バドミントンの スマッシュ
+S 426 gw:fastest-badminton-hit-in-competition-(male) ~ 426 kph # 試合[しあい]で 出[で]た 記録[きろく]
+@ g07 g 👵 世界一[せかいいち] 長生[ながい]きした 人[ひと]
+Y 122 gw:oldest-person ~ 122 years 164 days # フランスの ジャンヌ・カルマンさん
+@ g08 g 🤿 スキューバダイビングの 世界記録[せかいきろく]
+D 332 gw:deepest-scuba-dive-(male) ~ 332\.35 m
+@ g09 g 🪙 金[きん]が とける 温度[おんど]
+T 1064 pc:Gold ~ 融点 1064
+@ g10 g 🥈 銀[ぎん]が とける 温度[おんど]
+T 962 pc:Silver ~ 融点 962
+@ g11 g 🔩 鉄[てつ]が とける 温度[おんど]
+T 1538 pc:Iron ~ 融点 1538
+@ g12 g 🥫 アルミが とける 温度[おんど]
+T 660 pc:Aluminum ~ 融点 660
+@ g13 g 💡 タングステンが とける 温度[おんど]
+T 3422 pc:Tungsten ~ 融点 3422 # いちばん とけにくい 金[きん]ぞく
+@ g14 g 🥄 すずが とける 温度[おんど]
+T 232 pc:Tin ~ 融点 232
+@ g15 g 🌡️ 水銀[すいぎん]が こおる 温度[おんど]
+T -39 pc:Mercury ~ 融点 -39 # いつもは とけて いる 金[きん]ぞく
+@ g16 g ✋ ガリウムが とける 温度[おんど]
+T 30 pc:Gallium ~ 融点 30 # 手[て]の 上[うえ]で とける 金[きん]ぞく
+@ g17 g 🧊 えき体[たい]ちっ素[そ]
+T -196 pc:Nitrogen ~ 沸点 -196 # バナナも かちかちに こおる
+@ g18 g 🎈 えき体[たい]ヘリウム
+T -269 pc:Helium ~ 沸点 -269
+@ g19 g 🧊 ドライアイス
+T -79 https://www.nifs.ac.jp/edu/h-renkei/infoPDF/008.pdf ~ -79℃
+@ g20 g 🫖 ふっとうした お湯[ゆ]
+T 100 pc:Water ~ 沸点 100
+@ g21 g 🧊 水[みず]が こおる 温度[おんど]
+T 0 pc:Water ~ 融点 0
+@ g22 g 🤒 人[ひと]の 体[からだ]
+T 37 https://www.terumo-taion.jp/health/temperature/01.html ~ 37℃は平熱

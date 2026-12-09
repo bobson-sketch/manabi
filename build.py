@@ -1,4 +1,4 @@
-"""5 つのアプリを組み立てる。使い方: python3 build.py [アプリ名 …] [--no-fonts]
+"""アプリを組み立てる。使い方: python3 build.py [アプリ名 …] [--no-fonts]
 
 <app>/app.json・app.css・app.js と base.css・base.js・shell.html から 2 つを作る。
 - <app>/index.html     子ども用（GitHub Pages）。外部ドメインの読み込みもリンクもない
@@ -6,20 +6,36 @@
 """
 import json, os, re, sys, urllib.parse, urllib.request
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
-APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo"]
+APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi"]
+RULE = "1 回まちがえるとヒントを出し、2 回まちがえると答えと考え方を出します。まちがえた問題は「にがて」にたまり、2 回続けて 1 回目で正解すると消えます。記録はこの端末のブラウザにだけ残ります。"
 rd = lambda p: open(p, encoding="utf-8").read()
 GF = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">'
 SW = 'if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});\nif("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});\ntry{if(sessionStorage.getItem("manabi")){const a=document.createElement("a");a.href="/manabi/";a.textContent="← まなびに もどる";a.style.cssText="display:flex;align-items:center;min-height:44px;padding:0 16px;background:#ffc94d;color:#3b2a06;font-weight:700;font-size:16px;text-decoration:none";document.body.prepend(a)}}catch(e){}'
 swjs = lambda name, fonts="true", more="[]": rd("sw-common.js").replace("@NAME@", name).replace("@FONTS@", fonts).replace("MORE = []", "MORE = " + more)
+def items(m):
+    """どっちが すごい？ の数字。items.txt から画面用のデータと、親用の版にだけ付ける出典の一覧を作る"""
+    sys.path.insert(0, "dotchi"); import items as I, html
+    o, bad = I.load()
+    if bad: sys.exit("\n".join(bad))
+    n = lambda x: int(x) if x == int(x) else x
+    def far(t, a, b):
+        a, b = sorted((a, b), key=lambda v: v["lo"] + v["hi"]); lo, hi = b["lo"], a["hi"]
+        return (1 + (lo - hi) / (10 + min(abs(lo), abs(hi))) if t == "T" else lo / hi) >= (1.4 if t == "Y" else 1.15)
+    vs = {t: [x["v"][t] for x in o if t in x["v"]] for t in I.THEMES}; p = sum(far(t, v[i], v[j]) for t, v in vs.items() for i in range(len(v)) for j in range(i))
+    m["note"] = [s.replace("{{n}}", str(len(o))).replace("{{v}}", str(sum(map(len, vs.values())))).replace("{{p}}", f"{p // 1000 * 1000:,}".replace(",", "") + " ") .replace("  ", " ") for s in m["note"]]
+    data = "[\n" + ",\n".join(json.dumps([x["i"], x["e"], x["n"], {t: [n(v["lo"]), n(v["hi"])] + ([v["note"]] if v["note"] else []) for t, v in x["v"].items()}], ensure_ascii=False, separators=(",", ":")) for x in o) + "\n]"
+    src = "".join(f'<li>{html.escape(I.RUBY.sub(chr(92) + "1", x["n"]))}: ' + "、".join(f'<a href="{html.escape(u)}">{html.escape(I.host(u))}</a>' for u in dict.fromkeys(v["src"] for v in x["v"].values())) + "</li>" for x in o)
+    return data, f'<details class="src"><summary>数字の出典</summary><ol>{src}</ol></details>'
 def build(a, fonts):
-    m = json.loads(rd(f"{a}/app.json")); color = m["color"]
+    m = json.loads(rd(f"{a}/app.json")); color = m["color"]; js = rd("base.js") + rd(f"{a}/app.js"); src = ""
+    if a == "dotchi": data, src = items(m); assert js.count("/*ITEMS*/[]") == 1; js = js.replace("/*ITEMS*/[]", data)
     head = f'<meta name="apple-mobile-web-app-title" content="{m["short"]}">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="theme-color" content="{color}">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-192.png">\n<link rel="stylesheet" href="fonts/fonts.css">'
-    def make(h, sw):
+    def make(h, sw, more=""):
         s = rd("shell.html")
-        for k, v in dict(title=m["title"], head=h, css=rd(f"{a}/app.css") + rd("base.css") + rd(f"{a}/app.css").split("/*AFTER*/")[-1], topextra=m.get("topextra", ""), extra=m.get("extra", ""), note="".join(f"<p>{p}</p>\n" for p in m["note"]), js=rd("base.js") + rd(f"{a}/app.js"), sw=sw).items():
+        for k, v in dict(title=m["title"], head=h, css=rd(f"{a}/app.css") + rd("base.css") + rd(f"{a}/app.css").split("/*AFTER*/")[-1], topextra=m.get("topextra", ""), extra=m.get("extra", ""), note="".join(f"<p>{p}</p>\n" for p in m["note"]) + more, rule=m.get("rule", RULE), js=js, sw=sw).items():
             s = s.replace("{{" + k + "}}", v)
         assert "{{" not in s, re.findall(r"\{\{\w+", s); return s
-    os.makedirs("out", exist_ok=True); open(f"out/{a}.html", "w", encoding="utf-8").write(make(GF, ""))
+    os.makedirs("out", exist_ok=True); open(f"out/{a}.html", "w", encoding="utf-8").write(make((f'<meta name="claude:search" content="{m["search"]}">\n' if "search" in m else "") + GF, "", src))
     page = make(head, SW); assert not re.search(r'https?://(?!www\.w3\.org)', page), a
     open(f"{a}/index.html", "w", encoding="utf-8").write(page); open(f"{a}/sw.js", "w", encoding="utf-8").write(swjs("manabi-" + a))
     ic = lambda n, s, p: dict(src=n, sizes=f"{s}x{s}", type="image/png", purpose=p)
