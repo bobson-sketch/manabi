@@ -250,7 +250,7 @@ const SB = (() => {
   const APPS = [
     ['fushigi', '../fushigi-zukan/', 'ふしぎ ずかん', 10, 'まい', one('fushigi-rec-v1')], ['dotchi', 'dotchi/', 'どっちが すごい？', 10, 'もん', arr('dotchi-rec-v1')], ['robot', 'robot/', 'ロボット めいろ', 3, 'めん', one('robot-rec-v1')],
     ['moji', '../moji-renshu/', 'もじ', 5, 'もじ', () => map(raw('kanaRen.days'), v => v)], ['tashihiki', 'tashihiki/', 'たしざん ひきざん', 10, 'もん', arr('tashihiki-rec-v1')], ['okane', 'okane/', 'おかね', 10, 'もん', arr('okane-rec-v1')], ['tokei', '../tokei-renshu/', 'とけい', 10, 'もん', old('tokei-rec-v1')],
-    ['kanji', '../kanji-renshu/', '漢字', 10, 'もん', old('kanji3-rec-v1')], ['keisan', '../keisan-renshu/', '計算', 10, 'もん', old('keisan-rec-v1')], ['bunshodai', 'bunshodai/', '文章題', 5, 'もん', arr('bunshodai-rec-v1')], ['romaji', 'romaji/', 'ローマ字', 10, 'もん', arr('romaji-rec-v1')], ['chizukigo', 'chizukigo/', '地図記号', 10, 'もん', arr('chizukigo-rec-v1')]
+    ['kanji', '../kanji-renshu/', '漢字', 10, 'もん', old('kanji3-rec-v1')], ['keisan', '../keisan-renshu/', '計算', 10, 'もん', old('keisan-rec-v1')], ['bunshodai', 'bunshodai/', '文章題', 5, 'もん', arr('bunshodai-rec-v1')], ['romaji', 'romaji/', 'ローマ字', 10, 'もん', arr('romaji-rec-v1')], ['chizukigo', 'chizukigo/', '地図記号', 10, 'もん', arr('chizukigo-rec-v1')], ['todofuken', 'todofuken/', '都道府県', 10, 'もん', arr('todofuken-rec-v1')]
   ].map(([id, href, name, need, unit, read]) => ({ id, href, name, need, unit, read }));
   const ok = v => v && typeof v === 'object' && v.g && typeof v.g === 'object' && Array.isArray(v.o) && Array.isArray(v.a);
   const load = () => { for (const k of [KEY, KEY + '.bak']) { const v = raw(k); if (ok(v)) return { b: 0, r: {}, n: null, q: null, s: true, ...v }; } return null; };
@@ -261,7 +261,7 @@ const SB = (() => {
   function advise(S, D) {
     const t = day(); if (S.r && S.r.d === t && APPS.some(a => a.id === S.r.a)) return;
     const last = a => Object.entries(D[a.id]).filter(([d, n]) => n > 0 && d < t).map(([d]) => d).sort().pop() || '', c = APPS.filter((a, i) => i < 3 || Object.values(D[a.id]).some(n => n > 0)), y = obj(S.r).a;
-    let h = 0; for (const x of t) h = h * 31 + x.charCodeAt(0) >>> 0; const p = c.filter(a => a.id !== y || c.length < 2).sort((a, b) => last(a) < last(b) ? -1 : last(a) > last(b) ? 1 : (APPS.indexOf(a) + h) % 12 - (APPS.indexOf(b) + h) % 12); S.r = { d: t, a: p[0].id };
+    let h = 0; for (const x of t) h = h * 31 + x.charCodeAt(0) >>> 0; const p = c.filter(a => a.id !== y || c.length < 2).sort((a, b) => last(a) < last(b) ? -1 : last(a) > last(b) ? 1 : (APPS.indexOf(a) + h) % APPS.length - (APPS.indexOf(b) + h) % APPS.length); S.r = { d: t, a: p[0].id };
   }
   // 各アプリの記録を読み、まだ渡していないスタンプを足す。S を返す
   function sync() {
@@ -647,7 +647,7 @@ function diary() { // 4 週間のこよみ。もらった数を出す
   const g = Object.entries(R.g[SB.day()] || {}), a = SB.APPS.find(x => x.id === R.r.a), got = a && (R.g[SB.day()] || {})[a.id];
   return card(el('h2', {}, 'きょうの スタンプ'), el('div', { className: 'td' }, g.length ? g.map(([i, n]) => el('span', {}, `${yomi(i)} ${n}こ`)) : el('span', {}, 'まだ ないよ')), a && !got ? el('p', { style: 'font-weight:700;margin:10px 0 0' }, `きょうの おすすめは「${yomi(a.id)}」。${a.need}${a.unit}で 2こ もらえるよ。`) : null, el('h2', { style: 'margin-top:16px' }, 'こよみ'), el('div', { className: 'cal' }, [...'にげかすもきど'].map(x => el('b', {}, x)), c));
 }
-const YOMI = { kanji: 'かんじ', keisan: 'けいさん', bunshodai: 'ぶんしょうだい', romaji: 'ローマじ', chizukigo: 'ちずきごう' }, yomi = i => YOMI[i] || SB.APPS.find(a => a.id === i)?.name || i;
+const YOMI = { kanji: 'かんじ', keisan: 'けいさん', bunshodai: 'ぶんしょうだい', romaji: 'ローマじ', chizukigo: 'ちずきごう', todofuken: 'とどうふけん' }, yomi = i => YOMI[i] || SB.APPS.find(a => a.id === i)?.name || i;
 function draw() { $('stage').replaceChildren(...(view ? [show(BYS[view])] : [now(), album(), diary()])); $('snd').setAttribute('aria-pressed', !!R.s); }
 $('modes').hidden = $('lv').hidden = $('rec').hidden = true;
 $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };

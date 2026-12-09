@@ -65,7 +65,7 @@ function diary() { // 4 週間のこよみ。もらった数を出す
   const g = Object.entries(R.g[SB.day()] || {}), a = SB.APPS.find(x => x.id === R.r.a), got = a && (R.g[SB.day()] || {})[a.id];
   return card(el('h2', {}, 'きょうの スタンプ'), el('div', { className: 'td' }, g.length ? g.map(([i, n]) => el('span', {}, `${yomi(i)} ${n}こ`)) : el('span', {}, 'まだ ないよ')), a && !got ? el('p', { style: 'font-weight:700;margin:10px 0 0' }, `きょうの おすすめは「${yomi(a.id)}」。${a.need}${a.unit}で 2こ もらえるよ。`) : null, el('h2', { style: 'margin-top:16px' }, 'こよみ'), el('div', { className: 'cal' }, [...'にげかすもきど'].map(x => el('b', {}, x)), c));
 }
-const YOMI = { kanji: 'かんじ', keisan: 'けいさん', bunshodai: 'ぶんしょうだい', romaji: 'ローマじ', chizukigo: 'ちずきごう' }, yomi = i => YOMI[i] || SB.APPS.find(a => a.id === i)?.name || i;
+const YOMI = { kanji: 'かんじ', keisan: 'けいさん', bunshodai: 'ぶんしょうだい', romaji: 'ローマじ', chizukigo: 'ちずきごう', todofuken: 'とどうふけん' }, yomi = i => YOMI[i] || SB.APPS.find(a => a.id === i)?.name || i;
 function draw() { $('stage').replaceChildren(...(view ? [show(BYS[view])] : [now(), album(), diary()])); $('snd').setAttribute('aria-pressed', !!R.s); }
 $('modes').hidden = $('lv').hidden = $('rec').hidden = true;
 $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };

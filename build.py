@@ -6,7 +6,7 @@
 """
 import json, os, re, sys, urllib.parse, urllib.request
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
-APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi", "robot", "stamp"]
+APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi", "robot", "todofuken", "stamp"]
 RULE = "1 回まちがえるとヒントを出し、2 回まちがえると答えと考え方を出します。まちがえた問題は「にがて」にたまり、2 回続けて 1 回目で正解すると消えます。記録はこの端末のブラウザにだけ残ります。"
 DEMO = 'if(!SB.total(R)){R.b=40;SB.save(R);draw()}$("stage").after(el("p",{style:"color:var(--on);font-weight:700;margin:0"},"これは見本です。ためしに開けられるように、スタンプを 40 こ入れてあります。"),card(el("h2",{},"見本：へんてこの 12 枚"),el("div",{className:"al"},WEIRD.map(s=>el("button",{on:()=>{view=s.id;draw();scrollTo({top:0})}},H("span","",art(s)),tx(s.t))))));'
 rd = lambda p: open(p, encoding="utf-8").read()
@@ -33,6 +33,11 @@ def build(a, fonts):
     if a == "robot":
         w = [[l[2:] for l in rd("robot/stages.txt").split("\n") if l[:2] == f"{k} "] for k in range(1, 7)]; assert all(len(x) == 24 for x in w) and js.count("/*STAGES*/[]") == 1
         js = js.replace("// ---------- ロボット めいろ ----------", rd("robot/core.js") + "// ---------- ロボット めいろ ----------", 1).replace("/*STAGES*/[]", json.dumps(w, separators=(",", ":"))); m["note"] = [s.replace("{{n}}", str(sum(map(len, w)))) for s in m["note"]]
+    if a == "todofuken":
+        sys.path.insert(0, "todofuken"); import pref as F; o, bad = F.load()
+        if bad: sys.exit("\n".join(bad))
+        mp = json.loads(rd("todofuken/map.json")); D = [[x["n"], x["c"], mp["p"][str(x["i"])]["d"], mp["p"][str(x["i"])]["b"], mp["p"][str(x["i"])]["c"], mp["p"][str(x["i"])]["n"], [[q["k"], q["t"]] for q in x["q"]]] for x in o]
+        assert js.count("/*PREF*/[]") == 1; js = js.replace("/*PREF*/[]", "[\n" + ",\n".join(json.dumps(d, ensure_ascii=False, separators=(",", ":")) for d in D) + "\n]"); m["note"] = [s.replace("{{n}}", str(sum(len(x["q"]) for x in o))) for s in m["note"]]
     if a == "stamp":
         # 絵は「どっちが すごい？」とロボットのものを使い、名前もそこから取る
         sys.path.insert(0, "dotchi"); import items as I

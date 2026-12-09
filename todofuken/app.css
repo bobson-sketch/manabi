@@ -1,0 +1,14 @@
+/* VOICE: 旅の 案内人。  IDEA: かべに はった 白地図を ぬっていく。  PICTURE: 海に うかぶ 日本地図。
+   COLOUR and TYPE: 海の 青、生成りの 陸、ぬった ところは 朱と 金。  LAYOUT: 問い、地図、選択肢、せいは マップ。 */
+:root{--bg:light-dark(#1f8fb8,#0c2733);--paper:light-dark(#fff,#173a48);--ink:light-dark(#10313d,#eaf7fb);--on:light-dark(#fff,#cfeaf4);--soft:light-dark(#4c6b76,#a3c8d5);--line:light-dark(#cfe2ea,#3d6473);--card:light-dark(#eaf5f9,#214a5a);--chip:light-dark(#d3ebf4,#275669);--go:light-dark(#10313d,#7fd3ee);--got:light-dark(#fff,#0c2733);
+--sea:light-dark(#bfe3f2,#0f3140);--land:light-dark(#fffaf0,#56707a);--edge:light-dark(#8a7a5c,#16323e);--hit:#ff8a3c}
+/*AFTER*/
+.jm{display:block;width:100%;max-height:43svh;border-radius:18px;background:var(--sea);margin:0 0 12px;touch-action:manipulation}.jm path{fill:var(--land);stroke:var(--edge);stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-width:1.3}.jm .off{opacity:.45}.jm.tap path:not(.off){cursor:pointer}
+.jm .hi{fill:var(--hit)}.jm .ok{fill:#35b36b}.jm .ng{fill:#e26b5e}.jm .via{fill:#ffd35c}.jm .goal{fill:#e2362a}.jm .now{fill:var(--hit)}.jm .nb{fill:light-dark(#d9f0c4,#7fa06a)}
+.jm text{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;text-anchor:middle;fill:light-dark(#10313d,#fff);paint-order:stroke;stroke:light-dark(#fff,#10313d);stroke-linejoin:round;pointer-events:none}.jm .bx{fill:none;stroke:var(--soft);stroke-dasharray:6 5}
+.jm .l1{fill:light-dark(#ffd9b8,#9a6a44)}.jm .l2{fill:light-dark(#ff8a5c,#e0764a)}.jm .l3{fill:#f5b301}
+.sh{display:block;width:min(70%,240px);height:210px;margin:0 auto 12px}.sh path{fill:var(--hit);stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.tr{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 10px;font-weight:700;font-size:15px;line-height:1.9}.tr b{background:var(--chip);border-radius:9px;padding:0 8px}.tr b.g{background:#e2362a;color:#fff}
+.nx{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}.nx button{min-height:56px;border-radius:14px;background:var(--card);font-weight:700;font-size:17px;line-height:1.9;padding:2px 6px}.nx small{display:block;font-size:12px;line-height:1.3;color:var(--soft);padding-bottom:4px}.nx button:active{transform:translateY(2px)}.nx .un{background:none;border:3px solid var(--line)}
+.ma h2{margin:0 0 8px;font-size:19px;font-weight:900}.ma .jm{max-height:none}.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-weight:700;margin:0 0 8px}.lg i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:5px;border:1px solid var(--edge)}
+.pc{background:var(--card);border-radius:16px;padding:10px 14px}.pc h3{margin:0;font-size:24px;font-weight:900;line-height:1.9}.pc p{margin:0 0 4px;line-height:1.9}.pc ul{margin:4px 0;padding-left:1.2em}.pc li{line-height:1.95}
