@@ -133,7 +133,9 @@ addEventListener('pointerdown', () => touched = true, { once: true });
 // 漢字・カタカナ・数字のあとは声のほうが正しく読むので変えない（数字のあとを「わ」にすると「3羽」と読まれる）。「はは」「せいは（制覇）」と、ことば 1 つだけの読み上げも変えない
 const koe = t => { t = String(t); return /[ 　、。？！?!「]/.test(t.trim()) ? t.replace(/([ぁ-ゖ」□])([はへ])(?=[ 　、。？！?!「『（(…〜0-9０-９]|$)/g, (m, a, b, i, s) => { const w = s.slice(0, i + 2).split(/[ 　、。？！?!「『（(・]/).pop(); return /^(はは|せいは|へへ+)$/.test(w) ? m : a + (b === 'は' ? 'わ' : 'え'); }) : t; };
 // ふりがなが付いた字は、ふりがなで読ませる。「時[じ]こく」を「ときこく」、「海[かい]そう」を「うみそう」と読まれないように
-const spoken = t => koe(String(t).replace(RB, '$2')).replace(/ /g, '');
+// 声がひらがなのままだと読みちがえることばは、カタカナで渡す。「じてんしゃ」は、文の切れ目に来ると「じてんしや」と読まれる
+const KAKI = [[/じてんしゃ/g, 'ジテンシャ']];
+const spoken = t => KAKI.reduce((s, [a, b]) => s.replace(a, b), koe(String(t).replace(RB, '$2'))).replace(/ /g, '');
 function say(t, lang = 'ja-JP') { try { speechSynthesis.cancel(); if (!R.s || !touched || !t) return; const u = new SpeechSynthesisUtterance(spoken(t)); u.lang = lang; u.rate = .95; speechSynthesis.speak(u); } catch (e) {} }
 function tone(fs) {
   if (!R.s) return;
