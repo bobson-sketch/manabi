@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>時こくと時間</title>
+<meta name="apple-mobile-web-app-title" content="時こく">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2f7d5b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE: いっしょに数える先生。  IDEA: 黒板の時計と、ノートにかく数直線。  PICTURE: 文字ばんの時計と、ちょうどの時こくで区切った線。
+   COLOUR and TYPE: 深い緑の黒板、生成りの紙、黄色のチョーク。  LAYOUT: 時計、問い、答えの箱、数字のボタン。 */
+:root{--bg:light-dark(#2f7d5b,#0f2a1f);--paper:light-dark(#fffdf6,#1c3a2d);--ink:light-dark(#173328,#eaf6ef);--on:light-dark(#fff,#cfe8db);--soft:light-dark(#557064,#a6c7b7);--line:light-dark(#d2e2d8,#3f6253);--card:light-dark(#edf5ef,#26493a);--chip:light-dark(#dcefe3,#2b5544);--go:light-dark(#173328,#ffd35c);--got:light-dark(#fff,#0f2a1f);--chalk:#ffd35c}
+/*AFTER*/
+.lv button{color:var(--ink)}.em1{font-size:46px;display:block;text-align:center;margin-bottom:4px}
+.clk{display:block;width:min(46vw,190px);margin:0 auto 10px}.clk.sm{width:min(30vw,120px);margin:6px auto}
+.clk .fc{fill:light-dark(#fff,#24443a);stroke:var(--ink);stroke-width:3.5}.clk .mt{stroke:var(--soft);stroke-width:1}.clk .ht{stroke:var(--ink);stroke-width:2.4}
+.clk text{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:12.5px;text-anchor:middle;fill:var(--ink)}
+.clk .hh{stroke:#e2362a;stroke-width:6;stroke-linecap:round}.clk .mh{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}.clk .pin{fill:var(--ink)}
+.two{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:6px}.two b{font-size:26px;color:var(--soft)}.two .clk.sm{margin:0}
+.ansb.tm{flex-wrap:wrap;gap:6px 6px}.ansb.tm>span{font-size:22px}
+.box{min-width:70px;min-height:56px;padding:2px 8px;border:3px solid var(--line);border-radius:14px;background:var(--paper);font-size:32px;font-weight:900;line-height:1.45;text-align:center;font-variant-numeric:tabular-nums}.box.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--chalk)}
+.aps{display:flex;gap:4px;margin-right:4px}.ap{min-height:48px;padding:0 10px;border-radius:12px;background:var(--card);font-weight:700;font-size:16px;line-height:1.9}.ap[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tl{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 4px}.tl text{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;fill:var(--ink)}
+.tl .ax{stroke:var(--ink);stroke-width:2.5}.tl .tk{stroke:var(--ink);stroke-width:2.5}.tl .ev{stroke:#e2362a;fill:#e2362a}.tl .arc{fill:none;stroke:light-dark(#1d8a5a,#7fe0b0);stroke-width:2.5}
+.tl .d{font-size:14px;fill:light-dark(#1d8a5a,#7fe0b0)}.tl .tt{font-size:12.5px}
+.why{background:light-dark(#fff6d6,#4a4320);border-radius:12px;padding:6px 12px;margin:6px 0}.why p{margin:2px 0}
+.big{font-size:clamp(28px,9vw,48px)}
+:root{color-scheme:light dark;--ok:light-dark(#087a4c,#6fdca6);--ng:light-dark(#b4372b,#ff9d8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip;word-break:auto-phrase;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+rt{font-size:.5em;font-weight:500;line-height:1.1}
+.rb{line-height:1.95}
+.em{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;font-style:normal;font-weight:400;line-height:1}
+.top,main,.foot{max-width:720px;margin:0 auto;padding:0 max(3.5vw,12px)}
+.top{display:flex;gap:10px;align-items:center;padding-top:12px}
+h1{margin:0 auto 0 0;font-size:clamp(23px,6vw,32px);font-weight:900;line-height:1.2;color:var(--on)}
+.ic{width:48px;height:48px;border-radius:50%;background:var(--paper);display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic[aria-pressed=false] .on,.ic[aria-pressed=true] .off{display:none}
+main{padding-top:10px;padding-bottom:16px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.seg{display:flex;gap:3px;padding:4px;background:var(--paper);border-radius:26px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;min-height:44px;padding:2px 10px;border-radius:22px;font-weight:700;font-size:16px;line-height:1.25;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lv{display:flex;flex-wrap:wrap;gap:6px}
+.lv button{flex:1 1 auto;min-height:44px;padding:3px 10px;border-radius:12px;background:var(--chip);font-weight:700;font-size:15px;line-height:1.25}
+.lv button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.cd{background:var(--paper);border-radius:24px;padding:14px clamp(12px,3.6vw,26px) 18px;box-shadow:0 6px 0 rgba(0,0,0,.16)}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dots{display:flex;gap:5px;flex:1;flex-wrap:wrap}.dots i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--line)}
+.dots i.o{background:var(--ok);border-color:var(--ok)}.dots i.x{background:var(--ng);border-color:var(--ng)}.dots i.c{border-color:var(--ink)}
+.hd .ic{background:var(--card)}
+.q{margin:0 0 12px;font-size:clamp(20px,5.2vw,25px);font-weight:700;line-height:1.55}.q.rb{line-height:1.95}
+.big{font-size:clamp(38px,11vw,60px);font-weight:900;line-height:1.25;text-align:center;margin:4px 0 12px;overflow-wrap:anywhere}
+.ops{display:grid;gap:9px}.ops.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op{min-height:58px;padding:7px 14px;border-radius:16px;background:var(--card);border:3px solid transparent;font-weight:700;font-size:clamp(18px,4.8vw,22px);line-height:1.4;text-align:center}
+.op[disabled]{cursor:default}.op.ok{border-color:var(--ok)}.op.ng{border-color:var(--ng);opacity:.65}
+.fb{margin:12px 0 0;padding:10px 14px;border-radius:16px;background:var(--card);animation:up .25s ease-out}
+.fb b.t{display:block;font-size:20px;font-weight:900}.fb.ok b.t{color:var(--ok)}.fb.ng b.t{color:var(--ng)}.fb p{margin:2px 0 4px}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.bt{min-height:56px;padding:6px 18px;border-radius:18px;font-weight:900;font-size:19px;background:var(--card);line-height:1.25}
+.bt.go{background:var(--go);color:var(--got);width:100%;margin-top:10px}.bt[disabled]{opacity:.45;cursor:default}
+.bt:active,.op:not([disabled]):active,.key:active{transform:translateY(2px)}
+.ansb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;font-size:22px;font-weight:700}
+.ansb output{min-width:118px;min-height:56px;padding:2px 14px;border:3px solid var(--ink);border-radius:14px;font-size:34px;font-weight:900;line-height:1.45;text-align:center;font-variant-numeric:tabular-nums}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;max-width:480px;margin:0 auto}
+.key{min-height:52px;border-radius:14px;background:var(--card);font-weight:900;font-size:23px;line-height:1}
+.key.go{background:var(--go);color:var(--got);font-size:18px}.key[disabled]{opacity:.45}
+.score{font-size:60px;font-weight:900;line-height:1.1;margin:0}.center{text-align:center}
+.hm{width:130px;height:130px;display:block;margin:0 auto}.hm path{fill:none;stroke:light-dark(#e2362a,#ff6f61);stroke-width:2.6;stroke-linecap:round}
+.rec{display:grid;gap:8px;color:var(--on)}.rec h2{font-size:17px;margin:4px 0 0}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:13px;font-weight:700}
+.wk div{background:var(--paper);color:var(--ink);border-radius:12px;padding:5px 2px;line-height:1.35}.wk b{display:block;font-size:20px;font-weight:900}.wk .full{background:#ffd35c;color:#22264b}
+.foot{padding-bottom:30px;color:var(--on);font-size:14px}.foot summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}.foot p{margin:0 0 10px}
+.del{min-height:44px;padding:0 16px;border-radius:12px;background:var(--paper);color:var(--ng);font-weight:700}
+@media(max-width:420px){.seg button{padding:2px 4px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.lv button{color:var(--ink)}.em1{font-size:46px;display:block;text-align:center;margin-bottom:4px}
+.clk{display:block;width:min(46vw,190px);margin:0 auto 10px}.clk.sm{width:min(30vw,120px);margin:6px auto}
+.clk .fc{fill:light-dark(#fff,#24443a);stroke:var(--ink);stroke-width:3.5}.clk .mt{stroke:var(--soft);stroke-width:1}.clk .ht{stroke:var(--ink);stroke-width:2.4}
+.clk text{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:12.5px;text-anchor:middle;fill:var(--ink)}
+.clk .hh{stroke:#e2362a;stroke-width:6;stroke-linecap:round}.clk .mh{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}.clk .pin{fill:var(--ink)}
+.two{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:6px}.two b{font-size:26px;color:var(--soft)}.two .clk.sm{margin:0}
+.ansb.tm{flex-wrap:wrap;gap:6px 6px}.ansb.tm>span{font-size:22px}
+.box{min-width:70px;min-height:56px;padding:2px 8px;border:3px solid var(--line);border-radius:14px;background:var(--paper);font-size:32px;font-weight:900;line-height:1.45;text-align:center;font-variant-numeric:tabular-nums}.box.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--chalk)}
+.aps{display:flex;gap:4px;margin-right:4px}.ap{min-height:48px;padding:0 10px;border-radius:12px;background:var(--card);font-weight:700;font-size:16px;line-height:1.9}.ap[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tl{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 4px}.tl text{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;fill:var(--ink)}
+.tl .ax{stroke:var(--ink);stroke-width:2.5}.tl .tk{stroke:var(--ink);stroke-width:2.5}.tl .ev{stroke:#e2362a;fill:#e2362a}.tl .arc{fill:none;stroke:light-dark(#1d8a5a,#7fe0b0);stroke-width:2.5}
+.tl .d{font-size:14px;fill:light-dark(#1d8a5a,#7fe0b0)}.tl .tt{font-size:12.5px}
+.why{background:light-dark(#fff6d6,#4a4320);border-radius:12px;padding:6px 12px;margin:6px 0}.why p{margin:2px 0}
+.big{font-size:clamp(28px,9vw,48px)}
+
+</style>
+</head>
+<body>
+<header class="top"><h1>時こくと時間</h1><button class="ic" id="snd" aria-label="こえと おと"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button></header>
+<main>
+<nav class="seg" id="modes"></nav>
+<div class="lv" id="lv"></div>
+<section id="stage"></section>
+
+<section class="rec" id="rec"></section>
+</main>
+<footer class="foot"><details><summary>おうちの方へ</summary>
+<p>小学 3 年生の算数「時こくと時間」の練習です。〇分後・〇分前の時こく、かかった時間、生活の文章題、時間と分・分と秒の換え方があります。</p>
+<p>答えは数字のボタンで「時」と「分」の箱に入れます。「1」のあとに「5」を押すと、15 時はないので自動で「分」の箱に移ります。</p>
+<p>まちがえたときは、ちょうどの時こくで区切った数直線で考え方を出します。60 分をこえるところでつまずきやすいので、「ちょうど 9 時までが何分、のこりが何分」と分けて考えるのを見せています。</p>
+<p>「午前・午後も」では、正午をまたぐ問題が出ます。正午は「午後 0 時」と答えます。</p>
+
+<p>1 回まちがえるとヒントを出し、2 回まちがえると答えと考え方を出します。まちがえた問題は「にがて」にたまり、2 回続けて 1 回目で正解すると消えます。記録はこの端末のブラウザにだけ残ります。</p>
+<p><button class="del" id="del">きろくを ぜんぶ けす</button></p></details></footer>
+<script>
+{
+// ---------- 5 つのアプリで共通の部分 ----------
+const $ = id => document.getElementById(id);
+const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) n === 'on' ? e.onclick = v : n in e && n !== 'style' ? e[n] = v : e.setAttribute(n, v); e.append(...k.flat(9).filter(x => x != null && x !== false)); return e; };
+const svg = (vb, inner, cls = '') => { const d = document.createElement('div'); d.innerHTML = `<svg viewBox="${vb}" class="${cls}" aria-hidden="true">${inner}</svg>`; return d.firstChild; };
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), one = a => a[rnd(0, a.length - 1)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// 原稿の「漢字[かんじ]」。ひらがなのアプリでは読みだけ、漢字のアプリではふりがなにして分かち書きの空白を消す
+const RB = /([一-鿿々〆]+)\[([ぁ-ゖー]+)\]/g;
+const plain = t => String(t).replace(RB, '$1').replace(/ /g, '');
+let KANA = true;
+function tx(t) {
+  t = String(t); if (KANA) return [t.replace(RB, '$2')];
+  const out = []; let i = 0; t = t.replace(/(?<![A-Za-z0-9']) | (?![A-Za-z0-9'])/g, m => '').replace(/([A-Za-z']) ?(?=[0-9])/g, '$1 ');
+  for (const m of t.matchAll(RB)) { if (m.index > i) out.push(t.slice(i, m.index)); out.push(el('ruby', {}, m[1], el('rt', {}, m[2]))); i = m.index + m[0].length; }
+  if (i < t.length) out.push(t.slice(i)); return out;
+}
+const P = (t, c = '') => el('p', { className: c + (KANA ? '' : ' rb') }, tx(t));
+let ac, R, touched = false;
+addEventListener('pointerdown', () => touched = true, { once: true });
+// 読み上げ用。ひらがなや「」のすぐあとの助詞「は」「へ」を、声に出すとおりの「わ」「え」にする。分かち書きの空白が残っているうちに使う
+// 漢字・カタカナ・数字のあとは声のほうが正しく読むので変えない（数字のあとを「わ」にすると「3羽」と読まれる）。「はは」「せいは（制覇）」と、ことば 1 つだけの読み上げも変えない
+const koe = t => { t = String(t); return /[ 　、。？！?!「]/.test(t.trim()) ? t.replace(/([ぁ-ゖ」□])([はへ])(?=[ 　、。？！?!「『（(…〜0-9０-９]|$)/g, (m, a, b, i, s) => { const w = s.slice(0, i + 2).split(/[ 　、。？！?!「『（(・]/).pop(); return /^(はは|せいは|へへ+)$/.test(w) ? m : a + (b === 'は' ? 'わ' : 'え'); }) : t; };
+// ふりがなが付いた字は、ふりがなで読ませる。「時[じ]こく」を「ときこく」、「海[かい]そう」を「うみそう」と読まれないように
+const spoken = t => koe(String(t).replace(RB, '$2')).replace(/ /g, '');
+function say(t, lang = 'ja-JP') { try { speechSynthesis.cancel(); if (!R.s || !touched || !t) return; const u = new SpeechSynthesisUtterance(spoken(t)); u.lang = lang; u.rate = .95; speechSynthesis.speak(u); } catch (e) {} }
+function tone(fs) {
+  if (!R.s) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); fs.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .2); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .25); }); } catch (e) {}
+}
+const day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function hanamaru(great) {
+  let d = ''; const p = (k, x, y) => d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  if (great) { for (let k = 0; k <= 80; k++) { const t = k / 80 * Math.PI * 4.4 - 1.6, r = 1.5 + k / 80 * 15; p(k, 50 + r * Math.cos(t), 50 + r * Math.sin(t)); } for (let k = 0; k <= 200; k++) { const t = k / 200 * Math.PI * 2 + 1.2; p(k, 50 + 30 * Math.cos(t) + 9 * Math.cos(8 * t), 50 + 30 * Math.sin(t) + 9 * Math.sin(8 * t)); } }
+  else for (let k = 0; k <= 70; k++) { const t = k / 70 * Math.PI * 2.15 - 2, r = 34 + k / 70 * 4; p(k, 50 + r * Math.cos(t), 50 + r * Math.sin(t)); }
+  return svg('0 0 100 100', `<path d="${d}"/>`, 'hm');
+}
+
+// ---------- 答えの入れ方 ----------
+// どれも el と lock() を持ち、答えが決まったら done(正しいか, まちがいの種類) を呼ぶ
+function choice(opts, done, two) {
+  const bs = [], order = shuffle(opts);
+  order.forEach(o => bs.push(el('button', { className: 'op' + (KANA ? '' : ' rb'), ariaLabel: o.label || null, on: () => { const me = bs[order.indexOf(o)]; if (me.disabled) return; if (!o.ok) { me.classList.add('ng'); me.disabled = true; } done(!!o.ok, o.why); } }, o.node ? o.node() : tx(o.t))));
+  return { el: el('div', { className: 'ops' + (two ? ' two' : '') }, bs), lock: () => bs.forEach((x, i) => { x.disabled = true; if (order[i].ok) x.classList.add('ok'); }) };
+}
+function number(ans, done, unit = '', max = 4) {
+  let v = ''; const out = el('output', {}, ''), ok = el('button', { className: 'key go', disabled: true, on: () => { if (v === '') return; const n = +v; if (n !== ans) { v = ''; show(); } done(n === ans, n); } }, 'こたえる');
+  const show = () => { out.textContent = v; ok.disabled = v === ''; }, put = d => { if (v.length < max) { v = v === '0' ? d : v + d; show(); tone([520]); } };
+  const ks = [...'12345', 'けす', ...'67890'].map(d => el('button', { className: 'key', style: d === 'けす' ? 'font-size:17px' : '', on: () => d === 'けす' ? (v = v.slice(0, -1), show()) : put(d) }, d));
+  const pad = el('div', { className: 'pad' }, ks, ok), key = e => { if (!pad.isConnected) return removeEventListener('keydown', key); if (pad.hidden) return; if (/^\d$/.test(e.key)) put(e.key); else if (e.key === 'Backspace') { v = v.slice(0, -1); show(); } else if (e.key === 'Enter' && !ok.disabled && document.activeElement.tagName !== 'BUTTON') ok.click(); };
+  addEventListener('keydown', key);
+  return { el: el('div', {}, el('div', { className: 'ansb' }, out, el('span', {}, tx(unit))), pad), lock: () => { v = String(ans); out.textContent = v; pad.hidden = true; } };
+}
+
+// ---------- 進行と記録 ----------
+/* A = { key, kana, modes: [{ id, t, levels: [{ id, t }], make(level) → p, build(p, level) → 問題 }], note }
+   問題 = { say, view: [部品], input(done) → { el, lock }, hint(why), ans: [部品] }。p は JSON にできる値だけ（にがてに残すため） */
+function start(A) {
+  KANA = A.kana; const KEY = A.key; R = { s: true, d: {}, k: {}, n: [], m: A.modes[0].id, l: {} };
+  const good = v => v && v.d && v.k && Array.isArray(v.n);
+  try { for (const k of [KEY, KEY + '.bak']) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (good(v)) { R = { ...R, ...v }; break; } } } catch (e) {}
+  const save = () => { try { const o = localStorage.getItem(KEY); if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, JSON.stringify(R)); } catch (e) {} };
+  const T = (k, j) => A.kana ? k : j, mode = id => A.modes.find(m => m.id === id);
+  let rd, cur, w, miss, over;
+  const lvOf = m => (m.levels.find(l => l.id === R.l[m.id]) || m.levels[0]).id;
+  const alive = x => { const m = mode(x.m); return m && m.levels.some(l => l.id === x.l); };
+  function round() {
+    let qs = [];
+    if (R.m === 'nigate') { R.n = R.n.filter(alive); qs = shuffle(R.n).slice(0, 10).map(x => ({ ...x })); }
+    else { const m = mode(R.m), l = lvOf(m), seen = new Set(); if (m.begin) m.begin(l); for (let t = 0; qs.length < 10 && t < 400; t++) { const p = m.make(l), s = JSON.stringify(p); if (seen.has(s)) continue; // 種類が 10 に足りない段階では、重ねずに短い回にする
+      seen.add(s); qs.push({ m: m.id, l, p }); } }
+    rd = { qs, i: 0, res: [] }; ask();
+  }
+  function ask() { miss = 0; over = false; cur = rd.qs[rd.i]; draw(); if (cur) say(cur.q.say); }
+  function done(ok, why) {
+    if (over) return; const q = cur.q, fb = $('fb');
+    if (!ok && miss === 0) { miss = 1; tone([420, 370]); fb.replaceChildren(el('div', { className: 'fb ng' }, el('b', { className: 't' }, T('おしい！ もういちど', 'おしい！ もう一度')), P(q.hint ? q.hint(why) : 'よく 見[み]て みよう。'))); fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    over = true; w.lock(); const first = ok && miss === 0; rd.res.push(first);
+    const d = R.d[day()] = R.d[day()] || [0, 0]; d[1]++; if (first) d[0]++;
+    const kk = cur.m + '/' + cur.l, s = R.k[kk] = R.k[kk] || [0, 0]; s[1]++; if (first) s[0]++;
+    const id = JSON.stringify([cur.m, cur.l, cur.p]), i = R.n.findIndex(x => JSON.stringify([x.m, x.l, x.p]) === id);
+    if (first) { if (i >= 0 && ++R.n[i].c >= 2) R.n.splice(i, 1); } else if (i >= 0) R.n[i].c = 0; else R.n = [...R.n, { m: cur.m, l: cur.l, p: cur.p, c: 0 }].slice(-60);
+    save(); tone(ok ? [660, 880, 1100] : [392, 330]);
+    fb.replaceChildren(el('div', { className: 'fb ' + (ok ? 'ok' : 'ng') }, el('b', { className: 't' }, ok ? (first ? one(['せいかい！', 'すごい！', 'そのとおり！']) : 'できたね！') : 'こたえは これだよ'), q.ans),
+      el('button', { className: 'bt go', id: 'nx', on: next }, rd.i === rd.qs.length - 1 ? 'けっかを みる' : T('つぎの もんだい', 'つぎの問題')));
+    $('modes').lastChild.textContent = `にがて ${R.n.length}`; dots(); rec(); $('nx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function next() { rd.i++; if (rd.i < rd.qs.length) ask(); else { draw(); tone([523, 659, 784, 1047]); } scrollTo({ top: 0, behavior: 'smooth' }); }
+  const dots = () => $('dots') && $('dots').replaceChildren(...rd.qs.map((_, i) => el('i', { className: i < rd.res.length ? (rd.res[i] ? 'o' : 'x') : i === rd.i ? 'c' : '' })));
+  function draw() {
+    $('snd').setAttribute('aria-pressed', !!R.s); R.n = R.n.filter(alive);
+    const go = id => { R.m = id; save(); round(); };
+    $('modes').replaceChildren(...A.modes.map(m => el('button', { ariaPressed: R.m === m.id, on: () => go(m.id) }, m.t)), el('button', { ariaPressed: R.m === 'nigate', on: () => go('nigate') }, `にがて ${R.n.length}`));
+    const m = mode(R.m); $('lv').hidden = !m || m.levels.length < 2;
+    if (m) $('lv').replaceChildren(...m.levels.map(l => el('button', { ariaPressed: lvOf(m) === l.id, on: () => { R.l[m.id] = l.id; save(); round(); } }, l.t)));
+    const st = $('stage');
+    if (!rd.qs.length) st.replaceChildren(el('div', { className: 'cd center' }, el('p', { className: 'q' }, T('にがてな もんだいは ないよ！', 'にがてな問題はないよ！')), el('p', {}, T('まちがえた もんだいが ここに たまるよ。', 'まちがえた問題がここにたまるよ。'))));
+    else if (rd.i >= rd.qs.length) {
+      const s = rd.res.filter(Boolean).length, n = rd.qs.length;
+      st.replaceChildren(el('div', { className: 'cd center' }, hanamaru(s === n), el('p', { className: 'score' }, `${s} / ${n}`), el('p', { className: 'q' }, s === n ? 'ぜんぶ せいかい！ はなまる！' : s >= n * .7 ? 'よく できました！' : 'さいごまで がんばったね！'), el('button', { className: 'bt go', on: round }, 'もういちど やる')));
+    } else {
+      cur.q = mode(cur.m).build(cur.p, cur.l); w = cur.q.input(done);
+      st.replaceChildren(el('div', { className: 'cd' }, el('div', { className: 'hd' }, el('div', { className: 'dots', id: 'dots' }), el('button', { className: 'ic', ariaLabel: 'よみあげる', innerHTML: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>', on: () => { touched = true; const s = R.s; R.s = true; say(cur.q.say); R.s = s; } })), cur.q.view, w.el, el('div', { id: 'fb', ariaLive: 'polite' })));
+      dots();
+    }
+    rec();
+  }
+  function rec() {
+    const W = '日月火水木金土', t = R.d[day()] || [0, 0];
+    $('rec').replaceChildren(el('h2', {}, T(`きょう ${t[0]}もん せいかい`, `今日 ${t[0]}問 正かい`)), el('div', { className: 'wk' }, [6, 5, 4, 3, 2, 1, 0].map(n => { const d = new Date(); d.setDate(d.getDate() - n); const v = (R.d[day(n)] || [0])[0]; return el('div', { className: v >= 10 ? 'full' : '' }, A.kana ? 'にちげつかすいもくきんど'.match(/にち|げつ|か|すい|もく|きん|ど/g)[d.getDay()] : W[d.getDay()], el('b', {}, v || '・')); })));
+  }
+  $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };
+  let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R.d = {}; R.k = {}; R.n = []; try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; round(); };
+  if (R.m !== 'nigate' && !mode(R.m)) R.m = A.modes[0].id;
+  if (A.init) A.init();
+  round();
+  return { round };
+}
+// ---------- 時こくと時間 ----------
+// 時こくは 0時からの分で持つ。ap は 午前・午後を つけるか
+const HH = t => Math.floor(t / 60), MM = t => t % 60, pick = (a, b, s = 1) => a + s * rnd(0, Math.floor((b - a) / s));
+const half = t => HH(t) < 12 ? '午前[ごぜん]' : '午後[ごご]', h12 = t => HH(t) % 12;
+const fmt = (t, ap) => `${ap ? half(t) : ''}${ap ? h12(t) : HH(t)}時${MM(t) ? MM(t) + '分' : ''}`;
+const dur = d => (HH(d) ? `${HH(d)}時間[じかん]` : '') + (MM(d) || !HH(d) ? `${MM(d)}分` : '');
+const NAMES = ['ゆい', 'はると', 'あおい', 'そうた', 'ひまり', 'りく'];
+
+// ---------- 答えの入れ方：箱に数を入れる ----------
+// U = [{ u: 単位, lim: いちばん大きい数 }]、ans = 数の列、ap = 午前(0)・午後(1)も答えるとき
+function slots(U, ans, done, ap = null) {
+  const v = U.map(() => ''); let at = 0, pm = -1;
+  const outs = U.map((f, i) => el('button', { className: 'box', ariaLabel: plain(f.u), on: () => { at = i; show(); } }, ''));
+  const tg = ap == null ? null : ['午前[ごぜん]', '午後[ごご]'].map((t, i) => el('button', { className: 'ap', on: () => { pm = i; tone([600]); show(); } }, tx(t)));
+  const go = el('button', { className: 'key go', disabled: true, on: () => { if (go.disabled) return; const got = v.map(x => +x || 0), ok = got.every((x, i) => x === ans[i]) && (ap == null || pm === ap); if (!ok) { v.fill(''); at = 0; if (ap != null) pm = -1; show(); } done(ok, got); } }, 'こたえる');
+  function show() { outs.forEach((o, i) => { o.textContent = v[i]; o.classList.toggle('on', i === at && !locked); }); if (tg) tg.forEach((b, i) => b.setAttribute('aria-pressed', pm === i)); go.disabled = v[0] === '' || (ap != null && pm < 0); }
+  // 次の字を入れると大きすぎるときは、次の箱へ移る
+  function put(d) {
+    if (v[at] !== '' && +(v[at] + d) > U[at].lim) { if (at === U.length - 1) return; at++; }
+    if (v[at] === '0') v[at] = ''; v[at] += d; tone([520]);
+    if (+(v[at] + '0') > U[at].lim && at < U.length - 1) at++; show();
+  }
+  const del = () => { if (v[at] === '' && at > 0) at--; v[at] = v[at].slice(0, -1); show(); };
+  const ks = [...'12345', 'けす', ...'67890'].map(d => el('button', { className: 'key', style: d === 'けす' ? 'font-size:17px' : '', on: () => d === 'けす' ? del() : put(d) }, d));
+  const pad = el('div', { className: 'pad' }, ks, go), key = e => { if (!pad.isConnected) return removeEventListener('keydown', key); if (pad.hidden) return; if (/^\d$/.test(e.key)) put(e.key); else if (e.key === 'Backspace') del(); else if (e.key === 'Enter' && document.activeElement.tagName !== 'BUTTON') go.click(); };
+  addEventListener('keydown', key); let locked = false;
+  const row = el('div', { className: 'ansb tm' }, tg ? el('span', { className: 'aps' }, tg) : null, U.map((f, i) => [outs[i], el('span', {}, tx(f.u))]));
+  show(); return { el: el('div', {}, row, pad), lock: () => { locked = true; ans.forEach((x, i) => v[i] = String(x)); pm = ap == null ? -1 : ap; show(); pad.hidden = true; } };
+}
+const asTime = (t, ap, d) => slots([{ u: '時', lim: ap ? 11 : 12 }, { u: '分', lim: 59 }], [ap ? h12(t) : HH(t), MM(t)], d, ap ? +(HH(t) >= 12) : null);
+const asDur = (x, d) => HH(x) ? slots([{ u: '時間[じかん]', lim: 9 }, { u: '分', lim: 59 }], [HH(x), MM(x)], d) : slots([{ u: '分', lim: 999 }], [x], d);
+
+// ---------- 絵：時計と数直線 ----------
+function clock(t, small) {
+  const a = (MM(t) / 60) * 360, b = ((HH(t) % 12) + MM(t) / 60) * 30, p = (deg, r) => `${(60 + r * Math.sin(deg * Math.PI / 180)).toFixed(1)} ${(60 - r * Math.cos(deg * Math.PI / 180)).toFixed(1)}`;
+  let s = '<circle cx="60" cy="60" r="55" class="fc"/>';
+  for (let i = 0; i < 60; i++) s += `<path d="M${p(i * 6, i % 5 ? 51 : 47)}L${p(i * 6, 54)}" class="${i % 5 ? 'mt' : 'ht'}"/>`;
+  for (let i = 1; i <= 12; i++) s += `<text x="${p(i * 30, 38).split(' ')[0]}" y="${+p(i * 30, 38).split(' ')[1] + 5}">${i}</text>`;
+  s += `<path d="M60 60L${p(b, 28)}" class="hh"/><path d="M60 60L${p(a, 42)}" class="mh"/><circle cx="60" cy="60" r="4" class="pin"/>`;
+  return svg('0 0 120 120', s, 'clk' + (small ? ' sm' : ''));
+}
+// 時こくの列を数直線にする。あいだに かかった時間を書く。ちょうどの時こくは 色を変える
+function line(pts, ap) {
+  const W = 340, seg = pts.slice(1).map((t, i) => t - pts[i]), raw = seg.map(d => Math.max(64, d * 2.2)), k = (W - 24) / raw.reduce((a, b) => a + b, 0);
+  let x = 12, s = `<path d="M8 50H${W - 8}" class="ax"/>`; const xs = [x]; raw.forEach(w => xs.push(x += w * k));
+  seg.forEach((d, i) => { const m = (xs[i] + xs[i + 1]) / 2; s += `<path d="M${xs[i] + 3} 46Q${m} 22 ${xs[i + 1] - 3} 46" class="arc"/><text x="${m}" y="22" text-anchor="middle" class="d">${plain(dur(d))}</text>`; });
+  pts.forEach((t, i) => { const even = !MM(t) && i && i < pts.length - 1; const an = i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle', lx = xs[i] + (i === 0 ? -8 : i === pts.length - 1 ? 8 : 0); s += `<path d="M${xs[i]} 42V58" class="${even ? 'tk ev' : 'tk'}"/><text x="${lx}" y="${i % 2 ? 92 : 76}" text-anchor="${an}" class="${even ? 'tt ev' : 'tt'}">${plain(fmt(t, ap))}</text>`; });
+  return svg(`0 0 ${W} 100`, s, 'tl');
+}
+// a から b までの点。あいだの「ちょうど」の時こくを入れる。何時間もあるときは 1時間ずつ
+const marks = (a, b) => { const p = [a]; for (let t = Math.ceil((a + 1) / 60) * 60; t < b; t += 60) p.push(t); p.push(b); return p.length > 6 ? [a, Math.ceil((a + 1) / 60) * 60, Math.floor((b - 1) / 60) * 60, b].filter((x, i, q) => q.indexOf(x) === i) : p; };
+
+// ---------- 考え方の文 ----------
+// 数直線と同じく、ちょうどの時こくで区切って考える
+function after(a, d, ap) { // a の d 分後
+  const b = a + d, x = Math.ceil((a + 1) / 60) * 60;
+  if (b < x) return [`分[ふん]の ところに ${d}分を たして、${fmt(b, ap)}。60分を こえないね。`];
+  const u = x - a, rest = d - u, y = x + HH(rest) * 60, out = [`${fmt(a, ap)}から ちょうど ${fmt(x, ap)}までが ${u}分。`, `のこりは ${dur(d)}−${u}分で ${dur(rest)}。`];
+  if (HH(rest)) out.push(`${fmt(x, ap)}の ${dur(HH(rest) * 60)}後は ${fmt(y, ap)}。`);
+  if (MM(rest)) out.push(`${HH(rest) ? 'さらに ' : `${fmt(x, ap)}から `}${MM(rest)}分で ${fmt(b, ap)}。`);
+  return out;
+}
+function before(b, d, ap) { // b の d 分前
+  const a = b - d, y = b - MM(b);
+  if (a >= y && MM(b)) return [`分[ふん]の ところから ${d}分を ひいて、${fmt(a, ap)}。`];
+  const u = b - y, rest = d - u, x = y - HH(rest) * 60, out = [u ? `${fmt(b, ap)}から ちょうど ${fmt(y, ap)}まで もどると ${u}分。` : `${fmt(b, ap)}は ちょうどの 時[じ]こくだね。`, ...(u ? [`のこりは ${dur(d)}−${u}分で ${dur(rest)}。`] : [])];
+  if (HH(rest)) out.push(`${fmt(y, ap)}の ${dur(HH(rest) * 60)}前は ${fmt(x, ap)}。`);
+  if (MM(rest)) out.push(`${HH(rest) ? 'さらに ' : `${fmt(y, ap)}から `}${MM(rest)}分 もどって ${fmt(a, ap)}。`);
+  return out;
+}
+function between(a, b, ap) {
+  if (HH(a) === HH(b)) return [`分[ふん]の ちがいを 見[み]て、${MM(b)}−${MM(a)}で ${dur(b - a)}。`];
+  const x = Math.ceil(a / 60) * 60, y = Math.floor(b / 60) * 60, out = [];
+  if (x > a) out.push(`${fmt(a, ap)}から ちょうど ${fmt(x, ap)}までが ${x - a}分。`);
+  if (y > x) out.push(`${fmt(x, ap)}から ${fmt(y, ap)}までが ${dur(y - x)}。`);
+  if (b > y) out.push(`${fmt(y, ap)}から ${fmt(b, ap)}までが ${b - y}分。`);
+  out.push(`あわせて ${dur(b - a)}。`); return out;
+}
+const why = a => el('div', { className: 'why' }, a.map(s => P(s)));
+
+// ---------- 問題を作る ----------
+/* ato と mae: a やさしい（ちょうどを またがない） b ちょうどを またぐ c 1分きざみ・1時間より長い・午前と午後
+   p = { a: はじめの時こく, d: 時間 } */
+const LV3 = [{ id: 'a', t: 'ちょうどを またがない' }, { id: 'b', t: 'ちょうどを またぐ' }, { id: 'c', t: '午前[ごぜん]・午後[ごご]も' }].map(l => ({ ...l, t: plain(l.t) }));
+const ok12 = (t, ap) => ap ? HH(t) !== 12 && t >= 6 * 60 && t < 21 * 60 : t >= 60 && t < 12 * 60;
+function span(l, back) {
+  for (;;) {
+    let a, d;
+    if (l === 'a') { a = pick(60, 11 * 60 - 5, 5); d = pick(5, 50, 5); if (back ? MM(a) - d < 0 : MM(a) + d >= 60) continue; }
+    else if (l === 'b') { a = pick(60 + 5, 11 * 60 - 5, 5); d = pick(10, 55, 5); if (MM(a) === 0 || (back ? MM(a) - d >= 0 : MM(a) + d < 60)) continue; }
+    else { a = pick(7 * 60, 19 * 60, 1); d = pick(20, 170, 1); if (MM(d) === 0 || d < 60 && (back ? MM(a) - d >= 0 : MM(a) + d < 60)) continue; }
+    const b = back ? a - d : a + d, ap = l === 'c';
+    if (ok12(a, ap) && ok12(b, ap)) return { a, d };
+  }
+}
+const qa = (p, l) => { const ap = l === 'c', b = p.a + p.d, q = `${fmt(p.a, ap)}の ${dur(p.d)}後の 時[じ]こくは？`; return { say: q, view: [clock(p.a), P(q, 'q')], input: d => asTime(b, ap, d), hint: () => MM(p.a) + p.d >= 60 ? `まず、${fmt(p.a, ap)}から ちょうど ${fmt(p.a - MM(p.a) + 60, ap)}まで 何分[なんぷん]かを 考[かんが]えよう。のこりを その あとに たすよ。` : '分[ふん]の ところに たすだけで いいよ。60分を こえないね。', ans: [P(`${fmt(b, ap)}だね。`), line(marks(p.a, b), ap), why(after(p.a, p.d, ap)), clock(b, 1)] }; };
+const qb = (p, l) => { const ap = l === 'c', b = p.a - p.d, q = `${fmt(p.a, ap)}の ${dur(p.d)}前の 時[じ]こくは？`; return { say: q, view: [clock(p.a), P(q, 'q')], input: d => asTime(b, ap, d), hint: () => MM(p.a) < p.d ? `まず、${fmt(p.a, ap)}から ちょうど ${fmt(p.a - MM(p.a), ap)}まで もどると 何分[なんぷん]かを 考[かんが]えよう。のこりを そこから もどるよ。` : '分[ふん]の ところから ひくだけで いいよ。', ans: [P(`${fmt(b, ap)}だね。`), line(marks(b, p.a), ap), why(before(p.a, p.d, ap)), clock(b, 1)] }; };
+const qk = (p, l) => { const ap = l === 'c', b = p.a + p.d, q = `${fmt(p.a, ap)}から ${fmt(b, ap)}までの 時間[じかん]は？`; return { say: q, view: [el('div', { className: 'two' }, clock(p.a, 1), el('b', {}, '→'), clock(b, 1)), P(q, 'q')], input: d => asDur(p.d, d), hint: () => HH(p.a) === HH(b) ? '同[おな]じ 時[じ]の あいだだから、分[ふん]の ちがいを 見[み]よう。' : `ちょうど ${fmt(Math.ceil(p.a / 60) * 60, ap)}で 分[わ]けて 考[かんが]えよう。`, ans: [P(`${dur(p.d)}だね。`), line(marks(p.a, b), ap), why(between(p.a, b, ap))] }; };
+
+// 文章題。場面ごとに 3 つの聞き方。[絵, 時間の はんい, はじまる時こくの はんい, 作る(a, b, D, n)]
+const SC = [
+  ['🚶', [10, 35], [7 * 60 + 20, 8 * 60], { f: (A, B, D, n) => `${n}さんは ${A}に 家[いえ]を 出[で]て、${D} 歩[ある]いて 学校[がっこう]に 着[つ]きました。学校[がっこう]に 着[つ]いた 時[じ]こくは 何時[なんじ] 何分[なんぷん]ですか。`, b: (A, B, D, n) => `${n}さんの 家[いえ]から 学校[がっこう]までは、歩[ある]いて ${D} かかります。${B}に 学校[がっこう]に 着[つ]くには、何時[なんじ] 何分[なんぷん]に 家[いえ]を 出[で]れば よいですか。`, k: (A, B, D, n) => `${n}さんは ${A}に 家[いえ]を 出[で]て、${B}に 学校[がっこう]に 着[つ]きました。学校[がっこう]まで 何分[なんぷん] かかりましたか。` }],
+  ['🎹', [15, 50], [15 * 60 + 30, 17 * 60 + 30], { f: (A, B, D, n) => `${n}さんは ${A}から ${D} ピアノを れんしゅうしました。れんしゅうが 終[お]わったのは 何時[なんじ] 何分[なんぷん]ですか。`, b: (A, B, D, n) => `${n}さんは ピアノを ${D} れんしゅうして、${B}に 終[お]わりました。れんしゅうを 始[はじ]めたのは 何時[なんじ] 何分[なんぷん]ですか。`, k: (A, B, D, n) => `${n}さんは ${A}から ${B}まで ピアノを れんしゅうしました。れんしゅうした 時間[じかん]は 何分[なんぷん]ですか。` }],
+  ['🍰', [25, 45], [13 * 60 + 30, 15 * 60 + 30], { f: (A, B, D) => `${A}に ケーキを オーブンに 入[い]れました。${D} やくと できあがります。できあがる 時[じ]こくは 何時[なんじ] 何分[なんぷん]ですか。`, b: (A, B, D) => `ケーキを やくのに ${D} かかります。${B}に できあがるには、何時[なんじ] 何分[なんぷん]に オーブンに 入[い]れれば よいですか。`, k: (A, B) => `${A}に ケーキを オーブンに 入[い]れたら、${B}に やきあがりました。やいた 時間[じかん]は 何分[なんぷん]ですか。` }],
+  ['🚃', [20, 95], [8 * 60 + 30, 10 * 60 + 30], { f: (A, B, D) => `${A}に 電車[でんしゃ]に のって、${D} のりました。電車[でんしゃ]を おりたのは 何時[なんじ] 何分[なんぷん]ですか。`, b: (A, B, D) => `おばあちゃんの 家[いえ]の 駅[えき]まで、電車[でんしゃ]で ${D} かかります。${B}に 着[つ]くには、何時[なんじ] 何分[なんぷん]の 電車[でんしゃ]に のれば よいですか。`, k: (A, B) => `${A}に 電車[でんしゃ]に のって、${B}に おりました。電車[でんしゃ]に のって いた 時間[じかん]は どれだけですか。` }],
+  ['🎬', [75, 130], [13 * 60, 15 * 60 + 30], { f: (A, B, D) => `${A}に 映画[えいが]が 始[はじ]まりました。映画[えいが]の 長[なが]さは ${D}です。終[お]わる 時[じ]こくは 何時[なんじ] 何分[なんぷん]ですか。`, b: (A, B, D) => `${D}の 映画[えいが]が、${B}に 終[お]わりました。映画[えいが]が 始[はじ]まったのは 何時[なんじ] 何分[なんぷん]ですか。`, k: (A, B) => `${A}に 始[はじ]まった 映画[えいが]が、${B}に 終[お]わりました。映画[えいが]の 長[なが]さは どれだけですか。` }],
+  ['🏊', [40, 100], [10 * 60, 11 * 60 + 40], { f: (A, B, D) => `${A}から プールで ${D} およぎました。プールを 出[で]たのは 何時[なんじ] 何分[なんぷん]ですか。`, b: (A, B, D) => `プールで ${D} およいで、${B}に 出[で]ました。およぎ始[はじ]めたのは 何時[なんじ] 何分[なんぷん]ですか。`, k: (A, B) => `${A}に プールに 入[はい]って、${B}に 出[で]ました。およいだ 時間[じかん]は どれだけですか。` }]
+];
+// p = { s: 場面, k: f/b/k, a, d, n: 名前 }。a やさしい（5分きざみ・1時間より短い）、b 1分きざみ・午前と午後
+function scene(l) {
+  for (;;) {
+    const s = rnd(0, SC.length - 1), [, [d0, d1], [a0, a1]] = SC[s];
+    if (l === 'a' && d0 >= 60) continue;
+    const d = l === 'a' ? pick(d0, Math.min(d1, 55), 5) : pick(d0, d1, 1), a = l === 'a' ? pick(a0, a1, 5) : pick(a0, a1, 1);
+    if (l === 'a' && (a >= 12 * 60 || a + d >= 12 * 60)) { const t = a % (12 * 60); if (t < 60 || t + d >= 12 * 60) continue; return { s, k: one(['f', 'b', 'k']), a: t, d, n: rnd(0, 5) }; }
+    if (!ok12(a, true) || !ok12(a + d, true)) continue; // 12時台の時こくは 出さない（「午後0時」と「午後12時」で まよわせない）
+    return { s, k: one(['f', 'b', 'k']), a, d, n: rnd(0, 5) };
+  }
+}
+function qs(p, l) {
+  const ap = l === 'b', [e, , , T] = SC[p.s], b = p.a + p.d, A = fmt(p.a, ap), B = fmt(b, ap), D = dur(p.d), n = NAMES[p.n], q = T[p.k](A, B, D, n);
+  const res = p.k === 'f' ? { input: d => asTime(b, ap, d), ans: [P(`${B}だね。`), line(marks(p.a, b), ap), why(after(p.a, p.d, ap))] } : p.k === 'b' ? { input: d => asTime(p.a, ap, d), ans: [P(`${A}だね。`), line(marks(p.a, b), ap), why(before(b, p.d, ap))] } : { input: d => asDur(p.d, d), ans: [P(`${D}だね。`), line(marks(p.a, b), ap), why(between(p.a, b, ap))] };
+  const hint = p.k === 'f' ? `${A}の ${D}後を もとめるよ。` : p.k === 'b' ? `${B}の ${D}前を もとめるよ。もどって 考[かんが]えよう。` : `${A}から ${B}までの 時間[じかん]を もとめるよ。ちょうどの 時[じ]こくで 分[わ]けよう。`;
+  return { say: q, view: [el('i', { className: 'em em1' }, e), P(q, 'q')], hint: () => hint, ...res };
+}
+
+// たんい。p = { k: 種類, x: 数 }。a 時間と分、b 分と秒
+function unit(l) { const k = l === 'a' ? one(['hm', 'mh']) : one(['ms', 'sm']), x = k === 'hm' || k === 'ms' ? pick(1, 3) * 60 + pick(5, 55, 5) : pick(65, 190); return { k, x: k === 'mh' || k === 'sm' ? (MM(x) ? x : x + 5) : x }; }
+function qu({ k, x }) {
+  const [big, small] = k === 'hm' || k === 'mh' ? ['時間[じかん]', '分'] : ['分', '秒[びょう]'], A = `${HH(x)}${big}${MM(x)}${small}`, S = `${x}${small}`, q = k === 'hm' || k === 'ms' ? `${A}は 何[なん]${small}？` : `${S}は 何[なん]${big} 何[なん]${small}？`;
+  const U = [{ u: big, lim: 9 }, { u: small, lim: 59 }];
+  return { say: q, view: [P(q, 'q'), el('p', { className: 'big' }, tx(k === 'hm' || k === 'ms' ? A : S))], input: d => k === 'hm' || k === 'ms' ? slots([{ u: small, lim: 999 }], [x], d) : slots(U, [HH(x), MM(x)], d),
+    hint: () => `1${big}は 60${small}だよ。`, ans: [P(k === 'hm' || k === 'ms' ? `60×${HH(x)}＝${60 * HH(x)}、${60 * HH(x)}＋${MM(x)}で ${S}。` : `${x}の 中[なか]に 60は ${HH(x)}こ。のこりは ${MM(x)}${small}。だから ${A}。`)] };
+}
+
+start({ key: 'jikan-rec-v1', kana: false, modes: [
+  { id: 'ato', t: '〇分後', levels: LV3, make: l => span(l, false), build: qa },
+  { id: 'mae', t: '〇分前', levels: LV3, make: l => span(l, true), build: qb },
+  { id: 'kan', t: 'かかった時間', levels: LV3, make: l => span(l, false), build: qk },
+  { id: 'bun', t: '文章題', levels: [{ id: 'a', t: 'やさしい' }, { id: 'b', t: '1分きざみ・午前と午後' }], make: scene, build: qs },
+  { id: 'tan', t: 'たんい', levels: [{ id: 'a', t: '時間と分' }, { id: 'b', t: '分と秒' }], make: unit, build: qu }
+] });
+
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+try{if(sessionStorage.getItem("manabi")){const a=document.createElement("a");a.href="/manabi/";a.textContent="← まなびに もどる";a.style.cssText="display:flex;align-items:center;min-height:44px;padding:0 16px;background:#ffc94d;color:#3b2a06;font-weight:700;font-size:16px;text-decoration:none";document.body.prepend(a)}}catch(e){}
+}
+</script>
+</body>
+</html>

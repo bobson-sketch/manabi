@@ -1,0 +1,18 @@
+/* VOICE: いっしょに数える先生。  IDEA: 黒板の時計と、ノートにかく数直線。  PICTURE: 文字ばんの時計と、ちょうどの時こくで区切った線。
+   COLOUR and TYPE: 深い緑の黒板、生成りの紙、黄色のチョーク。  LAYOUT: 時計、問い、答えの箱、数字のボタン。 */
+:root{--bg:light-dark(#2f7d5b,#0f2a1f);--paper:light-dark(#fffdf6,#1c3a2d);--ink:light-dark(#173328,#eaf6ef);--on:light-dark(#fff,#cfe8db);--soft:light-dark(#557064,#a6c7b7);--line:light-dark(#d2e2d8,#3f6253);--card:light-dark(#edf5ef,#26493a);--chip:light-dark(#dcefe3,#2b5544);--go:light-dark(#173328,#ffd35c);--got:light-dark(#fff,#0f2a1f);--chalk:#ffd35c}
+/*AFTER*/
+.lv button{color:var(--ink)}.em1{font-size:46px;display:block;text-align:center;margin-bottom:4px}
+.clk{display:block;width:min(46vw,190px);margin:0 auto 10px}.clk.sm{width:min(30vw,120px);margin:6px auto}
+.clk .fc{fill:light-dark(#fff,#24443a);stroke:var(--ink);stroke-width:3.5}.clk .mt{stroke:var(--soft);stroke-width:1}.clk .ht{stroke:var(--ink);stroke-width:2.4}
+.clk text{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:12.5px;text-anchor:middle;fill:var(--ink)}
+.clk .hh{stroke:#e2362a;stroke-width:6;stroke-linecap:round}.clk .mh{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}.clk .pin{fill:var(--ink)}
+.two{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:6px}.two b{font-size:26px;color:var(--soft)}.two .clk.sm{margin:0}
+.ansb.tm{flex-wrap:wrap;gap:6px 6px}.ansb.tm>span{font-size:22px}
+.box{min-width:70px;min-height:56px;padding:2px 8px;border:3px solid var(--line);border-radius:14px;background:var(--paper);font-size:32px;font-weight:900;line-height:1.45;text-align:center;font-variant-numeric:tabular-nums}.box.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--chalk)}
+.aps{display:flex;gap:4px;margin-right:4px}.ap{min-height:48px;padding:0 10px;border-radius:12px;background:var(--card);font-weight:700;font-size:16px;line-height:1.9}.ap[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tl{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 4px}.tl text{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;fill:var(--ink)}
+.tl .ax{stroke:var(--ink);stroke-width:2.5}.tl .tk{stroke:var(--ink);stroke-width:2.5}.tl .ev{stroke:#e2362a;fill:#e2362a}.tl .arc{fill:none;stroke:light-dark(#1d8a5a,#7fe0b0);stroke-width:2.5}
+.tl .d{font-size:14px;fill:light-dark(#1d8a5a,#7fe0b0)}.tl .tt{font-size:12.5px}
+.why{background:light-dark(#fff6d6,#4a4320);border-radius:12px;padding:6px 12px;margin:6px 0}.why p{margin:2px 0}
+.big{font-size:clamp(28px,9vw,48px)}

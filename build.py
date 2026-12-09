@@ -6,7 +6,7 @@
 """
 import json, os, re, sys, urllib.parse, urllib.request
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
-APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi", "robot", "todofuken", "kotoba", "stamp"]
+APPS = ["romaji", "okane", "tashihiki", "bunshodai", "chizukigo", "dotchi", "robot", "todofuken", "kotoba", "jikan", "stamp"]
 RULE = "1 回まちがえるとヒントを出し、2 回まちがえると答えと考え方を出します。まちがえた問題は「にがて」にたまり、2 回続けて 1 回目で正解すると消えます。記録はこの端末のブラウザにだけ残ります。"
 DEMO = 'if(!SB.total(R)){R.b=40;SB.save(R);draw()}$("stage").after(el("p",{style:"color:var(--on);font-weight:700;margin:0"},"これは見本です。ためしに開けられるように、スタンプを 40 こ入れてあります。"),card(el("h2",{},"見本：へんてこの 12 枚"),el("div",{className:"al"},WEIRD.map(s=>el("button",{on:()=>{view=s.id;draw();scrollTo({top:0})}},H("span","",art(s)),tx(s.t))))));'
 rd = lambda p: open(p, encoding="utf-8").read()
