@@ -60,7 +60,7 @@ function number(ans, done, unit = '', max = 4) {
 /* A = { key, kana, modes: [{ id, t, levels: [{ id, t }], make(level) → p, build(p, level) → 問題 }], note }
    問題 = { say, view: [部品], input(done) → { el, lock }, hint(why), ans: [部品] }。p は JSON にできる値だけ（にがてに残すため） */
 function start(A) {
-  KANA = A.kana; const KEY = A.key; R = { s: true, d: {}, k: {}, n: [], m: A.modes[0].id, l: {}, gd: {}, h: {} };
+  KANA = A.kana; const KEY = A.key; R = { s: true, d: {}, k: {}, n: [], m: A.modes[0].id, l: {}, gd: {}, h: {}, kf: {} };
   const good = v => v && v.d && v.k && Array.isArray(v.n);
   try { for (const k of [KEY, KEY + '.bak']) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (good(v)) { R = { ...R, ...v }; break; } } } catch (e) {}
   const save = () => { try { const o = localStorage.getItem(KEY); if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, JSON.stringify(R)); } catch (e) {} };
@@ -94,9 +94,11 @@ function start(A) {
     const d = R.d[day()] = R.d[day()] || [0, 0]; d[1]++; if (first) d[0]++;
     const kk = cur.m + '/' + cur.l, s = R.k[kk] = R.k[kk] || [0, 0]; s[1]++; if (first) s[0]++;
     const id = JSON.stringify([cur.m, cur.l, cur.p]), i = R.n.findIndex(x => JSON.stringify([x.m, x.l, x.p]) === id);
-    if (first) { if (i >= 0) { if (++R.n[i].c >= 2) R.n.splice(i, 1); else R.n[i].t = day(-3); } } else if (i >= 0) { R.n[i].c = 0; R.n[i].t = day(-1); } else R.n = [...R.n, { m: cur.m, l: cur.l, p: cur.p, c: 0, t: day(-1) }].slice(-60);
+    // 7. にがてを 2 回つづけて 1 回目で正解して 消えたら「にがて やっつけた」。R.kf = { 日付: 数 }。スタンプちょうも 読む
+    if (first) { if (i >= 0) { if (++R.n[i].c >= 2) { R.n.splice(i, 1); cur.kf = 1; rd.kf = (rd.kf || 0) + 1; R.kf = R.kf || {}; R.kf[day()] = (R.kf[day()] || 0) + 1; } else { R.n[i].t = day(-3); cur.c1 = 1; } } } else if (i >= 0) { R.n[i].c = 0; R.n[i].t = day(-1); } else R.n = [...R.n, { m: cur.m, l: cur.l, p: cur.p, c: 0, t: day(-1) }].slice(-60);
     save(); tone(ok ? [660, 880, 1100] : [392, 330]);
-    fb.replaceChildren(el('div', { className: 'fb ' + (ok ? 'ok' : 'ng') }, el('b', { className: 't' }, ok ? (first ? one(['せいかい！', 'すごい！', 'そのとおり！']) : 'できたね！') : 'こたえは これだよ'), q.ans),
+    fb.replaceChildren(el('div', { className: 'fb ' + (ok ? 'ok' : 'ng') }, el('b', { className: 't' }, ok ? (first ? one(['せいかい！', 'すごい！', 'そのとおり！']) : 'できたね！') : 'こたえは これだよ'), q.ans,
+      cur.kf ? el('div', { className: 'kf' }, el('b', {}, '💪 にがて やっつけた！'), P(T('まえに まちがえた もんだいが、2かい つづけて できたよ。', 'まえに まちがえた問題[もんだい]が、2回[かい] つづけて できたよ。'))) : cur.c1 ? P(T('にがて、あと 1かいで やっつけられるよ！', 'にがて、あと 1回[かい]で やっつけられるよ！')) : null),
       el('button', { className: 'bt go', id: 'nx', on: next }, rd.i === rd.qs.length - 1 ? 'けっかを みる' : T('つぎの もんだい', 'つぎの問題')));
     $('modes').lastChild.textContent = `にがて ${R.n.length}`; dots(); rec(); $('nx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
@@ -122,6 +124,7 @@ function start(A) {
     else if (rd.i >= rd.qs.length) {
       const s = rd.res.filter(Boolean).length, n = rd.n;
       st.replaceChildren(el('div', { className: 'cd center' }, hanamaru(s === n), el('p', { className: 'score' }, `${s} / ${n}`), el('p', { className: 'q' }, s === n ? 'ぜんぶ せいかい！ はなまる！' : s >= n * .7 ? 'よく できました！' : 'さいごまで がんばったね！'),
+        rd.kf ? el('div', { className: 'kf' }, el('b', {}, `💪 にがてを ${rd.kf}こ やっつけた！`), P(`これまでに ぜんぶで ${Object.values(R.kf).reduce((a, b) => a + b, 0)}こ`)) : null,
         rd.fix ? P(T(`まちがえた もんだいを ${rd.fix}もん なおしたね！`, `まちがえた問題[もんだい]を ${rd.fix}問[もん] なおしたね！`)) : null,
         rd.gold ? el('div', { className: 'gold' }, el('b', {}, '🥇 きんの ハンコ！'), P(rd.had ? 'きょうの きんの ハンコは もう もらって いるよ。また あした ねらおう。' : 'スタンプちょうに 1こ おまけ。1かいめで ていねいに こたえたね。')) : n >= 10 ? P(T('1かいめで 8もん せいかいすると、きんの ハンコが もらえるよ。', '1回[かい]目[め]で 8問[もん] 正[せい]かいすると、きんの ハンコが もらえるよ。'), 'sm') : null,
         rd.step ? el('div', { className: 'step' + (rd.step.up ? ' up' : '') }, el('b', {}, rd.step.up ? T('つぎの だんかいへ すすもう！', 'つぎの段階[だんかい]へ 進[すす]もう！') : T('ひとつ まえで れんしゅう しよう', 'ひとつ前[まえ]で 練習[れんしゅう]しよう')),
@@ -140,7 +143,7 @@ function start(A) {
     $('rec').replaceChildren(el('h2', {}, T(`きょう ${t[0]}もん せいかい`, `今日 ${t[0]}問 正かい`)), el('div', { className: 'wk' }, [6, 5, 4, 3, 2, 1, 0].map(n => { const d = new Date(); d.setDate(d.getDate() - n); const v = (R.d[day(n)] || [0])[0]; return el('div', { className: v >= 10 ? 'full' : '' }, A.kana ? 'にちげつかすいもくきんど'.match(/にち|げつ|か|すい|もく|きん|ど/g)[d.getDay()] : W[d.getDay()], el('b', {}, v || '・')); })));
   }
   $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };
-  let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R.d = {}; R.k = {}; R.n = []; R.gd = {}; R.h = {}; try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; round(); };
+  let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R.d = {}; R.k = {}; R.n = []; R.gd = {}; R.kf = {}; R.h = {}; try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; round(); };
   if (R.m !== 'nigate' && !mode(R.m)) R.m = A.modes[0].id;
   if (A.init) A.init();
   round();
