@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今週のようす（おうちの方へ）</title>
+<meta name="theme-color" content="#ffc94d">
+<link rel="icon" href="../stamp/icon-192.png">
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}
+body{margin:0;background:light-dark(#fff8e6,#221b0c);color:light-dark(#3b2a06,#ffecc0);font:500 16px/1.6 "Hiragino Maru Gothic ProN",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:none}
+h1{font-size:24px;margin:4px 0 2px}h2{font-size:18px;margin:22px 0 8px}h3{font-size:17px;margin:0;display:flex;align-items:center;gap:8px}
+.sub{margin:0;font-size:14px;opacity:.8}
+.box{background:light-dark(#fff,#3a2f16);border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.box p{margin:4px 0}.warn{list-style:none;margin:6px 0 0;padding:0}.warn li{padding:4px 0 4px 26px;position:relative}.warn li::before{content:"!";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:#e8503f;color:#fff;font-size:12px;font-weight:900;text-align:center;line-height:18px}.warn li.ok::before{content:"✓";background:#2fa84f}
+.grid{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}.grid th,.grid td{padding:5px 2px;text-align:center;border-bottom:1px solid light-dark(#efe3c4,#4a3d1f)}.grid th:first-child,.grid td:first-child{text-align:left;width:34%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid td.got span{display:inline-block;min-width:26px;border-radius:8px;background:light-dark(#ffd9d2,#6b2a20);color:light-dark(#b12a18,#ffb3a6);font-weight:900}.grid td.z{opacity:.35}.grid th.t{text-decoration:underline}
+.aps{display:grid;gap:10px}.ap img{width:32px;height:32px;border-radius:8px}
+.ap .num{font-weight:700}.ap .bad{color:light-dark(#c2331f,#ff9d8c);font-weight:700}
+details{margin-top:6px}summary{cursor:pointer;font-weight:700}details ul{margin:4px 0 0;padding-left:1.2em}
+.note{font-size:13px;opacity:.8}.nw{white-space:nowrap}
+</style>
+</head>
+<body><main>
+<a class="back" href="../">← まなびに もどる</a>
+<h1>今週のようす</h1>
+<p class="sub" id="range"></p>
+<div id="out"><p>読みこみ中…</p></div>
+<p class="note">この端末で遊んだ記録だけを読みます（記録はアプリごとに、この端末のブラウザに残っています）。ほかの端末の分は入りません。このページは記録を書きかえません。</p>
+</main>
+<script>
+{
+/*STAMP*/
+// ---------- スタンプの数え方（画面なし）。入り口とスタンプ帳の両方で使う ----------
+/* ほかのアプリの記録は読むだけで、書きかえない。同じドメインなので localStorage から読める
+   スタンプ: 1 つのアプリで 1 日の目標をこなすと 1 こ。「きょうの おすすめ」なら 2 こ。その日に きんの ハンコが あれば 1 こ 足す
+   自分の記録 = { g: { 日付: { アプリ: こ数 } }, k: { 日付: { きんの ハンコが あった アプリ: 1 } }, b: はじめにもらった分, r: { d: 日付, a: おすすめ }, n: いまの絵, o: 開けたます, a: [[絵, できた日]], q: 次の絵の候補, s: 音 } */
+const SB = (() => {
+  const KEY = 'manabi-stamp-v1', day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const raw = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, obj = v => v && typeof v === 'object' ? v : {};
+  const num = v => Math.max(0, Math.floor(+v) || 0), map = (o, f) => { const r = {}; for (const [d, v] of Object.entries(obj(o))) if (/^\d{4}-\d\d-\d\d$/.test(d)) r[d] = num(f(v)); return r; };
+  // 解いた数で数える。ただし、1 回目の正解が半分より少なければ、その 2 倍まで。苦手な単元でももらえて、でたらめに押すともらいにくい
+  const fair = (o, all) => Math.min(num(all), num(o) * 2), old = k => () => map(obj(raw(k)).days, v => fair(obj(v).o, num(obj(v).o) + num(obj(v).n))), arr = k => () => map(obj(raw(k)).d, v => Array.isArray(v) ? fair(v[0], v[1]) : 0), one = k => () => map(obj(raw(k)).d, v => v);
+  // きんの ハンコ（10 問のうち 8 問いじょうを 1 回目で正解した回）があった日
+  const gd = k => () => map(obj(raw(k)).gd, v => v);
+  // [id, 入り口からの道, 名前, 1 日の目標, 数え方の単位, 日付ごとの数を読む]
+  const APPS = [
+    ['fushigi', '../fushigi-zukan/', 'ふしぎ ずかん', 10, 'まい', one('fushigi-rec-v1'), gd('fushigi-rec-v1')], ['dotchi', 'dotchi/', 'どっちが すごい？', 10, 'もん', arr('dotchi-rec-v1'), () => map(obj(raw('dotchi-rec-v1')).dy, v => num(v) >= 8 ? 1 : 0)], ['robot', 'robot/', 'ロボット めいろ', 3, 'めん', one('robot-rec-v1'), gd('robot-rec-v1')], ['kotoba', 'kotoba/', 'ことば あそび', 10, 'もん', arr('kotoba-rec-v1'), gd('kotoba-rec-v1')],
+    ['moji', '../moji-renshu/', 'もじ', 5, 'もじ', () => map(raw('kanaRen.days'), v => v)], ['tashihiki', 'tashihiki/', 'たしざん ひきざん', 10, 'もん', arr('tashihiki-rec-v1'), gd('tashihiki-rec-v1')], ['okane', 'okane/', 'おかね', 10, 'もん', arr('okane-rec-v1'), gd('okane-rec-v1')], ['tokei', '../tokei-renshu/', 'とけい', 10, 'もん', old('tokei-rec-v1'), gd('tokei-rec-v1')],
+    ['kanji', '../kanji-renshu/', '漢字', 10, 'もん', old('kanji3-rec-v1'), gd('kanji3-rec-v1')], ['keisan', '../keisan-renshu/', '計算', 10, 'もん', old('keisan-rec-v1'), gd('keisan-rec-v1')], ['bunshodai', 'bunshodai/', '文章題', 5, 'もん', arr('bunshodai-rec-v1'), gd('bunshodai-rec-v1')], ['romaji', 'romaji/', 'ローマ字', 10, 'もん', arr('romaji-rec-v1'), gd('romaji-rec-v1')], ['chizukigo', 'chizukigo/', '地図記号', 10, 'もん', arr('chizukigo-rec-v1'), gd('chizukigo-rec-v1')], ['jikan', 'jikan/', '時こくと時間', 10, 'もん', arr('jikan-rec-v1'), gd('jikan-rec-v1')], ['kokki', 'kokki/', 'せかいの こっき', 10, 'もん', arr('kokki-rec-v1'), gd('kokki-rec-v1')], ['todofuken', 'todofuken/', '都道府県', 10, 'もん', arr('todofuken-rec-v1'), gd('todofuken-rec-v1')]
+  ].map(([id, href, name, need, unit, read, gold]) => ({ id, href, name, need, unit, read, gold }));
+  const ok = v => v && typeof v === 'object' && v.g && typeof v.g === 'object' && Array.isArray(v.o) && Array.isArray(v.a);
+  const load = () => { for (const k of [KEY, KEY + '.bak']) { const v = raw(k); if (ok(v)) return { b: 0, r: {}, n: null, q: null, s: true, ...v }; } return null; };
+  const save = S => { try { const o = localStorage.getItem(KEY), n = JSON.stringify(S); if (o === n) return; if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, n); } catch (e) {} };
+  // 日付ごとの数を持つ前から使っていた 2 つは、これまでの合計をまとめて数える
+  const before = () => { const f = obj(obj(raw('fushigi-rec-v1')).r), fd = Object.values(one('fushigi-rec-v1')()).reduce((a, b) => a + b, 0), m = obj(raw('kanaRen.rec')), md = Object.values(map(raw('kanaRen.days'), v => v)).reduce((a, b) => a + b, 0); return Math.floor(Math.max(0, Object.values(f).reduce((a, v) => a + num(Array.isArray(v) ? v[0] : 0), 0) - fd) / 10) + Math.floor(Math.max(0, Object.values(m).reduce((a, v) => a + (obj(v).t ? 1 : 0) + (obj(v).f ? 1 : 0), 0) - md) / 5); };
+  // 使っているアプリと「いっしょに」の 4 つから、いちばん長く遊んでいないものを選ぶ。1 日のあいだは変えない
+  function advise(S, D) {
+    const t = day(); if (S.r && S.r.d === t && APPS.some(a => a.id === S.r.a)) return;
+    const last = a => Object.entries(D[a.id]).filter(([d, n]) => n > 0 && d < t).map(([d]) => d).sort().pop() || '', c = APPS.filter((a, i) => i < 4 || Object.values(D[a.id]).some(n => n > 0)), y = obj(S.r).a;
+    let h = 0; for (const x of t) h = h * 31 + x.charCodeAt(0) >>> 0; const p = c.filter(a => a.id !== y || c.length < 2).sort((a, b) => last(a) < last(b) ? -1 : last(a) > last(b) ? 1 : (APPS.indexOf(a) + h) % APPS.length - (APPS.indexOf(b) + h) % APPS.length); S.r = { d: t, a: p[0].id };
+  }
+  // 各アプリの記録を読み、まだ渡していないスタンプを足す。S を返す
+  function sync() {
+    const D = Object.fromEntries(APPS.map(a => { try { return [a.id, a.read()]; } catch (e) { return [a.id, {}]; } })); let S = load(); if (!S) S = { g: {}, b: before(), r: {}, n: null, o: [], a: [], q: null, s: true };
+    advise(S, D); for (const a of APPS) { let G = {}; try { G = a.gold ? a.gold() : {}; } catch (e) {} for (const [d, n] of Object.entries(D[a.id])) if (n >= a.need && d <= day()) { const g = S.g[d] ||= {}, k = G[d] > 0 ? 1 : 0; g[a.id] = Math.max(num(g[a.id]), (d === S.r.d && S.r.a === a.id ? 2 : 1) + k); if (k) { S.k = obj(S.k); S.k[d] = { ...obj(S.k[d]), [a.id]: 1 }; } } }
+    save(S); const t = day(); return { S, today: Object.fromEntries(APPS.map(a => [a.id, D[a.id][t] || 0])) };
+  }
+  const total = S => num(S.b) + Object.values(S.g).reduce((a, g) => a + Object.values(obj(g)).reduce((x, n) => x + num(n), 0), 0);
+  return { APPS, sync, save, total, day, KEY };
+})();
+/*END*/
+// ---------- 今週のようす（おうちの方へ） ----------
+/* 各アプリの記録（localStorage）を読むだけ。直近 7 日をまとめる。
+   まなびの start アプリ: d = { 日付: [1回目の正解, 答えた数] }、n = にがて [{ t: 出す日, x: まちがえた回数, s: 問題の読み, m, l }]、kf / gd = { 日付: 数 }、l = { 遊び方: 段階 }、nm = 名前
+   とけい・計算・漢字: days = { 日付: { o: 正解, n: まちがい } }。計算は weak = [{ t, x, q }]、漢字は items = { id: { w, t, n } } */
+const raw = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+const KEY = { tokei: 'tokei-rec-v1', kanji: 'kanji3-rec-v1', keisan: 'keisan-rec-v1', fushigi: 'fushigi-rec-v1', robot: 'robot-rec-v1' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const D = [6, 5, 4, 3, 2, 1, 0].map(n => SB.day(n)), T = SB.day(), W = '日月火水木金土';
+const wd = d => W[new Date(d + 'T12:00').getDay()], sum = o => D.reduce((a, d) => a + (+((o || {})[d]) || 0), 0);
+const U = { もん: '問', まい: '枚', めん: '面', もじ: '字' }, u = a => U[a.unit] || a.unit;
+const KM = { y: '読み', k: '書き', o: '送りがな' }, TL = { 1: 'ちょうど', 2: 'はん', 3: '5ふん', 4: '1ぷん' };
+function look(a) {
+  const R = raw(KEY[a.id] || a.id + '-rec-v1'), c = {}, o = {}; let cnt = {}; try { cnt = a.read() || {}; } catch (e) {}
+  for (const d of D) {
+    if (R.d && Array.isArray(R.d[d])) { o[d] = +R.d[d][0] || 0; c[d] = +R.d[d][1] || 0; }
+    else if (R.days && R.days[d] && typeof R.days[d] === 'object') { o[d] = +R.days[d].o || 0; c[d] = o[d] + (+R.days[d].n || 0); }
+    else { c[d] = +cnt[d] || 0; o[d] = null; }
+  }
+  const x = { a, c, o, got: Object.fromEntries(D.map(d => [d, (+cnt[d] || 0) >= a.need])), gd: D.filter(d => ((R.gd || {})[d] || 0) > 0).length, kf: sum(R.kf), weak: null, due: 0, hard: [], lv: [] };
+  if (Array.isArray(R.n)) { x.weak = R.n.length; x.due = R.n.filter(w => (w.t || '') <= T).length; x.hard = R.n.filter(w => (w.x || 0) >= 2 && w.s).sort((p, q) => q.x - p.x).slice(0, 5).map(w => `${w.s}（${w.x}回まちがい）`); }
+  else if (Array.isArray(R.weak)) { x.weak = R.weak.length; x.due = R.weak.filter(w => (w.t || '') <= T).length; x.hard = R.weak.filter(w => (w.x || 0) >= 2 && w.q).sort((p, q) => q.x - p.x).slice(0, 5).map(w => `${w.q}（${w.x}回まちがい）`); }
+  else if (R.items && typeof R.items === 'object') { const w = Object.entries(R.items).filter(([, v]) => v && v.w); x.weak = w.length; x.due = w.filter(([, v]) => (v.t || '') <= T).length; x.hard = w.filter(([, v]) => (+v.n || 0) >= 2).sort((p, q) => q[1].n - p[1].n).slice(0, 5).map(([id, v]) => `${id.slice(2)}（${KM[id[0]] || ''}・${v.n}回まちがい）`); }
+  if (R.nm && R.k) { const ms = [...new Set(Object.keys(R.k).map(k => k.split('/')[0]))]; for (const m of ms) { const ls = (R.nm.l || {})[m]; if (!ls || Object.keys(ls).length < 2) continue; const l = (R.l || {})[m] || Object.keys(ls)[0]; x.lv.push(`${(R.nm.m || {})[m] || m}「${ls[l] || l}」`); } }
+  if (a.id === 'tokei') { const p = raw('tokei-prefs'); if (TL[p.lv]) x.lv.push(`レベル${p.lv}「${TL[p.lv]}」`); }
+  x.n = sum(c); x.ok = D.reduce((s, d) => s + (o[d] || 0), 0); x.okn = D.reduce((s, d) => s + (o[d] == null ? 0 : c[d]), 0); x.days = D.filter(d => c[d] > 0).length; x.rate = x.okn ? Math.round(x.ok / x.okn * 100) : null;
+  return x;
+}
+function draw() {
+  const L = SB.APPS.map(look), act = L.filter(x => x.n > 0), all = D.filter(d => L.some(x => x.c[d] > 0)).length;
+  const tn = act.filter(x => x.a.unit === 'もん').reduce((s, x) => s + x.n, 0), ok = act.reduce((s, x) => s + x.ok, 0), okn = act.reduce((s, x) => s + x.okn, 0);
+  document.getElementById('range').textContent = `${D[0].slice(5).replace('-', '/')}（${wd(D[0])}）〜 ${T.slice(5).replace('-', '/')}（${wd(T)}）の 7 日間`;
+  const warn = [];
+  for (const x of L) {
+    if (x.rate != null && x.okn >= 20 && x.rate < 60) warn.push(`${x.a.name}: 1回目の正解が ${x.rate}%。今の段階が むずかしいかもしれません。`);
+    if (x.weak >= 15) warn.push(`${x.a.name}: にがてが ${x.weak}問 たまっています。「にがて」で まとめて練習できます。`);
+    else if (x.due >= 8) warn.push(`${x.a.name}: ふくしゅうの日が来た にがてが ${x.due}問 あります。`);
+  }
+  const top = [...act].sort((p, q) => q.n - p.n).slice(0, 3).map(x => `${x.a.name} ${x.n}${u(x.a)}`).join('、');
+  const rows = act.map(x => `<tr><td>${esc(x.a.name)}</td>${D.map(d => `<td class="${x.got[d] ? 'got' : x.c[d] ? '' : 'z'}">${x.c[d] ? `<span>${x.c[d]}</span>` : '・'}</td>`).join('')}</tr>`).join('');
+  const card = x => `<div class="box ap"><h3><img src="../${x.a.href}icon-180.png" alt="">${esc(x.a.name)}</h3>
+    <p>今週 <span class="num">${x.days}日・${x.n}${u(x.a)}</span>${x.rate != null ? `・1回目で正解 <span class="${x.okn >= 20 && x.rate < 60 ? 'bad' : 'num'}">${x.rate}%</span>` : ''}${x.gd ? `・<span class="nw">🥇 ${x.gd}日</span>` : ''}</p>
+    ${x.weak != null ? `<p>にがて <span class="num">${x.weak}問</span>（ふくしゅうの日が来たもの ${x.due}問）${x.kf ? `・今週やっつけた <span class="num">${x.kf}問</span>` : ''}</p>` : ''}
+    ${x.lv.length ? `<p>いまの段階: ${x.lv.map(esc).join('、')}</p>` : ''}
+    ${x.hard.length ? `<details><summary>なかなか消えない にがて</summary><ul>${x.hard.map(h => `<li>${esc(h)}</li>`).join('')}</ul></details>` : ''}</div>`;
+  document.getElementById('out').innerHTML = !act.length ? '<div class="box"><p>この 7 日間に、この端末で遊んだ記録は ありません。</p></div>' :
+    `<div class="box"><p>遊んだ日 <b>${all}日</b> ／ 答えた問題 ${tn}問${okn ? `（1回目で正解 ${Math.round(ok / okn * 100)}%）` : ''}</p><p>よく遊んだ: ${esc(top)}</p>
+      <ul class="warn">${warn.length ? warn.map(w => `<li>${esc(w)}</li>`).join('') : '<li class="ok">気になる点は ありません。</li>'}</ul></div>
+    <h2>日ごとの数</h2><div class="box"><table class="grid"><thead><tr><th></th>${D.map(d => `<th class="${d === T ? 't' : ''}">${wd(d)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+      <p class="note">色のついた数は、その日の スタンプを もらった日（めあての数に届いた日）。数は答えた数（もう一度の問題も ふくむ）。</p></div>
+    <h2>アプリごと</h2><div class="aps">${act.map(card).join('')}</div>`;
+}
+draw(); document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

@@ -189,6 +189,8 @@ function start(A) {
   KANA = A.kana; const KEY = A.key; R = { s: true, d: {}, k: {}, n: [], m: A.modes[0].id, l: {}, gd: {}, h: {}, kf: {} };
   const good = v => v && v.d && v.k && Array.isArray(v.n);
   try { for (const k of [KEY, KEY + '.bak']) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (good(v)) { R = { ...R, ...v }; break; } } } catch (e) {}
+  // おうちの方向けの「今週のようす」が読めるように、遊び方と段階の名前を記録に入れておく
+  const nm = t => String(t).replace(RB, '$1'); R.nm = { m: Object.fromEntries(A.modes.map(m => [m.id, nm(m.t)])), l: Object.fromEntries(A.modes.map(m => [m.id, Object.fromEntries(m.levels.map(l => [l.id, nm(l.t)]))])) };
   const save = () => { try { const o = localStorage.getItem(KEY); if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, JSON.stringify(R)); } catch (e) {} };
   const T = (k, j) => A.kana ? k : j, mode = id => A.modes.find(m => m.id === id);
   let rd, cur, w, miss, over;
@@ -221,7 +223,9 @@ function start(A) {
     const kk = cur.m + '/' + cur.l, s = R.k[kk] = R.k[kk] || [0, 0]; s[1]++; if (first) s[0]++;
     const id = JSON.stringify([cur.m, cur.l, cur.p]), i = R.n.findIndex(x => JSON.stringify([x.m, x.l, x.p]) === id);
     // 7. にがてを 2 回つづけて 1 回目で正解して 消えたら「にがて やっつけた」。R.kf = { 日付: 数 }。スタンプちょうも 読む
-    if (first) { if (i >= 0) { if (++R.n[i].c >= 2) { R.n.splice(i, 1); cur.kf = 1; rd.kf = (rd.kf || 0) + 1; R.kf = R.kf || {}; R.kf[day()] = (R.kf[day()] || 0) + 1; } else { R.n[i].t = day(-3); cur.c1 = 1; } } } else if (i >= 0) { R.n[i].c = 0; R.n[i].t = day(-1); } else R.n = [...R.n, { m: cur.m, l: cur.l, p: cur.p, c: 0, t: day(-1) }].slice(-60);
+    if (first) { if (i >= 0) { if (++R.n[i].c >= 2) { R.n.splice(i, 1); cur.kf = 1; rd.kf = (rd.kf || 0) + 1; R.kf = R.kf || {}; R.kf[day()] = (R.kf[day()] || 0) + 1; } else { R.n[i].t = day(-3); cur.c1 = 1; } } } else { const tx = n => { if (typeof n === 'string') return nm(n); if (!n || !n.cloneNode) return ''; const c = n.cloneNode(true); c.querySelectorAll && c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent || ''; };
+      const at = [].concat(q.ans || []).map(tx).join(' ').replace(/\s+/g, ' ').trim().split('。')[0], qs = ((typeof q.say === 'string' ? nm(q.say) : '') + (at ? ' → ' + at : '')).slice(0, 70); // x = まちがえた回数、s = 問題の読み（今週のようすで「なかなか消えない にがて」を出す）
+      if (i >= 0) { const o = R.n[i]; o.c = 0; o.t = day(-1); o.x = (o.x || 1) + 1; if (!o.s) o.s = qs; } else R.n = [...R.n, { m: cur.m, l: cur.l, p: cur.p, c: 0, t: day(-1), x: 1, s: qs }].slice(-60); }
     save(); tone(ok ? [660, 880, 1100] : [392, 330]);
     fb.replaceChildren(el('div', { className: 'fb ' + (ok ? 'ok' : 'ng') }, el('b', { className: 't' }, ok ? (first ? one(['せいかい！', 'すごい！', 'そのとおり！']) : 'できたね！') : 'こたえは これだよ'), q.ans,
       cur.kf ? el('div', { className: 'kf' }, el('b', {}, '💪 にがて やっつけた！'), P(T('まえに まちがえた もんだいが、2かい つづけて できたよ。', 'まえに まちがえた問題[もんだい]が、2回[かい] つづけて できたよ。'))) : cur.c1 ? P(T('にがて、あと 1かいで やっつけられるよ！', 'にがて、あと 1回[かい]で やっつけられるよ！')) : null),

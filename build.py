@@ -81,8 +81,11 @@ def build(a, fonts):
     print(a, len(page), "字")
 if __name__ == "__main__":
     # 入り口。絵はほかのリポジトリの分も保存する
-    t = rd("index.html"); A, B = "/*STAMP*/\n", "/*END*/"; assert t.count(A) == 1 and t.count(B) == 1
-    open("index.html", "w", encoding="utf-8").write(t[:t.index(A) + len(A)] + rd("stamp/core.js") + t[t.index(B):])
+    # 入り口と「今週のようす」（おうちの方へ）に、スタンプの数え方（SB）を入れる
+    for f in ["index.html", "week/index.html"]:
+        t = rd(f); A, B = "/*STAMP*/\n", "/*END*/"; assert t.count(A) == 1 and t.count(B) == 1, f
+        open(f, "w", encoding="utf-8").write(t[:t.index(A) + len(A)] + rd("stamp/core.js") + t[t.index(B):])
+    open("week/sw.js", "w", encoding="utf-8").write(swjs("manabi-week", "false"))
     icons = re.findall(r'<img src="([^"]+)"', rd("index.html"))
     open("sw.js", "w", encoding="utf-8").write(swjs("manabi-top", "false", json.dumps(icons)))
     for a in [x for x in sys.argv[1:] if x[0] != "-"] or APPS: build(a, "--no-fonts" not in sys.argv)
