@@ -98,7 +98,7 @@ function look(a) {
   if (R.nm && R.k) { const ms = [...new Set(Object.keys(R.k).map(k => k.split('/')[0]))]; for (const m of ms) { const ls = (R.nm.l || {})[m]; if (!ls || Object.keys(ls).length < 2) continue; const l = (R.l || {})[m] || Object.keys(ls)[0]; x.lv.push(`${(R.nm.m || {})[m] || m}「${ls[l] || l}」`); } }
   if (R.mt && typeof R.mt === 'object') { const o = {}; for (const d of D) for (const [z, n] of Object.entries(R.mt[d] || {})) o[z] = (o[z] || 0) + (+n || 0); x.kz = Object.entries(o).sort((p, q) => q[1] - p[1]).map(([z, n]) => `${kzn(z)} ${n}回`); }
   if (a.id === 'tokei') { const p = raw('tokei-prefs'); if (TL[p.lv]) x.lv.push(`レベル${p.lv}「${TL[p.lv]}」`); }
-  x.n = sum(c); x.ok = D.reduce((s, d) => s + (o[d] || 0), 0); x.okn = D.reduce((s, d) => s + (o[d] == null ? 0 : c[d]), 0); x.days = D.filter(d => c[d] > 0).length; x.rate = x.okn ? Math.round(x.ok / x.okn * 100) : null;
+  x.uv = sum(R.uv); x.n = sum(c); x.ok = D.reduce((s, d) => s + (o[d] || 0), 0); x.okn = D.reduce((s, d) => s + (o[d] == null ? 0 : c[d]), 0); x.days = D.filter(d => c[d] > 0).length; x.rate = x.okn ? Math.round(x.ok / x.okn * 100) : null;
   return x;
 }
 function draw() {
@@ -117,6 +117,7 @@ function draw() {
     <p>今週 <span class="num">${x.days}日・${x.n}${u(x.a)}</span>${x.rate != null ? `・1回目で正解 <span class="${x.okn >= 20 && x.rate < 60 ? 'bad' : 'num'}">${x.rate}%</span>` : ''}${x.gd ? `・<span class="nw">🥇 ${x.gd}日</span>` : ''}</p>
     ${x.weak != null ? `<p>にがて <span class="num">${x.weak}問</span>（ふくしゅうの日が来たもの ${x.due}問）${x.kf ? `・今週やっつけた <span class="num">${x.kf}問</span>` : ''}</p>` : ''}
     ${x.kz && x.kz.length ? `<p>まちがいの くせ: ${x.kz.map(esc).join('、')}</p>` : ''}
+    ${x.uv ? `<p>書く問題で、線が答えと ずれていたのに「書けた」にした数: <span class="bad">${x.uv}回</span></p>` : ''}
     ${x.lv.length ? `<p>いまの段階: ${x.lv.map(esc).join('、')}</p>` : ''}
     ${x.hard.length ? `<details><summary>なかなか消えない にがて</summary><ul>${x.hard.map(h => `<li>${esc(h)}</li>`).join('')}</ul></details>` : ''}</div>`;
   document.getElementById('out').innerHTML = !act.length ? '<div class="box"><p>この 7 日間に、この端末で遊んだ記録は ありません。</p></div>' :
