@@ -417,8 +417,8 @@ try{if(sessionStorage.getItem("manabi")){const a=document.createElement("a");a.h
 {
 // ---------- スタンプの数え方（画面なし）。入り口とスタンプ帳の両方で使う ----------
 /* ほかのアプリの記録は読むだけで、書きかえない。同じドメインなので localStorage から読める
-   スタンプ: 1 つのアプリで 1 日の目標をこなすと 1 こ。「きょうの おすすめ」なら 2 こ。その日に きんの ハンコが あれば 1 こ 足す
-   自分の記録 = { g: { 日付: { アプリ: こ数 } }, k: { 日付: { きんの ハンコが あった アプリ: 1 } }, b: はじめにもらった分, r: { d: 日付, a: おすすめ }, n: いまの絵, o: 開けたます, a: [[絵, できた日]], q: 次の絵の候補, s: 音 } */
+   スタンプ: 1 つのアプリで 1 日の目標をこなすと 1 こ。「きょうの おすすめ」（入り口の 3 つの組から 1 つずつ）なら 2 こ。その日に きんの ハンコが あれば 1 こ 足す
+   自分の記録 = { g: { 日付: { アプリ: こ数 } }, k: { 日付: { きんの ハンコが あった アプリ: 1 } }, b: はじめにもらった分, r3: { d: 日付, a: [組ごとの おすすめ] }, rl: { アプリ: さいごに おすすめに なった日 }, r: 前の形の おすすめ, n: いまの絵, o: 開けたます, a: [[絵, できた日]], q: 次の絵の候補, s: 音 } */
 const SB = (() => {
   const KEY = 'manabi-stamp-v1', day = (n = 0) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const raw = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, obj = v => v && typeof v === 'object' ? v : {};
@@ -438,20 +438,28 @@ const SB = (() => {
   const save = S => { try { const o = localStorage.getItem(KEY), n = JSON.stringify(S); if (o === n) return; if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, n); } catch (e) {} };
   // 日付ごとの数を持つ前から使っていた 2 つは、これまでの合計をまとめて数える
   const before = () => { const f = obj(obj(raw('fushigi-rec-v1')).r), fd = Object.values(one('fushigi-rec-v1')()).reduce((a, b) => a + b, 0), m = obj(raw('kanaRen.rec')), md = Object.values(map(raw('kanaRen.days'), v => v)).reduce((a, b) => a + b, 0); return Math.floor(Math.max(0, Object.values(f).reduce((a, v) => a + num(Array.isArray(v) ? v[0] : 0), 0) - fd) / 10) + Math.floor(Math.max(0, Object.values(m).reduce((a, v) => a + (obj(v).t ? 1 : 0) + (obj(v).f ? 1 : 0), 0) - md) / 5); };
-  // 使っているアプリと「いっしょに」の 4 つから、いちばん長く遊んでいないものを選ぶ。1 日のあいだは変えない
+  // 入り口の 3 つの組（いっしょに・年長〜1年生・3年生）から、おすすめを 1 つずつ選ぶ。1 日のあいだは変えない
+  // 組の中で、さいごに「遊んだ日」か「おすすめになった日」（rl）が いちばん古いもの。まだ遊んでいないアプリばかりが続かず、順に回る
+  // r は 1 つだけだったころの形。古いページ（電波なしの保存分）が読むので、残しておく
+  const GROUPS = [['fushigi', 'dotchi', 'robot', 'kotoba', 'kokki'], ['moji', 'tashihiki', 'okane', 'tokei'], ['kanji', 'keisan', 'bunshodai', 'romaji', 'chizukigo', 'jikan', 'todofuken']];
+  const rec = (S, id, d = day()) => { const r = obj(obj(S).r3); return r.d === d && Array.isArray(r.a) && r.a.includes(id); };
   function advise(S, D) {
-    const t = day(); if (S.r && S.r.d === t && APPS.some(a => a.id === S.r.a)) return;
-    const last = a => Object.entries(D[a.id]).filter(([d, n]) => n > 0 && d < t).map(([d]) => d).sort().pop() || '', c = APPS.filter((a, i) => i < 4 || Object.values(D[a.id]).some(n => n > 0)), y = obj(S.r).a;
-    let h = 0; for (const x of t) h = h * 31 + x.charCodeAt(0) >>> 0; const p = c.filter(a => a.id !== y || c.length < 2).sort((a, b) => last(a) < last(b) ? -1 : last(a) > last(b) ? 1 : (APPS.indexOf(a) + h) % APPS.length - (APPS.indexOf(b) + h) % APPS.length); S.r = { d: t, a: p[0].id };
+    const t = day(), r = obj(S.r3); if (r.d === t && Array.isArray(r.a) && GROUPS.every((g, i) => g.includes(r.a[i]))) return;
+    const rl = S.rl = obj(S.rl), old = obj(S.r); if (old.a && old.d < t && !(rl[old.a] >= old.d)) rl[old.a] = old.d;
+    const last = id => [rl[id] || '', ...Object.entries(D[id]).filter(([d, n]) => n > 0 && d < t).map(([d]) => d)].sort().pop();
+    let h = 0; for (const x of t) h = h * 31 + x.charCodeAt(0) >>> 0;
+    // 切りかえた日に、もう出ていた おすすめは そのまま残す
+    const a = GROUPS.map(g => old.d === t && g.includes(old.a) ? old.a : g.map((id, i) => [last(id), (i + h) % g.length, id]).sort((p, q) => p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : p[1] - q[1])[0][2]);
+    for (const id of a) rl[id] = t; S.r3 = { d: t, a }; if (old.d !== t) S.r = { d: t, a: a[0] };
   }
   // 各アプリの記録を読み、まだ渡していないスタンプを足す。S を返す
   function sync() {
     const D = Object.fromEntries(APPS.map(a => { try { return [a.id, a.read()]; } catch (e) { return [a.id, {}]; } })); let S = load(); if (!S) S = { g: {}, b: before(), r: {}, n: null, o: [], a: [], q: null, s: true };
-    advise(S, D); for (const a of APPS) { let G = {}; try { G = a.gold ? a.gold() : {}; } catch (e) {} for (const [d, n] of Object.entries(D[a.id])) if (n >= a.need && d <= day()) { const g = S.g[d] ||= {}, k = G[d] > 0 ? 1 : 0; g[a.id] = Math.max(num(g[a.id]), (d === S.r.d && S.r.a === a.id ? 2 : 1) + k); if (k) { S.k = obj(S.k); S.k[d] = { ...obj(S.k[d]), [a.id]: 1 }; } } }
+    advise(S, D); for (const a of APPS) { let G = {}; try { G = a.gold ? a.gold() : {}; } catch (e) {} for (const [d, n] of Object.entries(D[a.id])) if (n >= a.need && d <= day()) { const g = S.g[d] ||= {}, k = G[d] > 0 ? 1 : 0; g[a.id] = Math.max(num(g[a.id]), (rec(S, a.id, d) ? 2 : 1) + k); if (k) { S.k = obj(S.k); S.k[d] = { ...obj(S.k[d]), [a.id]: 1 }; } } }
     save(S); const t = day(); return { S, today: Object.fromEntries(APPS.map(a => [a.id, D[a.id][t] || 0])) };
   }
   const total = S => num(S.b) + Object.values(S.g).reduce((a, g) => a + Object.values(obj(g)).reduce((x, n) => x + num(n), 0), 0);
-  return { APPS, sync, save, total, day, KEY };
+  return { APPS, GROUPS, rec, sync, save, total, day, KEY };
 })();
 // ---------- アプリの中で スタンプを知らせる（GitHub Pages の子ども用だけ） ----------
 /* SB（stamp/core.js）のあとに置く。いま開いているアプリを道から見つけ、上に細い帯を出す
@@ -470,7 +478,7 @@ const SB = (() => {
   document.head.appendChild(st);
   const bar = document.createElement('div'); bar.id = 'mst'; bar.setAttribute('role', 'status');
   const put = () => { const b = document.body.firstElementChild; if (b && b.tagName === 'A' && b.getAttribute('href') === '/manabi/') b.after(bar); else document.body.prepend(bar); };
-  const look = () => { const t = SB.day(), n = (me.read() || {})[t] || 0, g = me.gold ? (me.gold() || {})[t] > 0 : false, S = JSON.parse(localStorage.getItem(SB.KEY) || 'null') || {}, os = !!(S.r && S.r.d === t && S.r.a === me.id); return { n, g, os, got: n >= me.need, k: (os ? 2 : 1) + (g ? 1 : 0) }; };
+  const look = () => { const t = SB.day(), n = (me.read() || {})[t] || 0, g = me.gold ? (me.gold() || {})[t] > 0 : false, S = JSON.parse(localStorage.getItem(SB.KEY) || 'null') || {}, os = SB.rec(S, me.id, t); return { n, g, os, got: n >= me.need, k: (os ? 2 : 1) + (g ? 1 : 0) }; };
   let was = null;
   const paint = () => {
     const v = look(), key = JSON.stringify(v); if (key === (was && was.key)) return;

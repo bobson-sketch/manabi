@@ -15,7 +15,7 @@
   document.head.appendChild(st);
   const bar = document.createElement('div'); bar.id = 'mst'; bar.setAttribute('role', 'status');
   const put = () => { const b = document.body.firstElementChild; if (b && b.tagName === 'A' && b.getAttribute('href') === '/manabi/') b.after(bar); else document.body.prepend(bar); };
-  const look = () => { const t = SB.day(), n = (me.read() || {})[t] || 0, g = me.gold ? (me.gold() || {})[t] > 0 : false, S = JSON.parse(localStorage.getItem(SB.KEY) || 'null') || {}, os = !!(S.r && S.r.d === t && S.r.a === me.id); return { n, g, os, got: n >= me.need, k: (os ? 2 : 1) + (g ? 1 : 0) }; };
+  const look = () => { const t = SB.day(), n = (me.read() || {})[t] || 0, g = me.gold ? (me.gold() || {})[t] > 0 : false, S = JSON.parse(localStorage.getItem(SB.KEY) || 'null') || {}, os = SB.rec(S, me.id, t); return { n, g, os, got: n >= me.need, k: (os ? 2 : 1) + (g ? 1 : 0) }; };
   let was = null;
   const paint = () => {
     const v = look(), key = JSON.stringify(v); if (key === (was && was.key)) return;

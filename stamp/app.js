@@ -63,7 +63,7 @@ function show(s) {
 // スタンプの もらいかたと、もんだいの しくみ。子どもが読めるように かなで書き、おすと 読みあげる
 const HOW = [
   [H('span', 'hi', HANA), 'どの アプリでも、10もん やると スタンプ 1こ', 'もじは 5もじ、ロボットは 3めん、ぶんしょうだいは 5もん'],
-  [el('span', { className: 'hb os' }, 'おすすめ'), '「おすすめ」の アプリは 2こ', 'まなびの いりぐちで、あかい しるしが ついているよ。まいにち かわるよ'],
+  [el('span', { className: 'hb os' }, 'おすすめ'), '「おすすめ」の アプリは 2こ', 'まなびの いりぐちで、あかい しるしが ついているよ。3つの くみに 1つずつ。まいにち かわるよ'],
   [el('span', { className: 'hi' }, '🥇'), 'ていねいに やると、きんの ハンコで ＋1こ', '10もんの うち 8もんを 1かいめで せいかい。ロボットは こたえを みないで 3つ ゴール'],
   [el('span', { className: 'hb rv' }, 'ふくしゅう'), 'まちがえた もんだいは、つぎの ひに また でるよ', '2かい つづけて できたら「にがて やっつけた！」'],
   [el('span', { className: 'hb up' }, 'すすむ'), '2かい つづけて よく できると、つぎの だんかいへ', 'むずかしかったら ひとつ まえに もどるよ']
@@ -77,8 +77,8 @@ function kf() { let t = 0, a = 0; for (const k of KF) { try { const o = (JSON.pa
 function diary() {
   const [kt, ka] = kf(); // 4 週間のこよみ。もらった数を出す
   const t = new Date(), off = 21 + t.getDay(), c = []; for (let i = off; i > off - 28; i--) { const d = new Date(t); d.setDate(d.getDate() - i); const k = SB.day(i), n = Object.values(R.g[k] || {}).reduce((a, b) => a + b, 0); c.push(i < 0 ? el('div', { style: 'opacity:.35' }, d.getDate()) : el('div', { className: i ? '' : 't', ariaLabel: `${d.getMonth() + 1}がつ ${d.getDate()}にち スタンプ ${n}こ`, innerHTML: n ? `${HANA}<u>${n}</u>` : String(d.getDate()) })); }
-  const g = Object.entries(R.g[SB.day()] || {}), a = SB.APPS.find(x => x.id === R.r.a), got = a && (R.g[SB.day()] || {})[a.id];
-  return card(el('h2', {}, 'きょうの スタンプ'), el('div', { className: 'td' }, g.length ? g.map(([i, n]) => el('span', {}, `${(R.k || {})[SB.day()]?.[i] ? '🥇' : ''}${yomi(i)} ${n}こ`)) : el('span', {}, 'まだ ないよ')), a && !got ? el('p', { style: 'font-weight:700;margin:10px 0 0' }, `きょうの おすすめは「${yomi(a.id)}」。${a.need}${a.unit}で 2こ もらえるよ。`) : null, ka ? el('p', { className: 'kfl' }, `💪 にがて やっつけた: きょう ${kt}こ ／ ぜんぶで ${ka}こ`) : null, el('h2', { style: 'margin-top:16px' }, 'こよみ'), el('div', { className: 'cal' }, [...'にげかすもきど'].map(x => el('b', {}, x)), c));
+  const g = Object.entries(R.g[SB.day()] || {}), os = SB.APPS.filter(x => SB.rec(R, x.id) && !(R.g[SB.day()] || {})[x.id]);
+  return card(el('h2', {}, 'きょうの スタンプ'), el('div', { className: 'td' }, g.length ? g.map(([i, n]) => el('span', {}, `${(R.k || {})[SB.day()]?.[i] ? '🥇' : ''}${yomi(i)} ${n}こ`)) : el('span', {}, 'まだ ないよ')), os.length ? el('p', { style: 'font-weight:700;margin:10px 0 0' }, 'きょうの おすすめは ', os.map(a => `「${yomi(a.id)}」`).join(''), '。どれも 2こ もらえるよ。') : null, ka ? el('p', { className: 'kfl' }, `💪 にがて やっつけた: きょう ${kt}こ ／ ぜんぶで ${ka}こ`) : null, el('h2', { style: 'margin-top:16px' }, 'こよみ'), el('div', { className: 'cal' }, [...'にげかすもきど'].map(x => el('b', {}, x)), c));
 }
 const YOMI = { kanji: 'かんじ', keisan: 'けいさん', bunshodai: 'ぶんしょうだい', romaji: 'ローマじ', chizukigo: 'ちずきごう', todofuken: 'とどうふけん' }, yomi = i => YOMI[i] || SB.APPS.find(a => a.id === i)?.name || i;
 function draw() { $('stage').replaceChildren(...(view ? [show(BYS[view])] : [now(), how(), album(), diary()])); $('snd').setAttribute('aria-pressed', !!R.s); }
