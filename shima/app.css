@@ -1,0 +1,23 @@
+/* VOICE: 島の ふしぎな いきもの ぽよ。  IDEA: 机の上の 小さな 箱庭と、つみき。  PICTURE: ななめ上から 見た ブロックの 島。
+   COLOUR and TYPE: 海の 水色、くさの 緑、すなの 黄色、ぽよの 水色。  LAYOUT: 島、おねがい、ブロックの 手札、ほしの 店。 */
+:root{--bg:light-dark(#5ab8e8,#123a52);--paper:light-dark(#fff,#1d3e52);--ink:light-dark(#1d3a4a,#eaf6ff);--on:light-dark(#fff,#dff2ff);--soft:light-dark(#5a7a8a,#a8c8da);--line:light-dark(#d4e6ee,#3a6278);--card:light-dark(#eef7fb,#264c62);--chip:light-dark(#dcecf4,#2e5a72);--go:light-dark(#ffc83d,#ffc83d);--got:light-dark(#3a2b00,#3a2b00)}
+/*AFTER*/
+main *{word-break:keep-all;overflow-wrap:anywhere}
+.isl{position:relative;border-radius:22px;overflow:hidden;background:#a8e4ff;touch-action:manipulation}.isl>svg{display:block;width:100%;height:auto;aspect-ratio:1/.86}
+.isl .c{cursor:pointer}.isl .pop{transform-box:fill-box;transform-origin:50% 100%;animation:pp .28s ease-out}@keyframes pp{0%{transform:translateY(-14px) scale(.7);opacity:.2}70%{transform:translateY(2px) scale(1.04)}}
+.isl .py{cursor:pointer}.isl .py>g{transform-box:fill-box;transform-origin:50% 100%;animation:by 2.2s ease-in-out infinite}.isl .py.hop>g{animation:hp .6s ease-in-out}@keyframes by{50%{transform:scale(1.04,.95)}}@keyframes hp{30%{transform:translateY(-22px) scale(.92,1.08)}60%{transform:scale(1.1,.88)}}
+.isl .ex{cursor:pointer;animation:ex 1.4s ease-in-out infinite}@keyframes ex{50%{opacity:.55}}
+.tb{position:absolute;right:8px;top:8px;display:flex;gap:6px}.tb button{min-width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.88);color:#1d3a4a;font-weight:900;font-size:15px;padding:0 10px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.st{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.9);color:#1d3a4a;border-radius:14px;padding:6px 12px;font-weight:900;font-size:18px;line-height:1.3}.st i{font-style:normal;color:#f2a81e}
+.ms{min-height:30px;margin:8px 2px 0;font-weight:700;font-size:16px;line-height:1.45;color:var(--on)}.ms.ng{color:light-dark(#fff3c0,#ffd27a)}
+.pal{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;margin-top:2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.pal button{flex:none;width:70px;border-radius:16px;background:var(--paper);padding:6px 2px 4px;font-weight:700;font-size:12px;line-height:1.25;scroll-snap-align:start;box-shadow:0 3px 0 rgba(0,0,0,.18)}.pal button svg{width:46px;height:42px;display:block;margin:0 auto 2px}.pal button[aria-pressed=true]{outline:4px solid #ff8a3c;outline-offset:-4px;background:light-dark(#fff4e6,#3a3020)}
+.rq{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}.rq svg{width:64px;height:64px;display:block}.rq b{display:block;font-size:14px;color:var(--soft)}.rq p{margin:0;font-weight:900;font-size:19px;line-height:1.45}
+.pt{display:block;margin:8px auto 0}.pt svg{width:150px;height:auto;display:block;margin:0 auto}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.qa button{min-height:58px;border-radius:16px;background:var(--card);font-weight:900;font-size:24px}.qa .ok{background:#5fc98a;color:#fff}.qa .ng{background:#ff9d8f;color:#fff}
+.row{display:flex;gap:8px;margin-top:10px}.row .bt{flex:1}
+.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shop button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:center;text-align:left;border-radius:16px;background:var(--card);padding:8px;font-weight:700;font-size:15px;line-height:1.35}.shop svg{width:46px;height:42px}.shop small{display:block;font-weight:900;color:#d98a0e}.shop button:disabled{opacity:.5}
+.lvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.lvs button{min-height:92px;border-radius:20px;background:var(--go);color:var(--got);font-weight:900;font-size:19px;line-height:1.35;box-shadow:0 4px 0 rgba(0,0,0,.2)}.lvs button small{display:block;font-size:13px;font-weight:700}
+.sw2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700}.sw2 button{border-radius:12px;background:var(--card);padding:6px 10px;font-weight:700;font-size:14px}.sw2 button[aria-pressed=true]{background:var(--go);color:var(--got)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.wk div{background:var(--paper);color:var(--ink);border-radius:10px;padding:4px 0;font-size:13px;font-weight:700;line-height:1.3}.wk b{display:block;font-size:17px}.wk .full{background:#ffe27a;color:#3a2b00}
+.yay{animation:yy .7s ease-out}@keyframes yy{40%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.isl .py>g,.isl .ex{animation:none}}
