@@ -25,12 +25,13 @@ main *{word-break:keep-all;overflow-wrap:anywhere}
 .tb{position:absolute;right:8px;top:8px;display:flex;gap:6px}.tb button{min-width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.88);color:#1d3a4a;font-weight:900;font-size:15px;padding:0 10px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .st{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.9);color:#1d3a4a;border-radius:14px;padding:6px 12px;font-weight:900;font-size:18px;line-height:1.3}.st i{font-style:normal;color:#f2a81e}
 .ms{min-height:30px;margin:8px 2px 0;font-weight:700;font-size:16px;line-height:1.45;color:var(--on)}.ms.ng{color:light-dark(#fff3c0,#ffd27a)}
-.hand{display:grid;grid-template-columns:auto minmax(0,1fr)}.pal{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;margin-top:2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.pal button{flex:none;width:70px;border-radius:16px;background:var(--paper);padding:6px 2px 4px;font-weight:700;font-size:12px;line-height:1.25;scroll-snap-align:start;box-shadow:0 3px 0 rgba(0,0,0,.18)}.pal button svg{width:46px;height:42px;display:block;margin:0 auto 2px}.pal button[aria-pressed=true]{outline:4px solid #ff8a3c;outline-offset:-4px;background:light-dark(#fff4e6,#3a3020)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.tabs button{min-height:44px;border-radius:14px;background:var(--chip);color:var(--ink);font-weight:900;font-size:16px;padding:4px 2px}.tabs button[aria-pressed=true]{background:var(--go);color:var(--got)}.pal p{display:flex;align-items:center;gap:8px;margin:0;min-height:70px;font-weight:700;font-size:15px;line-height:1.45;color:var(--on)}.pal p svg{flex:none;width:46px;height:42px}.hand{display:grid;grid-template-columns:auto minmax(0,1fr)}.pal{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;margin-top:2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.pal button{flex:none;width:70px;border-radius:16px;background:var(--paper);padding:6px 2px 4px;font-weight:700;font-size:12px;line-height:1.25;scroll-snap-align:start;box-shadow:0 3px 0 rgba(0,0,0,.18)}.pal button svg{width:46px;height:42px;display:block;margin:0 auto 2px}.pal button[aria-pressed=true]{outline:4px solid #ff8a3c;outline-offset:-4px;background:light-dark(#fff4e6,#3a3020)}
 .rq{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}.rq svg{width:64px;height:64px;display:block}.rq b{display:block;font-size:14px;color:var(--soft)}.rq p{margin:0;font-weight:900;font-size:19px;line-height:1.45}
-.pt{display:block;margin:8px auto 0}.pt svg{width:150px;height:auto;display:block;margin:0 auto}
+.us{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:8px;font-size:14px;font-weight:700;color:var(--soft)}.us div{display:flex;flex-wrap:wrap;gap:8px}.us button{display:flex;align-items:center;gap:6px;min-height:50px;border-radius:14px;background:var(--card);color:var(--ink);padding:3px 14px 3px 8px;font-weight:900;font-size:16px;line-height:1.25}.us svg{width:46px;height:42px;display:block}.us button[aria-pressed=true]{outline:4px solid #ff8a3c;outline-offset:-4px}.us.many div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.us.many button{display:block;padding:5px 2px 4px;font-size:13px;font-weight:700;text-align:center}.us.many svg{margin:0 auto 2px}
+.pt{display:block;margin:8px auto 0}.pt svg{width:150px;height:auto;display:block;margin:0 auto}.pt.wide svg{width:min(100%,250px)}.rq small{display:block;font-size:15px;font-weight:700;line-height:1.45}.sk{display:block;min-height:44px;margin:6px auto -8px;padding:0 14px;color:var(--soft);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}.isl .py.still{pointer-events:none}
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.qa button{min-height:58px;border-radius:16px;background:var(--card);font-weight:900;font-size:24px}.qa .ok{background:#5fc98a;color:#fff}.qa .ng{background:#ff9d8f;color:#fff}
 .row{display:flex;gap:8px;margin-top:10px}.row .bt{flex:1}
-.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shop button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:center;text-align:left;border-radius:16px;background:var(--card);padding:8px;font-weight:700;font-size:15px;line-height:1.35}.shop svg{width:46px;height:42px}.shop small{display:block;font-weight:900;color:#d98a0e}.shop button:disabled{opacity:.5}
+.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shop button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:center;text-align:left;border-radius:16px;background:var(--card);padding:8px;font-weight:700;font-size:15px;line-height:1.35}.shop svg{width:46px;height:42px}.shop small{display:block;font-weight:900;color:#d98a0e}.shop small i{font-style:normal;font-size:12px;font-weight:700;color:var(--ink);background:var(--chip);border-radius:8px;padding:1px 8px;margin-left:8px}.shop button:disabled{opacity:.5}
 .lvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.lvs button{min-height:92px;border-radius:20px;background:var(--go);color:var(--got);font-weight:900;font-size:19px;line-height:1.35;box-shadow:0 4px 0 rgba(0,0,0,.2)}.lvs button small{display:block;font-size:13px;font-weight:700}
 .sw2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700}.sw2 button{border-radius:12px;background:var(--card);padding:6px 10px;font-weight:700;font-size:14px}.sw2 button[aria-pressed=true]{background:var(--go);color:var(--got)}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.wk div{background:var(--paper);color:var(--ink);border-radius:10px;padding:4px 0;font-size:13px;font-weight:700;line-height:1.3}.wk b{display:block;font-size:17px}.wk .full{background:#ffe27a;color:#3a2b00}
@@ -40,7 +41,7 @@ main *{word-break:keep-all;overflow-wrap:anywhere}
 .ov{position:fixed;inset:0;z-index:30;background:rgba(10,40,60,.78);display:grid;place-items:center;padding:16px}.ob{width:min(100%,380px);background:var(--paper);border-radius:26px;padding:16px;text-align:center;max-height:100%;overflow:auto}.ob p{margin:0 0 10px;font-weight:700;font-size:17px;line-height:1.45}.ob .t{font-weight:900;font-size:22px;margin:8px 0 4px}.ob .bt{width:100%}
 .mo{position:relative;height:230px;border-radius:20px;overflow:hidden;background:#a8e4ff}.mo .a,.mo .b{position:absolute;inset:8px 0 6px;display:grid;place-items:center}.mo svg{height:212px;width:auto;display:block}.mo .ry{position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 12deg,transparent 12deg 30deg);animation:ry 14s linear infinite}@keyframes ry{to{transform:rotate(360deg)}}
 .mo.ev .a{animation:ea 1.5s ease-in forwards}.mo.ev .b{animation:eb .7s 1.4s ease-out both}@keyframes ea{0%{filter:none}40%{transform:scale(.94)}70%{filter:brightness(3) saturate(0);transform:scale(1.06)}95%{filter:brightness(9) saturate(0);transform:scale(1.18);opacity:1}to{opacity:0;filter:brightness(9) saturate(0)}}@keyframes eb{0%{filter:brightness(9) saturate(0);transform:scale(1.2);opacity:0}45%{opacity:1;transform:scale(.94)}to{filter:none;transform:none}}
-.pal.fix{overflow:visible;padding-right:10px;margin-right:8px;border-right:3px dotted rgba(255,255,255,.55)}
+.pal:not(.fix){gap:6px}.pal:not(.fix) button{width:58px}.pal.five:not(.fix){gap:4px}.pal.five:not(.fix) button{width:48px;font-size:11px}.pal.five:not(.fix) button svg{width:42px}.pal.fix{overflow:visible;padding-right:10px;margin-right:8px;border-right:3px dotted rgba(255,255,255,.55)}
 @media (prefers-reduced-motion:reduce){.isl .an,.isl .ex,.mo .ry,.mo.ev .a,.mo.ev .b{animation:none!important}.mo.ev .a{display:none}}
 :root{color-scheme:light dark;--ok:light-dark(#087a4c,#6fdca6);--ng:light-dark(#b4372b,#ff9d8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -110,12 +111,13 @@ main *{word-break:keep-all;overflow-wrap:anywhere}
 .tb{position:absolute;right:8px;top:8px;display:flex;gap:6px}.tb button{min-width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.88);color:#1d3a4a;font-weight:900;font-size:15px;padding:0 10px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .st{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.9);color:#1d3a4a;border-radius:14px;padding:6px 12px;font-weight:900;font-size:18px;line-height:1.3}.st i{font-style:normal;color:#f2a81e}
 .ms{min-height:30px;margin:8px 2px 0;font-weight:700;font-size:16px;line-height:1.45;color:var(--on)}.ms.ng{color:light-dark(#fff3c0,#ffd27a)}
-.hand{display:grid;grid-template-columns:auto minmax(0,1fr)}.pal{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;margin-top:2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.pal button{flex:none;width:70px;border-radius:16px;background:var(--paper);padding:6px 2px 4px;font-weight:700;font-size:12px;line-height:1.25;scroll-snap-align:start;box-shadow:0 3px 0 rgba(0,0,0,.18)}.pal button svg{width:46px;height:42px;display:block;margin:0 auto 2px}.pal button[aria-pressed=true]{outline:4px solid #ff8a3c;outline-offset:-4px;background:light-dark(#fff4e6,#3a3020)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.tabs button{min-height:44px;border-radius:14px;background:var(--chip);color:var(--ink);font-weight:900;font-size:16px;padding:4px 2px}.tabs button[aria-pressed=true]{background:var(--go);color:var(--got)}.pal p{display:flex;align-items:center;gap:8px;margin:0;min-height:70px;font-weight:700;font-size:15px;line-height:1.45;color:var(--on)}.pal p svg{flex:none;width:46px;height:42px}.hand{display:grid;grid-template-columns:auto minmax(0,1fr)}.pal{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;margin-top:2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.pal button{flex:none;width:70px;border-radius:16px;background:var(--paper);padding:6px 2px 4px;font-weight:700;font-size:12px;line-height:1.25;scroll-snap-align:start;box-shadow:0 3px 0 rgba(0,0,0,.18)}.pal button svg{width:46px;height:42px;display:block;margin:0 auto 2px}.pal button[aria-pressed=true]{outline:4px solid #ff8a3c;outline-offset:-4px;background:light-dark(#fff4e6,#3a3020)}
 .rq{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}.rq svg{width:64px;height:64px;display:block}.rq b{display:block;font-size:14px;color:var(--soft)}.rq p{margin:0;font-weight:900;font-size:19px;line-height:1.45}
-.pt{display:block;margin:8px auto 0}.pt svg{width:150px;height:auto;display:block;margin:0 auto}
+.us{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:8px;font-size:14px;font-weight:700;color:var(--soft)}.us div{display:flex;flex-wrap:wrap;gap:8px}.us button{display:flex;align-items:center;gap:6px;min-height:50px;border-radius:14px;background:var(--card);color:var(--ink);padding:3px 14px 3px 8px;font-weight:900;font-size:16px;line-height:1.25}.us svg{width:46px;height:42px;display:block}.us button[aria-pressed=true]{outline:4px solid #ff8a3c;outline-offset:-4px}.us.many div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.us.many button{display:block;padding:5px 2px 4px;font-size:13px;font-weight:700;text-align:center}.us.many svg{margin:0 auto 2px}
+.pt{display:block;margin:8px auto 0}.pt svg{width:150px;height:auto;display:block;margin:0 auto}.pt.wide svg{width:min(100%,250px)}.rq small{display:block;font-size:15px;font-weight:700;line-height:1.45}.sk{display:block;min-height:44px;margin:6px auto -8px;padding:0 14px;color:var(--soft);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}.isl .py.still{pointer-events:none}
 .qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.qa button{min-height:58px;border-radius:16px;background:var(--card);font-weight:900;font-size:24px}.qa .ok{background:#5fc98a;color:#fff}.qa .ng{background:#ff9d8f;color:#fff}
 .row{display:flex;gap:8px;margin-top:10px}.row .bt{flex:1}
-.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shop button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:center;text-align:left;border-radius:16px;background:var(--card);padding:8px;font-weight:700;font-size:15px;line-height:1.35}.shop svg{width:46px;height:42px}.shop small{display:block;font-weight:900;color:#d98a0e}.shop button:disabled{opacity:.5}
+.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shop button{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:center;text-align:left;border-radius:16px;background:var(--card);padding:8px;font-weight:700;font-size:15px;line-height:1.35}.shop svg{width:46px;height:42px}.shop small{display:block;font-weight:900;color:#d98a0e}.shop small i{font-style:normal;font-size:12px;font-weight:700;color:var(--ink);background:var(--chip);border-radius:8px;padding:1px 8px;margin-left:8px}.shop button:disabled{opacity:.5}
 .lvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.lvs button{min-height:92px;border-radius:20px;background:var(--go);color:var(--got);font-weight:900;font-size:19px;line-height:1.35;box-shadow:0 4px 0 rgba(0,0,0,.2)}.lvs button small{display:block;font-size:13px;font-weight:700}
 .sw2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700}.sw2 button{border-radius:12px;background:var(--card);padding:6px 10px;font-weight:700;font-size:14px}.sw2 button[aria-pressed=true]{background:var(--go);color:var(--got)}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.wk div{background:var(--paper);color:var(--ink);border-radius:10px;padding:4px 0;font-size:13px;font-weight:700;line-height:1.3}.wk b{display:block;font-size:17px}.wk .full{background:#ffe27a;color:#3a2b00}
@@ -125,7 +127,7 @@ main *{word-break:keep-all;overflow-wrap:anywhere}
 .ov{position:fixed;inset:0;z-index:30;background:rgba(10,40,60,.78);display:grid;place-items:center;padding:16px}.ob{width:min(100%,380px);background:var(--paper);border-radius:26px;padding:16px;text-align:center;max-height:100%;overflow:auto}.ob p{margin:0 0 10px;font-weight:700;font-size:17px;line-height:1.45}.ob .t{font-weight:900;font-size:22px;margin:8px 0 4px}.ob .bt{width:100%}
 .mo{position:relative;height:230px;border-radius:20px;overflow:hidden;background:#a8e4ff}.mo .a,.mo .b{position:absolute;inset:8px 0 6px;display:grid;place-items:center}.mo svg{height:212px;width:auto;display:block}.mo .ry{position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 12deg,transparent 12deg 30deg);animation:ry 14s linear infinite}@keyframes ry{to{transform:rotate(360deg)}}
 .mo.ev .a{animation:ea 1.5s ease-in forwards}.mo.ev .b{animation:eb .7s 1.4s ease-out both}@keyframes ea{0%{filter:none}40%{transform:scale(.94)}70%{filter:brightness(3) saturate(0);transform:scale(1.06)}95%{filter:brightness(9) saturate(0);transform:scale(1.18);opacity:1}to{opacity:0;filter:brightness(9) saturate(0)}}@keyframes eb{0%{filter:brightness(9) saturate(0);transform:scale(1.2);opacity:0}45%{opacity:1;transform:scale(.94)}to{filter:none;transform:none}}
-.pal.fix{overflow:visible;padding-right:10px;margin-right:8px;border-right:3px dotted rgba(255,255,255,.55)}
+.pal:not(.fix){gap:6px}.pal:not(.fix) button{width:58px}.pal.five:not(.fix){gap:4px}.pal.five:not(.fix) button{width:48px;font-size:11px}.pal.five:not(.fix) button svg{width:42px}.pal.fix{overflow:visible;padding-right:10px;margin-right:8px;border-right:3px dotted rgba(255,255,255,.55)}
 @media (prefers-reduced-motion:reduce){.isl .an,.isl .ex,.mo .ry,.mo.ev .a,.mo.ev .b{animation:none!important}.mo.ev .a{display:none}}
 
 </style>
@@ -141,7 +143,7 @@ main *{word-break:keep-all;overflow-wrap:anywhere}
 </main>
 <footer class="foot"><details><summary>おうちの方へ</summary>
 <p>小さな島にブロックを置いて、自由に作る遊びです。島に住む「ぽよ」から「おねがい」が届き、かなえると星がもらえます。星で島を 1 マスずつ広げたり、新しいブロックを増やしたりできます。置きまちがえたら「スコップ」で掘ると、変える前の地面や花に戻せます。島が広がると、好きなもののちがう なかまが来ます（全部で 5 匹）。おねがいを 3 回・8 回・15 回かなえた なかまは、進化して姿が変わります。</p>
-<p>おねがいは 2 つのむずかしさから選べます。「年長〜1年生」は、数をかぞえて置く・同じ形を作る・積み上げる。「3年生」は、畑を縦横の数で作って全部の数を考える（かけ算）、れんがの壁の数、花を同じ数ずつ並べる（わり算）です。</p>
+<p>おねがいは 2 つのむずかしさから選べます。「年長〜1年生」は、数をかぞえて置く・同じ形を作る・池・道・階段・かがみ写しなど 11 種類。「3年生」は、畑や箱の数（かけ算）、花を同じ数ずつ並べる（わり算）、あまり、分数など 15 種類です。できないときは「べつの おねがいに する」で変えられます。手札は「じめん」「つむ」「うえる」「ひろげる」に分かれていて、積めるのは「つむ」の中のものです。</p>
 <p>おねがいを 1 日 3 つかなえると、スタンプが 1 こもらえます。</p>
 
 <p>記録はこの端末のブラウザにだけ残ります。</p>
@@ -349,6 +351,8 @@ const okR = v => v && Array.isArray(v.c) && v.c.length === N * N && Array.isArra
 // 進化が なかった ころの 記録（e が ない）は、かなえた 数を はじめの ぽよの 分に する
 try { for (const k of [KEY, KEY + '.bak']) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (okR(v)) { R = { ...R, ...v }; if (!Array.isArray(v.e)) R.e = [+v.n || 0, 0, 0, 0, 0]; break; } } } catch (e) {}
 R.c = R.c.map(c => Array.isArray(c) && c.length && c.every(k => BK[k]) ? c : null); R.u = R.u.filter(k => BK[k]); if (!R.w || typeof R.w !== 'object' || Array.isArray(R.w)) R.w = {}; R.p = (Array.isArray(R.p) && R.p.length ? R.p : [idx(4, 4)]).slice(0, 5); if (R.q && !(R.q.by < R.p.length)) R.q = null;
+// 前の 版の「ブロックを」は、手札に ない 名前で 分からなかった
+if (R.q && !R.q.k && ['tow', 'tows'].includes(R.q.t)) for (const a of ['text', 'ask']) if (R.q[a]) R.q[a] = R.q[a].replace(/(^|。)ブロック/, '$1「つむ」の もの');
 const save = () => { try { const o = localStorage.getItem(KEY), n = JSON.stringify(R); if (o === n) return; if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, n); } catch (e) {} };
 const land = i => !!R.c[i], lands = () => R.c.reduce((a, c, i) => c ? [...a, i] : a, []), top = i => R.c[i][R.c[i].length - 1];
 const stackN = i => R.c[i].filter((k, j) => j > 0 && kind(k) !== 'f').length, near = i => { const [x, y] = xy(i); return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < N && b < N).map(([a, b]) => idx(a, b)); };
@@ -428,7 +432,7 @@ function icon(k) {
 // ---------- しまの 絵 ----------
 let rot = 0, tool = 'g', fresh1 = -1, sel = null, msgT = '';
 const view = (x, y) => [[x, y], [N - 1 - y, x], [N - 1 - x, N - 1 - y], [y, N - 1 - x]][rot];
-const isl = el('div', { className: 'isl' }), ms = el('p', { className: 'ms', ariaLive: 'polite' }), rqBox = el('div'), palBox = el('div', { className: 'pal' }), digBox = el('div', { className: 'pal fix' }), shopBox = el('div');
+const isl = el('div', { className: 'isl' }), ms = el('p', { className: 'ms', ariaLive: 'polite' }), rqBox = el('div'), palBox = el('div', { className: 'pal' }), digBox = el('div', { className: 'pal fix' }), tabBox = el('div', { className: 'tabs' }), shopBox = el('div');
 const exCand = () => tool !== 'ex' ? [] : R.c.map((c, i) => !c && near(i).some(land) ? i : -1).filter(i => i >= 0);
 function paint() {
   const cs = lands(), ex = exCand(), all = [...cs.map(i => [i, 0]), ...ex.map(i => [i, 1])].map(([i, e]) => { const [u, v] = view(...xy(i)); return { i, e, u, v }; }).sort((a, b) => a.u + a.v - b.u - b.v || a.u - b.u);
@@ -442,7 +446,7 @@ function paint() {
     if (e) { const [cx, cy] = Pz(u + .5, v + .5, .3); g += `<g class="ex" data-e="${i}">${poly([[u + .05, v + .05, .3], [u + .95, v + .05, .3], [u + .95, v + .95, .3], [u + .05, v + .95, .3]], 'rgba(150,240,140,.75)', ' stroke="#fff" stroke-width="2.4" stroke-dasharray="6 4"')}<path d="M${cx - 9} ${cy}H${cx + 9}M${cx} ${cy - 9}V${cy + 9}" stroke="#2f8a3f" stroke-width="5" stroke-linecap="round"/></g>`; continue; }
     g += `<g class="c" data-i="${i}">${column(u, v, R.c[i], i, i === fresh1)}</g>`;
     const j = R.p.indexOf(i); if (j >= 0) { const col = R.c[i], zz = col.reduce((a, k) => a + (kind(k) === 'w' ? .78 : kind(k) === 'f' ? 0 : 1), 0), [px, py] = Pz(u + .5, v + .5, zz), ask = R.q && R.q.by === j && !R.q.ok, st = R.sg[j], k = .62 + st * .05;
-      g += `<g class="py${hop === j ? ' hop' : ''}" data-p="${j}"><g transform="translate(${(px - 50 * k).toFixed(1)} ${(py - 95 * k).toFixed(1)}) scale(${k.toFixed(2)})"><g class="an">${mon(j, st, happy === j ? 1 : 0)}</g>${ask ? '<circle cx="94" cy="20" r="15" fill="#fff" stroke="#ff8a3c" stroke-width="4"/><path d="M94 11V22" stroke="#ff8a3c" stroke-width="6" stroke-linecap="round"/><circle cx="94" cy="29" r="3.4" fill="#ff8a3c"/>' : ''}</g></g>`; }
+      g += `<g class="py${hop === j ? ' hop' : ''}${still(j) ? ' still' : ''}" data-p="${j}"><g transform="translate(${(px - 50 * k).toFixed(1)} ${(py - 95 * k).toFixed(1)}) scale(${k.toFixed(2)})"><g class="an">${mon(j, st, happy === j ? 1 : 0)}</g>${ask ? '<circle cx="94" cy="20" r="15" fill="#fff" stroke="#ff8a3c" stroke-width="4"/><path d="M94 11V22" stroke="#ff8a3c" stroke-width="6" stroke-linecap="round"/><circle cx="94" cy="29" r="3.4" fill="#ff8a3c"/>' : ''}</g></g>`; }
   }
   isl.replaceChildren(H(`<svg viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="しま">${g}</svg>`), el('div', { className: 'st' }, el('i', {}, '★'), ` ${R.st}`), el('div', { className: 'tb' }, el('button', { ariaLabel: 'しまを まわす', on: () => { rot = (rot + 1) % 4; fresh1 = -1; paint(); tone([440]); } }, '↻ まわす')));
   fresh1 = -1;
@@ -465,7 +469,7 @@ function put(i, k) {
   const col = R.c[i], t = top(i), tk = kind(t), ty = kind(k);
   if (tk === 'f') { if (ty !== 'f') return tell('はなや きの うえには、のせられないよ。', 'ng'); if (t === k) return tell(''); under(i, 'f', t, k); cover(t, i); col[col.length - 1] = k; cnt(k, 1, i); return true; }
   if ((ty === 'g' || ty === 'w') && col.length === 1) { if (t === k) return tell(''); under(i, 'g', t, k); cover(t, i); col[0] = k; cnt(k, 1, i); return true; }
-  if (ty === 'w') return tell('みずは、じめんにだけ おけるよ。', 'ng');
+  if (ty === 'w' || ty === 'g') return tell(`${nm(k)}は つめないよ。つめるのは「つむ」の なかの ものだよ。`, 'ng');
   if (tk === 'w') return tell('みずの うえには、おけないよ。', 'ng');
   if (ty !== 'f' && col.length >= MAXH) return tell('これいじょう たかく できないよ。', 'ng');
   col.push(k); cnt(k, 1, i); return true;
@@ -491,6 +495,8 @@ function grow(i) {
   arrive(i);
   return true;
 }
+// みちと かこむ おねがいの 間、待っている なかまと 行き先の なかまは うごかない。押すと うしろの マスに とどく
+const still = j => !!R.q && !R.q.ok && ['path', 'ring'].includes(R.q.t) && (j === R.q.by || j === R.q.fj);
 // なかまを べつの マスへ うつす。押すと よけるので、立っていた マスにも ブロックを 置ける
 const stepAside = j => { const free = lands().filter(i => !R.p.includes(i) && !['w', 't'].includes(top(i))); if (free.length) R.p[j] = pick(free); };
 isl.addEventListener('click', e => {
@@ -517,17 +523,15 @@ function wallOk(m, a, b) {
   for (const [dx, dy] of [[1, 0], [0, 1]]) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let n = 0; while (x + dx * n < N && y + dy * n < N && ok(idx(x + dx * n, y + dy * n))) n++; const pre = x - dx >= 0 && y - dy >= 0 && ok(idx(x - dx, y - dy)); if (!pre && n === b) return true; }
   return false;
 }
-// なかまごとの おねがいの 種類。: の あとは つかう ブロック（f はな、b つむ ブロック、g はたけと き）
-const TYPES = {
-  1: [['cnt', 'pat', 'tow'], ['cnt:f', 'pat:f'], ['tow', 'cnt:b'], ['cnt:g', 'pat:g'], ['pat', 'pat:3']],
-  3: [['farm', 'wall', 'row:f', 'pat'], ['row:f', 'pat:f'], ['wall', 'tows'], ['farm', 'row:t'], ['pat', 'pat:3']]
-};
+// k だけを n こ つんだ とう。k が ない 前の 版の おねがいは、どれを つんでも よい
+const tower = (i, n, k) => stackN(i) === n && (!k || R.c[i].every((x, j) => !j || x === k || kind(x) === 'f'));
 const USE = { f: k => ['fr', 'fy', 'fb'].includes(k), b: k => kind(k) === 'b', g: k => k === 'd' || k === 't' }, ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-function make(t, o, lv) {
+function make(t, o, lv, by = 0) {
+  if (MORE[t]) return MORE[t].make(o, lv, by);
   const can = f => R.u.filter(k => f ? f(k) : !['g', 'd', 'w'].includes(k));
-  if (t === 'cnt') { const k = pick(can(USE[o])), n = ri(3, 7); return { n, k, text: `${nm(k)}を ${n}こ おいてね。おいたら「できた」を おしてね。` }; }
-  if (t === 'tow') { const n = ri(2, 4); return lands().some(i => stackN(i) === n) ? null : { n, text: `ブロックを ${n}こ つみあげて、とうを つくってね。` }; }
-  if (t === 'tows') { const a = ri(2, 4), b = ri(2, 4); return lands().some(i => stackN(i) === a) ? null : { a, b, text: `ブロックを ${a}こ つんだ とうを、${b}つ つくってね。`, ask: `とうは ${b}つ。ブロックは ぜんぶで なんこ つかった？`, ans: a * b, hint: `1つの とうに ${a}こ。それが ${b}つ あるよ。`, how: `${a}×${b}＝${a * b}` }; }
+  if (t === 'cnt') { const k = pick(can(USE[o])), n = ri(3, 7); return { n, k, text: `${nm(k)}を ${n}こ おいてね。${R.n < 3 ? 'おいたら「できた」を おしてね。' : ''}` }; }
+  if (t === 'tow') { const n = ri(2, 4), k = pick(can(USE.b)); return lands().some(i => tower(i, n, k)) ? null : { n, k, text: `${nm(k)}を ${n}こ つみあげて、とうを つくってね。` }; }
+  if (t === 'tows') { const a = ri(2, 4), b = ri(2, 4), k = pick(can(USE.b)); return lands().some(i => tower(i, a, k)) ? null : { a, b, k, text: `${nm(k)}を ${a}こ つんだ とうを、${b}つ つくってね。`, ask: `とうは ${b}つ。${nm(k)}は ぜんぶで なんこ つかった？`, ans: a * b, hint: `1つの とうに ${a}こ。それが ${b}つ あるよ。`, how: `${a}×${b}＝${a * b}` }; }
   if (t === 'pat') {
     const ks = R.u.filter(x => x !== 'g' && (USE[o] ? USE[o](x) : x !== 't')), w = lv === 3 || o === '3' ? 3 : 2, h = lv === 3 && o === '3' ? 3 : 2, a = shuffle(ks).slice(0, lv === 3 ? 2 : 1).concat('g');
     let p; do p = Array.from({ length: h }, () => Array.from({ length: w }, () => pick(a))); while (!a.every(k => p.flat().includes(k)));
@@ -535,38 +539,156 @@ function make(t, o, lv) {
   }
   if (t === 'farm') { const a = ri(2, 4), b = ri(2, 4), c = ri(2, 6); return a * b > 12 || isRect(i => top(i) === 'd', a, b) ? null : { a, b, u: c, text: `はたけを たて ${a}マス、よこ ${b}マスの しかくに してね。`, ask: `はたけ 1マスで トマトが ${c}こ とれるよ。ぜんぶで なんこ とれる？`, ans: a * b * c, hint: `はたけは ${a}×${b}で ${a * b}マス。1マスに ${c}こずつ だよ。`, how: `${a}×${b}＝${a * b}、${a * b}×${c}＝${a * b * c}` }; }
   if (t === 'wall') { const m = R.u.includes('r') ? 'r' : 'k', a = ri(2, 3), b = ri(3, 5); return wallOk(m, a, b) ? null : { m, a, b, text: `${nm(m)}で まっすぐな かべを つくってね。よこ ${b}マス、たかさ ${a}だん。`, ask: `${nm(m)}は ぜんぶで なんこ つかった？`, ans: a * b, hint: `1だんに ${b}こ。それが ${a}だん あるよ。`, how: `${b}×${a}＝${a * b}` }; }
-  if (t === 'row') { const r = ri(2, 3), k = ri(3, 4), n = r * k, x = o === 't' ? 'き' : 'はな'; return isRect(rowOf(o), r, k) ? null : { o, r, k, n, text: `${x}を ${n}こ、${r}れつに おなじ かずずつ ならべて うえてね。`, ask: '1れつに なんこ うえた？', ans: k, hint: `${n}こを ${r}つに おなじ かずずつ わけると？`, how: `${n}÷${r}＝${k}` }; }
+  if (t === 'row') { const r = ri(2, 3), k = ri(3, 4), n = r * k, x = o === 't' ? 'き' : 'すきな いろの はな'; return isRect(rowOf(o), r, k) ? null : { o, r, k, n, text: `${x}を ${n}こ、${r}れつに おなじ かずずつ ならべて うえてね。`, ask: '1れつに なんこ うえた？', ans: k, hint: `${n}こを ${r}つに おなじ かずずつ わけると？`, how: `${n}÷${r}＝${k}` }; }
 }
 const rowOf = o => o === 't' ? i => top(i) === 't' : flower;
+// ---------- おねがいの 種類（app.js の つづき） ----------
+// MORE[種類]: make(つかう ものの しぼり, むずかしさ, なかま) は おねがいか null、test(おねがい) は [できたか, できない わけ, できた あとに なかまが 行く マス]
+// おねがいの ks は つかう もの、at は なかまが 待つ マス、to は 行き先の マス、fj は 行き先の なかま
+const DIR = [[1, 0], [-1, 0], [0, 1], [0, -1]], PAN = k => k !== 'g';
+// まっすぐ つづく n マスで、f に あう ならび
+function run(n, f) { for (const [dx, dy] of DIR) for (let i = 0; i < N * N; i++) { const [x, y] = xy(i), ex = x + dx * (n - 1), ey = y + dy * (n - 1); if (ex < 0 || ey < 0 || ex >= N || ey >= N) continue; const a = Array.from({ length: n }, (_, j) => idx(x + dx * j, y + dy * j)); if (a.every(land) && f(a)) return a; } return null; }
+const longest = () => { let n = 1; while (n < N && run(n + 1, () => true)) n++; return n; };
+const around = (i, all) => { const [x, y] = xy(i), a = []; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && (all || !dx || !dy) && x + dx >= 0 && y + dy >= 0 && x + dx < N && y + dy < N) a.push(idx(x + dx, y + dy)); return a; };
+// a の となりから b の となりまで、ok の マスだけを とおる いちばん 短い みちの マス数。つながらなければ 0
+function route(a, b, ok) { const end = new Set(near(b)), seen = new Set([a, b]); let now = near(a).filter(i => i !== b && land(i) && ok(i)), n = 1; while (now.length) { const nx = []; for (const i of now) { if (seen.has(i)) continue; if (end.has(i)) return n; seen.add(i); nx.push(...near(i).filter(j => !seen.has(j) && land(j) && ok(j))); } now = nx; n++; } return 0; }
+const things = o => R.u.filter(k => USE[o] ? USE[o](k) : !['g', 'd', 'w'].includes(k)), two = o => shuffle(things(o)).slice(0, 2);
+const told = ks => `あたらしく おいたのは、${ks.map(k => `${nm(k)} ${placed(k)}こ`).join('と、')} だよ。`;
+const stand = i => i != null && land(i) && !['w', 't'].includes(top(i));
+const MORE = {
+  // みずを くっつけて、きめられた 広さの いけ
+  pond: {
+    make() { const n = ri(3, 6); return groups(i => top(i) === 'w').some(g => g.length === n) ? null : { n, ks: ['w'], text: `みずを ${n}マス くっつけて、いけを つくってね。` }; },
+    test(q) { const gs = groups(i => top(i) === 'w'), g = gs.find(a => a.length === q.n); return [!!g, gs.length ? `みず ${q.n}マスの いけが ないよ。いま あるのは、${gs.map(a => a.length + 'マス').join('と、')}だよ。ななめは くっついて いないよ。` : 'まだ いけが ないよ。みずを くっつけて おいてね。', g && g.flatMap(near).find(stand)]; }
+  },
+  // なかまの ところまで すなの みち。3年生は できるだけ 少ない すなで
+  path: {
+    make(o, lv, by) {
+      const fr = R.p.map((c, j) => j).filter(j => j !== by && stand(R.p[j])), ts = lands().filter(i => top(i) === 't'), fj = fr.length ? pick(fr) : -1; if (fj < 0 && ts.length !== 1) return null;
+      const to = fj < 0 ? ts[0] : R.p[fj], [x, y] = xy(to), far = i => { const [a, b] = xy(i); return Math.abs(a - x) + Math.abs(b - y); };
+      const at = pick(lands().filter(i => stand(i) && !R.p.some((c, j) => j !== by && c === i) && far(i) >= 3 && far(i) <= (lv === 3 ? 7 : 5) && route(i, to, () => true) && !route(i, to, a => top(a) === 's'))); if (at == null) return null;
+      const n = route(at, to, () => true), who = fj < 0 ? 'きの' : FR[fj][0] + 'の';
+      return { at, to, fj, n, lv, ks: ['s'], why: fj < 0 ? 'きの そばで おひるねしたいな。' : `${who} ところへ あそびに いきたいな。`, text: `${who} ところまで、すなの みちを つないでね。${lv === 3 ? 'つかう すなは、できるだけ すくなくしてね。' : ''}` };
+    },
+    test(q) { if (!route(q.at, q.to, i => top(i) === 's')) return [false, 'すなの みちが、まだ つながって いないよ。ななめは つながらないよ。']; const n = placed('s'); return [q.lv !== 3 || n <= q.n, `みちは つながったね。でも すなを ${n}こ つかったよ。${q.n}こで つなげるかな？`, near(q.to).find(i => land(i) && top(i) === 's' && i !== q.at)]; }
+  },
+  // 1 だんずつ たかくなる かいだん
+  stairs: {
+    make(o, lv) { const n = lv === 3 ? ri(4, 5) : ri(3, 4), k = pick(things('b')), L = Array.from({ length: n }, (_, i) => i + 1); if (n > longest() || this.find(n, k)) return null; return { n, k, ks: [k], text: `${nm(k)}で、${L.map(i => i + 'だん').join('、')}と たかくなる かいだんを つくってね。`, ...(lv === 3 ? { ask: `${nm(k)}は ぜんぶで なんこ つかった？`, ans: n * (n + 1) / 2, hint: `${L.join('＋')}を けいさんしてみよう。`, how: `${L.join('＋')}＝${n * (n + 1) / 2}` } : {}) }; },
+    find: (n, k) => run(n, a => a.every((i, j) => tower(i, j + 1, k))),
+    test(q) { const a = this.find(q.n, q.k); return [!!a, `${nm(q.k)}が 1だんから ${q.n}だんまで、まっすぐ じゅんばんに ならんだ かいだんが みつからないよ。`, a && a[q.n - 1]]; }
+  },
+  // いまの いちばんより 1 だん たかい とう
+  high: {
+    make() { const m = Math.max(...lands().map(stackN)); return m < 1 || m >= MAXH - 1 ? null : { n: m + 1, any: 'b', text: `いま いちばん たかい とうは ${m}だん。それより 1だん たかい とうを つくってね。` }; },
+    test(q) { const i = lands().find(a => stackN(a) === q.n); return [i != null, `まえの とうは ${q.n - 1}だん だったよ。それより 1だん たかい とうは、なんだんかな？ いちばん したの じめんは かぞえないよ。`, i]; }
+  },
+  // なかまの まわりを かこむ。3年生は ななめも
+  ring: {
+    make(o, lv, by) {
+      const k = o === 't' ? 't' : o === 'f' || Math.random() < .5 ? 'f' : pick(things('b')), all = lv === 3, n = all ? 8 : 4, q = { k, all, n };
+      const at = pick(lands().filter(i => { const a = around(i, all); return stand(i) && a.length === n && a.every(land) && !R.p.some((c, j) => j !== by && c === i) && this.count({ ...q, at: i }) < n / 2; })); if (at == null) return null;
+      return { ...q, at, ...(k === 'f' ? { any: 'f' } : { ks: [k] }), why: k === 'f' ? 'おはなに かこまれたいな。' : k === 't' ? 'もりの なかで おひるねしたいな。' : 'ひみつきちが ほしいな。', text: `${FR[by][0]}の まわり ${n}マスを、${k === 'f' ? 'すきな いろの はな' : nm(k)}で かこんでね。${all ? 'ななめも いれてね。' : ''}` };
+    },
+    count: q => around(q.at, q.all).filter(i => land(i) && (q.k === 'f' ? flower(i) : top(i) === q.k)).length,
+    test(q) { const n = this.count(q); return [n === q.n, `まわりの ${q.n}マスの うち、${n}マスが できたよ。のこりは なんマスかな？`]; }
+  },
+  // じゅんばんの つづき。見本は はじめだけ 見せる
+  alt: {
+    make(o, lv) {
+      const a = shuffle(R.u.filter(k => USE[o] ? USE[o](k) : PAN(k))).slice(0, 2), m = longest(); if (a.length < 2 || m < 5) return null;
+      const u = lv === 3 ? pick([[0, 1, 1], [0, 0, 1]]) : [0, 1], n = Math.min(m, lv === 3 ? ri(6, 7) : ri(5, 6)), s = Array.from({ length: n }, (_, i) => a[u[i % u.length]]), v = lv === 3 ? 4 : 3;
+      return this.find(s) ? null : { s, n, ks: a, v: [s.map((k, i) => i < v ? k : '?')], text: lv === 3 ? `えの じゅんばんを つづけて、まっすぐ ${n}こ ならべてね。` : `${nm(a[0])}と ${nm(a[1])}を かわりばんこに、まっすぐ ${n}こ ならべてね。` };
+    },
+    find: s => run(s.length, a => a.every((i, j) => top(i) === s[j])),
+    test(q) { const a = this.find(q.s); return [!!a, `じゅんばんの とおりに まっすぐ ${q.n}こ ならんだ ところが みつからないよ。はじめの 1つも かぞえてね。`]; }
+  },
+  // かがみうつし。左半分だけ 見せる
+  mirror: {
+    make(o, lv) {
+      const ks = shuffle(R.u.filter(k => PAN(k) && k !== 't')).slice(0, lv === 3 ? 2 : 1), a = ks.concat('g'), h = lv === 3 ? 3 : 2;
+      let p; do p = Array.from({ length: h }, () => [pick(a), pick(a)]); while (!a.every(k => p.flat().includes(k)) || p.every(([x, y]) => x === y));
+      const full = p.map(([x, y]) => [x, y, y, x]); return hasPat(full) ? null : { p: full, v: p.map(r => [...r, '?', '?']), mi: 1, ks, text: 'あかい せんで おった とき、ぴったり かさなる かたちに してね。？の ところは、じぶんで かんがえてね。' };
+    },
+    test: q => [hasPat(q.p), 'ひだりと みぎが かがみの ように なって いないみたい。せんに ちかい ところから じゅんばんに みてね。']
+  },
+  // 2 しゅるいを あわせて
+  mix: {
+    make(o) { const ks = two(o), n = ri(6, 10); return ks.length < 2 ? null : { n, ks, text: `${nm(ks[0])}と ${nm(ks[1])}を、あわせて ${n}こ おいてね。なんこずつかは、じぶんで きめてね。` }; },
+    test(q) { const [a, b] = q.ks.map(placed); return [a + b === q.n && a > 0 && b > 0, told(q.ks) + (a && b ? `あわせて ${q.n}こに してね。` : 'りょうほう つかってね。')]; }
+  },
+  // ここから 3年生。たて・よこ・たかさの はこ
+  box: {
+    make() { const k = pick(things('b')), a = ri(2, 3), b = ri(2, 3), h = ri(2, 3), s = a * b * h; return s > 12 || this.find(a, b, h, k) ? null : { a, b, u: h, k, ks: [k], text: `${nm(k)}で はこを つくってね。たて ${a}マス、よこ ${b}マス、たかさ ${h}だん。`, ask: `${nm(k)}は ぜんぶで なんこ つかった？`, ans: s, hint: `1だんに ${a * b}こ。それが ${h}だん あるよ。`, how: `${a}×${b}＝${a * b}、${a * b}×${h}＝${s}` }; },
+    find: (a, b, h, k) => groups(i => tower(i, h, k)).find(g => { const r = rectOf(g); return r && (r[0] === a && r[1] === b || r[0] === b && r[1] === a); }),
+    test(q) { const g = this.find(q.a, q.b, q.u, q.k); return [!!g, `たて ${q.a}、よこ ${q.b}、たかさ ${q.u}だんの はこが みつからないよ。なかまで ぜんぶ つんでね。`, g && g[0]]; }
+  },
+  // 広さだけ きまった しかく。たてと よこは 自分で
+  area: {
+    make() { const n = pick([6, 8, 12]); return this.find(n) ? null : { n, ks: ['d'], text: `はたけを ぜんぶで ${n}マスの、ながしかくに してね。たてと よこは、じぶんで きめてね。` }; },
+    find: n => groups(i => top(i) === 'd').find(g => { const r = rectOf(g); return r && g.length === n; }),
+    test(q) { const g = this.find(q.n); return [!!g, `${q.n}マスの ながしかくの はたけが みつからないよ。たて×よこが ${q.n}に なるのは、なんマスと なんマスかな？`, g && g[0]]; }
+  },
+  // ぶんすう
+  frac: {
+    make() { const d = ri(2, 4), m = ri(2, d === 4 ? 3 : 4), n = d * m, ks = two('f'); return ks.length < 2 ? null : { d, m, n, ks, text: `はなを ぜんぶで ${n}こ うえてね。その ${d}ぶんの1を ${nm(ks[0])}、のこりを ${nm(ks[1])}に してね。` }; },
+    test(q) { const [a, b] = q.ks.map(placed); return [a === q.m && b === q.n - q.m, told(q.ks) + (a + b !== q.n ? `ぜんぶで ${q.n}こに してね。` : `${q.n}こを ${q.d}つに わけた 1つぶんは、なんこかな？`)]; }
+  },
+  // なんばい
+  bai: {
+    make() { const m = ri(2, 3), t = ri(2, 4), ks = two('f'); return ks.length < 2 ? null : { m, u: t, ks, text: `${nm(ks[0])}を ${m}こ、${nm(ks[1])}を その ${t}ばい うえてね。` }; },
+    test(q) { const [a, b] = q.ks.map(placed); return [a === q.m && b === q.m * q.u, told(q.ks) + (a !== q.m ? `${nm(q.ks[0])}は ${q.m}こ だよ。` : `${q.m}この ${q.u}ばいは、なんこかな？`)]; }
+  },
+  // あまりの ある わり算
+  rem: {
+    make() { const a = ri(3, 5), b = ri(2, 3), r = ri(1, a - 1), n = a * b + r, k = pick(things('b')); return lands().some(i => tower(i, a, k)) ? null : { a, b, n, k, ks: [k], text: `${nm(k)}が ${n}こ あると するよ。${a}こ つんだ とうを、つくれるだけ つくってね。`, ask: `とうは ${b}つ できたね。${n}この ${nm(k)}は、なんこ あまる？`, ans: r, hint: `とうに つかったのは ${a}×${b}＝${a * b}こ だよ。`, how: `${n}÷${a}＝${b} あまり ${r}` }; },
+    test(q) { const g = lands().filter(i => tower(i, q.a, q.k)); return [g.length === q.b, `${q.a}こ つんだ とうが ${g.length}つ あるよ。${q.n}こ あると、いくつ つくれるかな？`, g[0]]; }
+  }
+};
+// なかまごとの おねがい。: の あとは つかう もの（f はな、b つむ もの、g はたけと き、t き）
+const TYPES = {
+  1: [['cnt', 'pat', 'tow', 'pond', 'path', 'stairs', 'ring', 'alt', 'mirror', 'mix', 'high'], ['cnt:f', 'pat:f', 'ring:f', 'alt:f', 'mix:f', 'path'], ['tow', 'cnt:b', 'stairs', 'high', 'mix:b', 'path'], ['cnt:g', 'pat:g', 'pond', 'ring:t', 'path', 'alt'], ['pat', 'pat:3', 'alt', 'mirror', 'ring', 'pond']],
+  3: [['farm', 'wall', 'row:f', 'pat', 'path', 'stairs', 'ring', 'alt', 'mirror', 'box', 'area', 'frac', 'bai', 'rem'], ['row:f', 'pat:f', 'ring:f', 'frac', 'bai', 'path'], ['wall', 'tows', 'stairs', 'box', 'rem', 'path'], ['farm', 'row:t', 'area', 'ring:t', 'path', 'bai'], ['pat', 'pat:3', 'alt', 'mirror', 'box', 'frac']]
+};
+// どうして ほしいのか
+const WHY = { tow: ['とおくの うみが みたいな。', 'おほしさまに ちかづきたいな。'], tows: ['とうの ならぶ まちに したいな。'], pat: ['ゆめで みた かたちだよ。', 'ひみつの マークなんだ。'], pond: ['みずあびが したいな。', 'おさかなを よびたいな。'], stairs: ['ぴょんぴょん のぼりたいな。', 'たかい ところへ いきたいな。'], high: ['もっと たかい ところが いいな。', 'くもに さわって みたいな。'], alt: ['おまつりの かざりを つくろう。', 'きれいに ならべたいな。'], mirror: ['かがみって ふしぎだね。', 'おりがみ みたいに したいな。'], mix: ['プレゼントに したいんだ。', 'まぜると たのしいね。'], farm: ['トマトを そだてたいな。'], area: ['おやさいを たくさん そだてたいな。'], wall: ['かぜを ふせぐ かべが ほしいな。'], row: ['きれいな おにわに したいな。'], box: ['おおきな たからばこを つくろう。'], frac: ['はなの もようを かんがえたよ。'], bai: ['おはなを ふやしたいな。'], rem: ['いい ことを かんがえたよ。'] };
+const whyOf = q => q.why || (q.t === 'cnt' ? q.k === 's' ? 'おすなばで あそびたいな。' : q.k === 'd' ? 'おやさいを そだてたいな。' : q.k === 't' ? 'すずしい こかげが ほしいな。' : USE.f(q.k) ? 'おはなみが したいな。' : 'おうちの ざいりょうに するよ。' : pick(WHY[q.t] || ['']));
+// できた ときの ひとこと
+const THX = { tow: 'うわあ、たかーい！', tows: 'まちみたいに なったね！', high: 'いちばん たかいね！', stairs: 'のぼれたよ！', pond: 'わあい、いけだ！', path: 'あそびに こられたよ！', pat: 'ぴったり おなじだ！', mirror: 'かがみ みたい！', alt: 'きれいに ならんだね！', farm: 'おやさいが できそう！', area: 'ひろい はたけだね！', wall: 'がんじょうな かべだね！', box: 'りっぱな はこだね！', row: 'すてきな おにわだね！', mix: 'きれいに まざったね！' };
+const thxOf = q => q.t === 'ring' ? q.k === 'f' ? 'おはなに かこまれて うれしいな！' : q.k === 't' ? 'もりみたいで おちつくな！' : 'ひみつきちだ！' : THX[q.t] || 'ありがとう！';
 function gen() {
   const lv = R.lv === 3 ? 3 : 1; let q, by, id;
   // おなじ なかま・おなじ 種類が つづかない ように。むりな ときだけ つづける
   for (let n = 0; n < 80 && !q; n++) {
     by = Math.floor(Math.random() * R.p.length); if (by === R.lb && R.p.length > 1 && n < 40) continue;
-    id = pick(TYPES[lv][by]); if (id === R.lt && n < 60) continue;
-    const [t, o] = id.split(':'); q = make(t, o, lv); if (q) q.t = t;
+    id = pick(TYPES[lv][by]); const [t, o] = id.split(':'); if (n < 60 && (R.lr || []).slice(n < 30 ? -5 : -2).includes(t)) continue;
+    q = make(t, o, lv, by); if (q) q.t = t;
   }
   if (!q) { id = 'cnt'; q = { t: 'cnt', ...make('cnt', '', 1) }; }
-  R.q = { ...q, by, c: {}, ok: false, miss: 0 }; R.lt = id; R.lb = by; hop = by; save(); draw(); say(R.q.text); setTimeout(() => { hop = -1; }, 700);
+  if (q.at != null) R.p[by] = q.at;
+  R.q = { ...q, why: whyOf(q), by, c: {}, ok: false, miss: 0 }; R.lt = id; R.lr = [...(R.lr || []), q.t].slice(-6); R.lb = by; hop = by; save(); draw(); say(`${R.q.why} ${R.q.text}`); setTimeout(() => { hop = -1; }, 700);
 }
 function check() {
-  const q = R.q; let ok = false, why = '';
+  const q = R.q; let ok = false, why = '', sp;
+  if (MORE[q.t]) [ok, why, sp] = MORE[q.t].test(q);
   if (q.t === 'cnt') { const n = placed(q.k); ok = n === q.n; why = `あたらしく おいたのは ${n}こ だよ。${q.n}こ${n > q.n ? 'より おおいね。' : 'には たりないね。'}`; }
-  if (q.t === 'tow') { ok = lands().some(i => stackN(i) === q.n); why = `${q.n}こ つみあげた とうが みつからないよ。いちばん したの じめんは かぞえないよ。`; }
-  if (q.t === 'tows') { const n = lands().filter(i => stackN(i) === q.a).length; ok = n === q.b; why = n > q.b ? `${q.a}こ つんだ とうが、${q.b}つより おおいみたい。` : `${q.a}こ つんだ とうが、${q.b}つに たりないみたい。`; }
+  if (q.t === 'tow') { ok = lands().some(i => tower(i, q.n, q.k)); why = `${q.k ? nm(q.k) + 'を ' : ''}${q.n}こ つみあげた とうが みつからないよ。いちばん したの じめんは かぞえないよ。`; }
+  if (q.t === 'tows') { const n = lands().filter(i => tower(i, q.a, q.k)).length; ok = n === q.b; why = `${q.k ? nm(q.k) + 'を ' : ''}${q.a}こ つんだ とうが、${q.b}つ${n > q.b ? 'より おおい' : 'に たりない'}みたい。`; }
   if (q.t === 'pat') { ok = hasPat(q.p); why = 'おなじ かたちが みつからないよ。いろと ならびを よく みてね。'; }
   if (q.t === 'farm') { ok = isRect(i => top(i) === 'd', q.a, q.b); why = `はたけが たて ${q.a}、よこ ${q.b}の しかくに なって いないみたい。`; }
   if (q.t === 'wall') { ok = wallOk(q.m, q.a, q.b); why = `よこ ${q.b}マス、たかさ ${q.a}だんの ${nm(q.m)}の かべが みつからないよ。じめんの うえに じかに つんでね。`; }
   if (q.t === 'row') { ok = isRect(rowOf(q.o), q.r, q.k); why = `${q.r}れつに おなじ かずずつ、くっつけて ならべてね。${q.o === 't' ? 'き' : 'はな'}は ぜんぶで ${q.n}こ だよ。`; }
   if (!ok) { tone([330, 262]); tell(why, 'ng'); say(why); return; }
+  // できた ものの ところへ 行く
+  q.sp = sp ?? (q.t === 'tow' ? lands().find(i => tower(i, q.n, q.k)) : q.t === 'tows' ? lands().find(i => tower(i, q.a, q.k)) : q.t === 'wall' ? lands().find(i => tower(i, q.a, q.m)) : q.t === 'farm' ? lands().find(i => top(i) === 'd') : null);
   if (q.ask) { q.ok = 'ask'; save(); draw(); say(q.ask); return; }
   done();
 }
 function done(extra = '') {
   const q = R.q, j = q.by, d = day(); R.st += 1; R.n += 1; R.e[j] += 1; R.d[d] = (R.d[d] || 0) + 1; R.q = null; happy = hop = j;
-  // なかまは べつの ばしょへ うつる
-  stepAside(j);
-  save(); tone([523, 659, 784, 1047]); const t = `${extra}ありがとう！ ほしを 1こ あげるね。`; tell(`${FR[j][0]}「${t}」`); say(t); draw(); setTimeout(() => { hop = happy = -1; paint(); evolve(); }, 1400);
+  // なかまは つくった ものの ところへ 行く。なければ べつの ばしょへ うつる。かこまれた ときは そのまま
+  if (stand(q.sp) && !R.p.some((c, a) => a !== j && c === q.sp)) R.p[j] = q.sp; else if (q.t !== 'ring') stepAside(j);
+  save(); tone([523, 659, 784, 1047]); const t = `${extra}${thxOf(q)} ほしを 1こ あげるね。`; tell(`${FR[j][0]}「${t}」`); say(t); draw(); setTimeout(() => { hop = happy = -1; paint(); evolve(); }, 1400);
 }
 
 // ---------- 進化・おしらせ ----------
@@ -599,27 +721,46 @@ function answer(v, b) {
   tell(`こたえは ${q.ans}。${q.how}`, 'ng'); say(`こたえは ${q.ans}`); save(); rqBox.querySelectorAll('.qa button').forEach(x => { x.disabled = true; if (+x.textContent === q.ans) x.classList.add('ok'); }); setTimeout(() => done(), 2600);
 }
 const choices = q => { const a = q.ans, c = new Set([a]); for (const v of shuffle([a + 1, a - 1, a + q.u || a + 2, q.a && q.b ? (q.a + q.b) * (q.u || 1) : a + 3, a * 2, a + 10, a - 2, q.a ? q.a * q.b : a + 4, q.n || a + 5])) if (v > 0 && Number.isInteger(v) && c.size < 4) c.add(v); return shuffle([...c]); };
-// かたちの 見本
-const patPic = p => { let s = '', cells = []; p.forEach((row, y) => row.forEach((k, x) => cells.push([x, y, k]))); cells.sort((a, b) => a[0] + a[1] - b[0] - b[1]); for (const [x, y, k] of cells) s += column(x, y, kind(k) === 'f' ? ['g', k] : [k], x * 7 + y); const w = p[0].length, h = p.length; const y0 = p.flat().includes('t') ? ZH * 4 + 10 : ZH + 30; return `<svg viewBox="${-h * HW - 10} ${-y0} ${(w + h) * HW + 20} ${(w + h) * HH + y0 + 14}" aria-hidden="true">${s}</svg>`; };
+// かたちの 見本。？は かくした マス、mi は おりめの 線
+const hide = (x, y) => { const [a, b] = Pz(x + .5, y + .5, 1); return box(x, y, x + 1, y + 1, 0, 1, ['#f4f1ff', '#c9c3e2', '#b5aed4']) + `<text x="${a}" y="${b + 10}" text-anchor="middle" font-size="28" font-weight="900" fill="#7a6fb0">？</text>`; };
+const patPic = (p, mi) => { let s = '', cells = []; p.forEach((row, y) => row.forEach((k, x) => cells.push([x, y, k]))); cells.sort((a, b) => a[0] + a[1] - b[0] - b[1]); for (const [x, y, k] of cells) s += k === '?' ? hide(x, y) : column(x, y, kind(k) === 'f' ? ['g', k] : [k], x * 7 + y); const w = p[0].length, h = p.length; if (mi) s += line([[w / 2, 0, 1], [w / 2, h, 1], [w / 2, h, 0]], '#ff4a4a', 4); const y0 = p.flat().includes('t') ? ZH * 4 + 10 : ZH + 30; return `<svg viewBox="${-h * HW - 10} ${-y0} ${(w + h) * HW + 20} ${(w + h) * HH + y0 + 14}" aria-hidden="true">${s}</svg>`; };
+// おねがいで つかう もの。手札と おなじ 絵と 名前で 見せる。おすと 手札で えらばれる
+const ANY = q => q.any || (q.t === 'row' && q.o !== 't' ? 'f' : ['tow', 'tows'].includes(q.t) && !q.k ? 'b' : '');
+const uses = q => ANY(q) ? R.u.filter(USE[ANY(q)]) : q.ks || (q.t === 'wall' ? [q.m] : q.t === 'farm' ? ['d'] : q.t === 'row' ? ['t'] : q.t === 'pat' ? [] : [q.k]);
+function useBox(q) {
+  const a = uses(q); if (!a.length) return null;
+  return el('div', { className: a.length > 1 ? 'us many' : 'us' }, el('span', {}, ANY(q) && a.length > 1 ? `「${ANY(q) === 'b' ? 'つむ' : 'うえる'}」の、どれでも いいよ` : `つかう もの（${TABS.find(t => t[0] === tabOf(a[0]))[1]}）`), el('div', {}, a.map(k => { const b = el('button', { ariaPressed: tool === k, on: () => { choose(k); const t = palBox.querySelector('[aria-pressed=true]'); if (t) palBox.scrollLeft = t.offsetLeft - palBox.offsetLeft - 8; } }, H(icon(k)), nm(k)); b.dataset.k = k; return b; })));
+}
 function request() {
   if (!R.lv) return el('div', { className: 'cd' }, el('div', { className: 'rq' }, H(face0(0, R.sg[0])), el('div', {}, el('b', {}, 'ぽよ'), el('p', {}, 'はじめまして！ ぽよの しまへ ようこそ。おねがいは どっちが いい？'))), el('div', { className: 'lvs' }, [[1, 'ねんちょう〜1ねんせい', 'かずを かぞえる・かたち'], [3, '3ねんせい', 'かけざん・わりざん']].map(([v, a, b]) => el('button', { on: () => { R.lv = v; save(); gen(); } }, a, el('small', {}, b)))));
   const q = R.q;
   if (!q) return el('div', { className: 'cd' }, el('div', { className: 'rq' }, H(face0(0, R.sg[0])), el('div', {}, el('b', {}, 'おねがい'), el('p', {}, `きょう かなえた おねがい ${R.d[day()] || 0}こ。`))), el('button', { className: 'bt go', style: 'width:100%;margin-top:10px', on: gen }, 'つぎの おねがいを きく'));
-  const f = FR[q.by] || FR[0], head = el('div', { className: 'rq' }, H(face0(q.by, R.sg[q.by])), el('div', {}, el('b', {}, `${f[0]}の おねがい`), el('p', {}, q.ok === 'ask' ? q.ask : q.text)));
+  const f = FR[q.by] || FR[0], head = el('div', { className: 'rq' }, H(face0(q.by, R.sg[q.by])), el('div', {}, el('b', {}, `${f[0]}の おねがい`), q.why && q.ok !== 'ask' ? el('small', {}, q.why) : null, el('p', {}, q.ok === 'ask' ? q.ask : q.text)));
   if (q.ok === 'ask') return el('div', { className: 'cd' }, head, el('div', { className: 'qa' }, choices(q).map(v => el('button', { on: e => answer(v, e.currentTarget) }, String(v)))));
-  return el('div', { className: 'cd' }, head, q.t === 'pat' ? el('div', { className: 'pt' }, H(patPic(q.p))) : null, el('div', { className: 'row' }, el('button', { className: 'bt', on: () => say(q.text) }, 'もういちど'), el('button', { className: 'bt go', on: check }, 'できた！')));
+  return el('div', { className: 'cd' }, head, q.v || q.t === 'pat' ? el('div', { className: 'pt' + (q.t === 'alt' ? ' wide' : '') }, H(patPic(q.v || q.p, q.mi))) : null, useBox(q), el('div', { className: 'row' }, el('button', { className: 'bt', on: () => say(q.text) }, 'もういちど'), el('button', { className: 'bt go', on: check }, 'できた！')), el('button', { className: 'sk', on: () => { R.q = null; tell(''); gen(); } }, 'べつの おねがいに する'));
 }
 
 // ---------- 手札・みせ ----------
+// 手札は、できる ことで 4 つに 分ける。積めるのは「つむ」の ものだけ
+const TABS = [['g', 'じめん', k => kind(k) === 'g' || kind(k) === 'w', 'じめんを ぬりかえるよ。つむ ことは できないよ。'], ['b', 'つむ', k => kind(k) === 'b', `かさねて つめるよ。${MAXH - 1}こまで。`], ['f', 'うえる', k => kind(k) === 'f', 'はなや きを うえるよ。うえには なにも のせられないよ。'], ['ex', 'ひろげる', () => false, '']];
+const tabOf = k => k === 'ex' ? 'ex' : (TABS.find(t => t[2](k)) || TABS[0])[0], lastOf = {};
+let tab = 'g';
+function choose(k) {
+  tool = k; if (k !== 'del') { tab = tabOf(k); lastOf[tab] = k; }
+  tell(k === 'ex' ? (R.st ? `ほし 1こで、しまが 1マス ひろがるよ。いま ほしは ${R.st}こ。` : 'ほしが あつまったら、しまを ひろげられるよ。') : k === 'del' ? 'おいた ものを おすと、ほって まえに もどせるよ。' : TABS.find(t => t[0] === tab)[3]);
+  palette(); paint();
+}
 function palette() {
   // スコップは いつも 見えるように、左に 固定する
-  const x = palBox.scrollLeft, b = k => el('button', { ariaPressed: tool === k, on: () => { tool = k; tell(k === 'ex' ? (R.st ? `ほし 1こで、しまが 1マス ひろがるよ。いま ほしは ${R.st}こ。` : 'ほしが あつまったら、しまを ひろげられるよ。') : k === 'del' ? 'おいた ものを おすと、ほって まえに もどせるよ。' : ''); palette(); paint(); } }, H(icon(k)), k === 'del' ? 'スコップ' : k === 'ex' ? 'ひろげる' : nm(k));
-  digBox.replaceChildren(b('del')); palBox.replaceChildren(...[...R.u, 'ex'].map(b)); palBox.scrollLeft = x;
+  const b = k => el('button', { ariaPressed: tool === k, on: () => choose(k) }, H(icon(k)), k === 'del' ? 'スコップ' : nm(k)), x = palBox.scrollLeft, T = TABS.find(t => t[0] === tab);
+  tabBox.replaceChildren(...TABS.map(([id, n, f]) => el('button', { ariaPressed: tab === id, on: () => { palBox.scrollLeft = 0; choose(id === 'ex' ? 'ex' : lastOf[id] || R.u.find(f)); } }, n)));
+  digBox.replaceChildren(b('del')); palBox.replaceChildren(...(tab === 'ex' ? [el('p', {}, H(icon('ex')), el('span', {}, 'うみの ＋を おすと、しまが 1マス ひろがるよ。'))] : R.u.filter(T[2]).map(b))); palBox.classList.toggle('five', palBox.children.length > 4); palBox.scrollLeft = x;
+  rqBox.querySelectorAll('.us button').forEach(e => e.setAttribute('aria-pressed', tool === e.dataset.k));
 }
 function shop() {
   const left = SHOP.filter(k => !R.u.includes(k));
   if (!left.length) return shopBox.replaceChildren();
-  shopBox.replaceChildren(el('div', { className: 'cd sec' }, el('h2', { style: 'margin:0 0 8px;font-size:18px' }, 'ブロックを ふやす'), el('div', { className: 'shop' }, left.map(k => el('button', { disabled: R.st < COST, on: () => { if (R.st < COST) return; R.st -= COST; R.u.push(k); tool = k; tone([523, 659, 784]); tell(`「${nm(k)}」が つかえるように なった！`); save(); draw(); } }, H(icon(k)), el('span', {}, nm(k), el('small', {}, `★${COST}`)))))));
+  shopBox.replaceChildren(el('div', { className: 'cd sec' }, el('h2', { style: 'margin:0 0 8px;font-size:18px' }, 'つかう ものを ふやす'), el('div', { className: 'shop' }, left.map(k => el('button', { disabled: R.st < COST, on: () => { if (R.st < COST) return; R.st -= COST; R.u.push(k); choose(k); tone([523, 659, 784]); tell(`「${nm(k)}」が つかえるように なった！`); save(); draw(); } }, H(icon(k)), el('span', {}, nm(k), el('small', {}, `★${COST}`, el('i', {}, TABS.find(t => t[0] === tabOf(k))[1]))))))));
 }
 function rec() {
   const t = R.d[day()] || 0;
@@ -629,10 +770,10 @@ function rec() {
 function draw() { paint(); rqBox.replaceChildren(request()); palette(); shop(); friends(); rec(); }
 
 $('modes').hidden = $('lv').hidden = true;
-$('stage').replaceChildren(isl, el('div', { className: 'hand' }, digBox, palBox), ms, rqBox, frBox, shopBox, ov);
+$('stage').replaceChildren(isl, tabBox, el('div', { className: 'hand' }, digBox, palBox), ms, rqBox, frBox, shopBox, ov);
 $('snd').setAttribute('aria-pressed', !!R.s);
 $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };
-let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R = fresh(); try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; tool = 'g'; draw(); };
+let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R = fresh(); try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; tool = tab = 'g'; draw(); };
 draw();
 // 前の 記録を 開いた とき、まだ 見せていない 進化や なかまを 見せる
 setTimeout(() => { if (!evolve()) arrive(); }, 700);

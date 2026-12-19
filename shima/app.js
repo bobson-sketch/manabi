@@ -18,6 +18,8 @@ const okR = v => v && Array.isArray(v.c) && v.c.length === N * N && Array.isArra
 // 進化が なかった ころの 記録（e が ない）は、かなえた 数を はじめの ぽよの 分に する
 try { for (const k of [KEY, KEY + '.bak']) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (okR(v)) { R = { ...R, ...v }; if (!Array.isArray(v.e)) R.e = [+v.n || 0, 0, 0, 0, 0]; break; } } } catch (e) {}
 R.c = R.c.map(c => Array.isArray(c) && c.length && c.every(k => BK[k]) ? c : null); R.u = R.u.filter(k => BK[k]); if (!R.w || typeof R.w !== 'object' || Array.isArray(R.w)) R.w = {}; R.p = (Array.isArray(R.p) && R.p.length ? R.p : [idx(4, 4)]).slice(0, 5); if (R.q && !(R.q.by < R.p.length)) R.q = null;
+// 前の 版の「ブロックを」は、手札に ない 名前で 分からなかった
+if (R.q && !R.q.k && ['tow', 'tows'].includes(R.q.t)) for (const a of ['text', 'ask']) if (R.q[a]) R.q[a] = R.q[a].replace(/(^|。)ブロック/, '$1「つむ」の もの');
 const save = () => { try { const o = localStorage.getItem(KEY), n = JSON.stringify(R); if (o === n) return; if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, n); } catch (e) {} };
 const land = i => !!R.c[i], lands = () => R.c.reduce((a, c, i) => c ? [...a, i] : a, []), top = i => R.c[i][R.c[i].length - 1];
 const stackN = i => R.c[i].filter((k, j) => j > 0 && kind(k) !== 'f').length, near = i => { const [x, y] = xy(i); return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < N && b < N).map(([a, b]) => idx(a, b)); };
@@ -64,7 +66,7 @@ function icon(k) {
 // ---------- しまの 絵 ----------
 let rot = 0, tool = 'g', fresh1 = -1, sel = null, msgT = '';
 const view = (x, y) => [[x, y], [N - 1 - y, x], [N - 1 - x, N - 1 - y], [y, N - 1 - x]][rot];
-const isl = el('div', { className: 'isl' }), ms = el('p', { className: 'ms', ariaLive: 'polite' }), rqBox = el('div'), palBox = el('div', { className: 'pal' }), digBox = el('div', { className: 'pal fix' }), shopBox = el('div');
+const isl = el('div', { className: 'isl' }), ms = el('p', { className: 'ms', ariaLive: 'polite' }), rqBox = el('div'), palBox = el('div', { className: 'pal' }), digBox = el('div', { className: 'pal fix' }), tabBox = el('div', { className: 'tabs' }), shopBox = el('div');
 const exCand = () => tool !== 'ex' ? [] : R.c.map((c, i) => !c && near(i).some(land) ? i : -1).filter(i => i >= 0);
 function paint() {
   const cs = lands(), ex = exCand(), all = [...cs.map(i => [i, 0]), ...ex.map(i => [i, 1])].map(([i, e]) => { const [u, v] = view(...xy(i)); return { i, e, u, v }; }).sort((a, b) => a.u + a.v - b.u - b.v || a.u - b.u);
@@ -78,7 +80,7 @@ function paint() {
     if (e) { const [cx, cy] = Pz(u + .5, v + .5, .3); g += `<g class="ex" data-e="${i}">${poly([[u + .05, v + .05, .3], [u + .95, v + .05, .3], [u + .95, v + .95, .3], [u + .05, v + .95, .3]], 'rgba(150,240,140,.75)', ' stroke="#fff" stroke-width="2.4" stroke-dasharray="6 4"')}<path d="M${cx - 9} ${cy}H${cx + 9}M${cx} ${cy - 9}V${cy + 9}" stroke="#2f8a3f" stroke-width="5" stroke-linecap="round"/></g>`; continue; }
     g += `<g class="c" data-i="${i}">${column(u, v, R.c[i], i, i === fresh1)}</g>`;
     const j = R.p.indexOf(i); if (j >= 0) { const col = R.c[i], zz = col.reduce((a, k) => a + (kind(k) === 'w' ? .78 : kind(k) === 'f' ? 0 : 1), 0), [px, py] = Pz(u + .5, v + .5, zz), ask = R.q && R.q.by === j && !R.q.ok, st = R.sg[j], k = .62 + st * .05;
-      g += `<g class="py${hop === j ? ' hop' : ''}" data-p="${j}"><g transform="translate(${(px - 50 * k).toFixed(1)} ${(py - 95 * k).toFixed(1)}) scale(${k.toFixed(2)})"><g class="an">${mon(j, st, happy === j ? 1 : 0)}</g>${ask ? '<circle cx="94" cy="20" r="15" fill="#fff" stroke="#ff8a3c" stroke-width="4"/><path d="M94 11V22" stroke="#ff8a3c" stroke-width="6" stroke-linecap="round"/><circle cx="94" cy="29" r="3.4" fill="#ff8a3c"/>' : ''}</g></g>`; }
+      g += `<g class="py${hop === j ? ' hop' : ''}${still(j) ? ' still' : ''}" data-p="${j}"><g transform="translate(${(px - 50 * k).toFixed(1)} ${(py - 95 * k).toFixed(1)}) scale(${k.toFixed(2)})"><g class="an">${mon(j, st, happy === j ? 1 : 0)}</g>${ask ? '<circle cx="94" cy="20" r="15" fill="#fff" stroke="#ff8a3c" stroke-width="4"/><path d="M94 11V22" stroke="#ff8a3c" stroke-width="6" stroke-linecap="round"/><circle cx="94" cy="29" r="3.4" fill="#ff8a3c"/>' : ''}</g></g>`; }
   }
   isl.replaceChildren(H(`<svg viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="しま">${g}</svg>`), el('div', { className: 'st' }, el('i', {}, '★'), ` ${R.st}`), el('div', { className: 'tb' }, el('button', { ariaLabel: 'しまを まわす', on: () => { rot = (rot + 1) % 4; fresh1 = -1; paint(); tone([440]); } }, '↻ まわす')));
   fresh1 = -1;
@@ -101,7 +103,7 @@ function put(i, k) {
   const col = R.c[i], t = top(i), tk = kind(t), ty = kind(k);
   if (tk === 'f') { if (ty !== 'f') return tell('はなや きの うえには、のせられないよ。', 'ng'); if (t === k) return tell(''); under(i, 'f', t, k); cover(t, i); col[col.length - 1] = k; cnt(k, 1, i); return true; }
   if ((ty === 'g' || ty === 'w') && col.length === 1) { if (t === k) return tell(''); under(i, 'g', t, k); cover(t, i); col[0] = k; cnt(k, 1, i); return true; }
-  if (ty === 'w') return tell('みずは、じめんにだけ おけるよ。', 'ng');
+  if (ty === 'w' || ty === 'g') return tell(`${nm(k)}は つめないよ。つめるのは「つむ」の なかの ものだよ。`, 'ng');
   if (tk === 'w') return tell('みずの うえには、おけないよ。', 'ng');
   if (ty !== 'f' && col.length >= MAXH) return tell('これいじょう たかく できないよ。', 'ng');
   col.push(k); cnt(k, 1, i); return true;
@@ -127,6 +129,8 @@ function grow(i) {
   arrive(i);
   return true;
 }
+// みちと かこむ おねがいの 間、待っている なかまと 行き先の なかまは うごかない。押すと うしろの マスに とどく
+const still = j => !!R.q && !R.q.ok && ['path', 'ring'].includes(R.q.t) && (j === R.q.by || j === R.q.fj);
 // なかまを べつの マスへ うつす。押すと よけるので、立っていた マスにも ブロックを 置ける
 const stepAside = j => { const free = lands().filter(i => !R.p.includes(i) && !['w', 't'].includes(top(i))); if (free.length) R.p[j] = pick(free); };
 isl.addEventListener('click', e => {
@@ -153,17 +157,15 @@ function wallOk(m, a, b) {
   for (const [dx, dy] of [[1, 0], [0, 1]]) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let n = 0; while (x + dx * n < N && y + dy * n < N && ok(idx(x + dx * n, y + dy * n))) n++; const pre = x - dx >= 0 && y - dy >= 0 && ok(idx(x - dx, y - dy)); if (!pre && n === b) return true; }
   return false;
 }
-// なかまごとの おねがいの 種類。: の あとは つかう ブロック（f はな、b つむ ブロック、g はたけと き）
-const TYPES = {
-  1: [['cnt', 'pat', 'tow'], ['cnt:f', 'pat:f'], ['tow', 'cnt:b'], ['cnt:g', 'pat:g'], ['pat', 'pat:3']],
-  3: [['farm', 'wall', 'row:f', 'pat'], ['row:f', 'pat:f'], ['wall', 'tows'], ['farm', 'row:t'], ['pat', 'pat:3']]
-};
+// k だけを n こ つんだ とう。k が ない 前の 版の おねがいは、どれを つんでも よい
+const tower = (i, n, k) => stackN(i) === n && (!k || R.c[i].every((x, j) => !j || x === k || kind(x) === 'f'));
 const USE = { f: k => ['fr', 'fy', 'fb'].includes(k), b: k => kind(k) === 'b', g: k => k === 'd' || k === 't' }, ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-function make(t, o, lv) {
+function make(t, o, lv, by = 0) {
+  if (MORE[t]) return MORE[t].make(o, lv, by);
   const can = f => R.u.filter(k => f ? f(k) : !['g', 'd', 'w'].includes(k));
-  if (t === 'cnt') { const k = pick(can(USE[o])), n = ri(3, 7); return { n, k, text: `${nm(k)}を ${n}こ おいてね。おいたら「できた」を おしてね。` }; }
-  if (t === 'tow') { const n = ri(2, 4); return lands().some(i => stackN(i) === n) ? null : { n, text: `ブロックを ${n}こ つみあげて、とうを つくってね。` }; }
-  if (t === 'tows') { const a = ri(2, 4), b = ri(2, 4); return lands().some(i => stackN(i) === a) ? null : { a, b, text: `ブロックを ${a}こ つんだ とうを、${b}つ つくってね。`, ask: `とうは ${b}つ。ブロックは ぜんぶで なんこ つかった？`, ans: a * b, hint: `1つの とうに ${a}こ。それが ${b}つ あるよ。`, how: `${a}×${b}＝${a * b}` }; }
+  if (t === 'cnt') { const k = pick(can(USE[o])), n = ri(3, 7); return { n, k, text: `${nm(k)}を ${n}こ おいてね。${R.n < 3 ? 'おいたら「できた」を おしてね。' : ''}` }; }
+  if (t === 'tow') { const n = ri(2, 4), k = pick(can(USE.b)); return lands().some(i => tower(i, n, k)) ? null : { n, k, text: `${nm(k)}を ${n}こ つみあげて、とうを つくってね。` }; }
+  if (t === 'tows') { const a = ri(2, 4), b = ri(2, 4), k = pick(can(USE.b)); return lands().some(i => tower(i, a, k)) ? null : { a, b, k, text: `${nm(k)}を ${a}こ つんだ とうを、${b}つ つくってね。`, ask: `とうは ${b}つ。${nm(k)}は ぜんぶで なんこ つかった？`, ans: a * b, hint: `1つの とうに ${a}こ。それが ${b}つ あるよ。`, how: `${a}×${b}＝${a * b}` }; }
   if (t === 'pat') {
     const ks = R.u.filter(x => x !== 'g' && (USE[o] ? USE[o](x) : x !== 't')), w = lv === 3 || o === '3' ? 3 : 2, h = lv === 3 && o === '3' ? 3 : 2, a = shuffle(ks).slice(0, lv === 3 ? 2 : 1).concat('g');
     let p; do p = Array.from({ length: h }, () => Array.from({ length: w }, () => pick(a))); while (!a.every(k => p.flat().includes(k)));
@@ -171,38 +173,43 @@ function make(t, o, lv) {
   }
   if (t === 'farm') { const a = ri(2, 4), b = ri(2, 4), c = ri(2, 6); return a * b > 12 || isRect(i => top(i) === 'd', a, b) ? null : { a, b, u: c, text: `はたけを たて ${a}マス、よこ ${b}マスの しかくに してね。`, ask: `はたけ 1マスで トマトが ${c}こ とれるよ。ぜんぶで なんこ とれる？`, ans: a * b * c, hint: `はたけは ${a}×${b}で ${a * b}マス。1マスに ${c}こずつ だよ。`, how: `${a}×${b}＝${a * b}、${a * b}×${c}＝${a * b * c}` }; }
   if (t === 'wall') { const m = R.u.includes('r') ? 'r' : 'k', a = ri(2, 3), b = ri(3, 5); return wallOk(m, a, b) ? null : { m, a, b, text: `${nm(m)}で まっすぐな かべを つくってね。よこ ${b}マス、たかさ ${a}だん。`, ask: `${nm(m)}は ぜんぶで なんこ つかった？`, ans: a * b, hint: `1だんに ${b}こ。それが ${a}だん あるよ。`, how: `${b}×${a}＝${a * b}` }; }
-  if (t === 'row') { const r = ri(2, 3), k = ri(3, 4), n = r * k, x = o === 't' ? 'き' : 'はな'; return isRect(rowOf(o), r, k) ? null : { o, r, k, n, text: `${x}を ${n}こ、${r}れつに おなじ かずずつ ならべて うえてね。`, ask: '1れつに なんこ うえた？', ans: k, hint: `${n}こを ${r}つに おなじ かずずつ わけると？`, how: `${n}÷${r}＝${k}` }; }
+  if (t === 'row') { const r = ri(2, 3), k = ri(3, 4), n = r * k, x = o === 't' ? 'き' : 'すきな いろの はな'; return isRect(rowOf(o), r, k) ? null : { o, r, k, n, text: `${x}を ${n}こ、${r}れつに おなじ かずずつ ならべて うえてね。`, ask: '1れつに なんこ うえた？', ans: k, hint: `${n}こを ${r}つに おなじ かずずつ わけると？`, how: `${n}÷${r}＝${k}` }; }
 }
 const rowOf = o => o === 't' ? i => top(i) === 't' : flower;
+/*REQUESTS*/
 function gen() {
   const lv = R.lv === 3 ? 3 : 1; let q, by, id;
   // おなじ なかま・おなじ 種類が つづかない ように。むりな ときだけ つづける
   for (let n = 0; n < 80 && !q; n++) {
     by = Math.floor(Math.random() * R.p.length); if (by === R.lb && R.p.length > 1 && n < 40) continue;
-    id = pick(TYPES[lv][by]); if (id === R.lt && n < 60) continue;
-    const [t, o] = id.split(':'); q = make(t, o, lv); if (q) q.t = t;
+    id = pick(TYPES[lv][by]); const [t, o] = id.split(':'); if (n < 60 && (R.lr || []).slice(n < 30 ? -5 : -2).includes(t)) continue;
+    q = make(t, o, lv, by); if (q) q.t = t;
   }
   if (!q) { id = 'cnt'; q = { t: 'cnt', ...make('cnt', '', 1) }; }
-  R.q = { ...q, by, c: {}, ok: false, miss: 0 }; R.lt = id; R.lb = by; hop = by; save(); draw(); say(R.q.text); setTimeout(() => { hop = -1; }, 700);
+  if (q.at != null) R.p[by] = q.at;
+  R.q = { ...q, why: whyOf(q), by, c: {}, ok: false, miss: 0 }; R.lt = id; R.lr = [...(R.lr || []), q.t].slice(-6); R.lb = by; hop = by; save(); draw(); say(`${R.q.why} ${R.q.text}`); setTimeout(() => { hop = -1; }, 700);
 }
 function check() {
-  const q = R.q; let ok = false, why = '';
+  const q = R.q; let ok = false, why = '', sp;
+  if (MORE[q.t]) [ok, why, sp] = MORE[q.t].test(q);
   if (q.t === 'cnt') { const n = placed(q.k); ok = n === q.n; why = `あたらしく おいたのは ${n}こ だよ。${q.n}こ${n > q.n ? 'より おおいね。' : 'には たりないね。'}`; }
-  if (q.t === 'tow') { ok = lands().some(i => stackN(i) === q.n); why = `${q.n}こ つみあげた とうが みつからないよ。いちばん したの じめんは かぞえないよ。`; }
-  if (q.t === 'tows') { const n = lands().filter(i => stackN(i) === q.a).length; ok = n === q.b; why = n > q.b ? `${q.a}こ つんだ とうが、${q.b}つより おおいみたい。` : `${q.a}こ つんだ とうが、${q.b}つに たりないみたい。`; }
+  if (q.t === 'tow') { ok = lands().some(i => tower(i, q.n, q.k)); why = `${q.k ? nm(q.k) + 'を ' : ''}${q.n}こ つみあげた とうが みつからないよ。いちばん したの じめんは かぞえないよ。`; }
+  if (q.t === 'tows') { const n = lands().filter(i => tower(i, q.a, q.k)).length; ok = n === q.b; why = `${q.k ? nm(q.k) + 'を ' : ''}${q.a}こ つんだ とうが、${q.b}つ${n > q.b ? 'より おおい' : 'に たりない'}みたい。`; }
   if (q.t === 'pat') { ok = hasPat(q.p); why = 'おなじ かたちが みつからないよ。いろと ならびを よく みてね。'; }
   if (q.t === 'farm') { ok = isRect(i => top(i) === 'd', q.a, q.b); why = `はたけが たて ${q.a}、よこ ${q.b}の しかくに なって いないみたい。`; }
   if (q.t === 'wall') { ok = wallOk(q.m, q.a, q.b); why = `よこ ${q.b}マス、たかさ ${q.a}だんの ${nm(q.m)}の かべが みつからないよ。じめんの うえに じかに つんでね。`; }
   if (q.t === 'row') { ok = isRect(rowOf(q.o), q.r, q.k); why = `${q.r}れつに おなじ かずずつ、くっつけて ならべてね。${q.o === 't' ? 'き' : 'はな'}は ぜんぶで ${q.n}こ だよ。`; }
   if (!ok) { tone([330, 262]); tell(why, 'ng'); say(why); return; }
+  // できた ものの ところへ 行く
+  q.sp = sp ?? (q.t === 'tow' ? lands().find(i => tower(i, q.n, q.k)) : q.t === 'tows' ? lands().find(i => tower(i, q.a, q.k)) : q.t === 'wall' ? lands().find(i => tower(i, q.a, q.m)) : q.t === 'farm' ? lands().find(i => top(i) === 'd') : null);
   if (q.ask) { q.ok = 'ask'; save(); draw(); say(q.ask); return; }
   done();
 }
 function done(extra = '') {
   const q = R.q, j = q.by, d = day(); R.st += 1; R.n += 1; R.e[j] += 1; R.d[d] = (R.d[d] || 0) + 1; R.q = null; happy = hop = j;
-  // なかまは べつの ばしょへ うつる
-  stepAside(j);
-  save(); tone([523, 659, 784, 1047]); const t = `${extra}ありがとう！ ほしを 1こ あげるね。`; tell(`${FR[j][0]}「${t}」`); say(t); draw(); setTimeout(() => { hop = happy = -1; paint(); evolve(); }, 1400);
+  // なかまは つくった ものの ところへ 行く。なければ べつの ばしょへ うつる。かこまれた ときは そのまま
+  if (stand(q.sp) && !R.p.some((c, a) => a !== j && c === q.sp)) R.p[j] = q.sp; else if (q.t !== 'ring') stepAside(j);
+  save(); tone([523, 659, 784, 1047]); const t = `${extra}${thxOf(q)} ほしを 1こ あげるね。`; tell(`${FR[j][0]}「${t}」`); say(t); draw(); setTimeout(() => { hop = happy = -1; paint(); evolve(); }, 1400);
 }
 
 // ---------- 進化・おしらせ ----------
@@ -235,27 +242,46 @@ function answer(v, b) {
   tell(`こたえは ${q.ans}。${q.how}`, 'ng'); say(`こたえは ${q.ans}`); save(); rqBox.querySelectorAll('.qa button').forEach(x => { x.disabled = true; if (+x.textContent === q.ans) x.classList.add('ok'); }); setTimeout(() => done(), 2600);
 }
 const choices = q => { const a = q.ans, c = new Set([a]); for (const v of shuffle([a + 1, a - 1, a + q.u || a + 2, q.a && q.b ? (q.a + q.b) * (q.u || 1) : a + 3, a * 2, a + 10, a - 2, q.a ? q.a * q.b : a + 4, q.n || a + 5])) if (v > 0 && Number.isInteger(v) && c.size < 4) c.add(v); return shuffle([...c]); };
-// かたちの 見本
-const patPic = p => { let s = '', cells = []; p.forEach((row, y) => row.forEach((k, x) => cells.push([x, y, k]))); cells.sort((a, b) => a[0] + a[1] - b[0] - b[1]); for (const [x, y, k] of cells) s += column(x, y, kind(k) === 'f' ? ['g', k] : [k], x * 7 + y); const w = p[0].length, h = p.length; const y0 = p.flat().includes('t') ? ZH * 4 + 10 : ZH + 30; return `<svg viewBox="${-h * HW - 10} ${-y0} ${(w + h) * HW + 20} ${(w + h) * HH + y0 + 14}" aria-hidden="true">${s}</svg>`; };
+// かたちの 見本。？は かくした マス、mi は おりめの 線
+const hide = (x, y) => { const [a, b] = Pz(x + .5, y + .5, 1); return box(x, y, x + 1, y + 1, 0, 1, ['#f4f1ff', '#c9c3e2', '#b5aed4']) + `<text x="${a}" y="${b + 10}" text-anchor="middle" font-size="28" font-weight="900" fill="#7a6fb0">？</text>`; };
+const patPic = (p, mi) => { let s = '', cells = []; p.forEach((row, y) => row.forEach((k, x) => cells.push([x, y, k]))); cells.sort((a, b) => a[0] + a[1] - b[0] - b[1]); for (const [x, y, k] of cells) s += k === '?' ? hide(x, y) : column(x, y, kind(k) === 'f' ? ['g', k] : [k], x * 7 + y); const w = p[0].length, h = p.length; if (mi) s += line([[w / 2, 0, 1], [w / 2, h, 1], [w / 2, h, 0]], '#ff4a4a', 4); const y0 = p.flat().includes('t') ? ZH * 4 + 10 : ZH + 30; return `<svg viewBox="${-h * HW - 10} ${-y0} ${(w + h) * HW + 20} ${(w + h) * HH + y0 + 14}" aria-hidden="true">${s}</svg>`; };
+// おねがいで つかう もの。手札と おなじ 絵と 名前で 見せる。おすと 手札で えらばれる
+const ANY = q => q.any || (q.t === 'row' && q.o !== 't' ? 'f' : ['tow', 'tows'].includes(q.t) && !q.k ? 'b' : '');
+const uses = q => ANY(q) ? R.u.filter(USE[ANY(q)]) : q.ks || (q.t === 'wall' ? [q.m] : q.t === 'farm' ? ['d'] : q.t === 'row' ? ['t'] : q.t === 'pat' ? [] : [q.k]);
+function useBox(q) {
+  const a = uses(q); if (!a.length) return null;
+  return el('div', { className: a.length > 1 ? 'us many' : 'us' }, el('span', {}, ANY(q) && a.length > 1 ? `「${ANY(q) === 'b' ? 'つむ' : 'うえる'}」の、どれでも いいよ` : `つかう もの（${TABS.find(t => t[0] === tabOf(a[0]))[1]}）`), el('div', {}, a.map(k => { const b = el('button', { ariaPressed: tool === k, on: () => { choose(k); const t = palBox.querySelector('[aria-pressed=true]'); if (t) palBox.scrollLeft = t.offsetLeft - palBox.offsetLeft - 8; } }, H(icon(k)), nm(k)); b.dataset.k = k; return b; })));
+}
 function request() {
   if (!R.lv) return el('div', { className: 'cd' }, el('div', { className: 'rq' }, H(face0(0, R.sg[0])), el('div', {}, el('b', {}, 'ぽよ'), el('p', {}, 'はじめまして！ ぽよの しまへ ようこそ。おねがいは どっちが いい？'))), el('div', { className: 'lvs' }, [[1, 'ねんちょう〜1ねんせい', 'かずを かぞえる・かたち'], [3, '3ねんせい', 'かけざん・わりざん']].map(([v, a, b]) => el('button', { on: () => { R.lv = v; save(); gen(); } }, a, el('small', {}, b)))));
   const q = R.q;
   if (!q) return el('div', { className: 'cd' }, el('div', { className: 'rq' }, H(face0(0, R.sg[0])), el('div', {}, el('b', {}, 'おねがい'), el('p', {}, `きょう かなえた おねがい ${R.d[day()] || 0}こ。`))), el('button', { className: 'bt go', style: 'width:100%;margin-top:10px', on: gen }, 'つぎの おねがいを きく'));
-  const f = FR[q.by] || FR[0], head = el('div', { className: 'rq' }, H(face0(q.by, R.sg[q.by])), el('div', {}, el('b', {}, `${f[0]}の おねがい`), el('p', {}, q.ok === 'ask' ? q.ask : q.text)));
+  const f = FR[q.by] || FR[0], head = el('div', { className: 'rq' }, H(face0(q.by, R.sg[q.by])), el('div', {}, el('b', {}, `${f[0]}の おねがい`), q.why && q.ok !== 'ask' ? el('small', {}, q.why) : null, el('p', {}, q.ok === 'ask' ? q.ask : q.text)));
   if (q.ok === 'ask') return el('div', { className: 'cd' }, head, el('div', { className: 'qa' }, choices(q).map(v => el('button', { on: e => answer(v, e.currentTarget) }, String(v)))));
-  return el('div', { className: 'cd' }, head, q.t === 'pat' ? el('div', { className: 'pt' }, H(patPic(q.p))) : null, el('div', { className: 'row' }, el('button', { className: 'bt', on: () => say(q.text) }, 'もういちど'), el('button', { className: 'bt go', on: check }, 'できた！')));
+  return el('div', { className: 'cd' }, head, q.v || q.t === 'pat' ? el('div', { className: 'pt' + (q.t === 'alt' ? ' wide' : '') }, H(patPic(q.v || q.p, q.mi))) : null, useBox(q), el('div', { className: 'row' }, el('button', { className: 'bt', on: () => say(q.text) }, 'もういちど'), el('button', { className: 'bt go', on: check }, 'できた！')), el('button', { className: 'sk', on: () => { R.q = null; tell(''); gen(); } }, 'べつの おねがいに する'));
 }
 
 // ---------- 手札・みせ ----------
+// 手札は、できる ことで 4 つに 分ける。積めるのは「つむ」の ものだけ
+const TABS = [['g', 'じめん', k => kind(k) === 'g' || kind(k) === 'w', 'じめんを ぬりかえるよ。つむ ことは できないよ。'], ['b', 'つむ', k => kind(k) === 'b', `かさねて つめるよ。${MAXH - 1}こまで。`], ['f', 'うえる', k => kind(k) === 'f', 'はなや きを うえるよ。うえには なにも のせられないよ。'], ['ex', 'ひろげる', () => false, '']];
+const tabOf = k => k === 'ex' ? 'ex' : (TABS.find(t => t[2](k)) || TABS[0])[0], lastOf = {};
+let tab = 'g';
+function choose(k) {
+  tool = k; if (k !== 'del') { tab = tabOf(k); lastOf[tab] = k; }
+  tell(k === 'ex' ? (R.st ? `ほし 1こで、しまが 1マス ひろがるよ。いま ほしは ${R.st}こ。` : 'ほしが あつまったら、しまを ひろげられるよ。') : k === 'del' ? 'おいた ものを おすと、ほって まえに もどせるよ。' : TABS.find(t => t[0] === tab)[3]);
+  palette(); paint();
+}
 function palette() {
   // スコップは いつも 見えるように、左に 固定する
-  const x = palBox.scrollLeft, b = k => el('button', { ariaPressed: tool === k, on: () => { tool = k; tell(k === 'ex' ? (R.st ? `ほし 1こで、しまが 1マス ひろがるよ。いま ほしは ${R.st}こ。` : 'ほしが あつまったら、しまを ひろげられるよ。') : k === 'del' ? 'おいた ものを おすと、ほって まえに もどせるよ。' : ''); palette(); paint(); } }, H(icon(k)), k === 'del' ? 'スコップ' : k === 'ex' ? 'ひろげる' : nm(k));
-  digBox.replaceChildren(b('del')); palBox.replaceChildren(...[...R.u, 'ex'].map(b)); palBox.scrollLeft = x;
+  const b = k => el('button', { ariaPressed: tool === k, on: () => choose(k) }, H(icon(k)), k === 'del' ? 'スコップ' : nm(k)), x = palBox.scrollLeft, T = TABS.find(t => t[0] === tab);
+  tabBox.replaceChildren(...TABS.map(([id, n, f]) => el('button', { ariaPressed: tab === id, on: () => { palBox.scrollLeft = 0; choose(id === 'ex' ? 'ex' : lastOf[id] || R.u.find(f)); } }, n)));
+  digBox.replaceChildren(b('del')); palBox.replaceChildren(...(tab === 'ex' ? [el('p', {}, H(icon('ex')), el('span', {}, 'うみの ＋を おすと、しまが 1マス ひろがるよ。'))] : R.u.filter(T[2]).map(b))); palBox.classList.toggle('five', palBox.children.length > 4); palBox.scrollLeft = x;
+  rqBox.querySelectorAll('.us button').forEach(e => e.setAttribute('aria-pressed', tool === e.dataset.k));
 }
 function shop() {
   const left = SHOP.filter(k => !R.u.includes(k));
   if (!left.length) return shopBox.replaceChildren();
-  shopBox.replaceChildren(el('div', { className: 'cd sec' }, el('h2', { style: 'margin:0 0 8px;font-size:18px' }, 'ブロックを ふやす'), el('div', { className: 'shop' }, left.map(k => el('button', { disabled: R.st < COST, on: () => { if (R.st < COST) return; R.st -= COST; R.u.push(k); tool = k; tone([523, 659, 784]); tell(`「${nm(k)}」が つかえるように なった！`); save(); draw(); } }, H(icon(k)), el('span', {}, nm(k), el('small', {}, `★${COST}`)))))));
+  shopBox.replaceChildren(el('div', { className: 'cd sec' }, el('h2', { style: 'margin:0 0 8px;font-size:18px' }, 'つかう ものを ふやす'), el('div', { className: 'shop' }, left.map(k => el('button', { disabled: R.st < COST, on: () => { if (R.st < COST) return; R.st -= COST; R.u.push(k); choose(k); tone([523, 659, 784]); tell(`「${nm(k)}」が つかえるように なった！`); save(); draw(); } }, H(icon(k)), el('span', {}, nm(k), el('small', {}, `★${COST}`, el('i', {}, TABS.find(t => t[0] === tabOf(k))[1]))))))));
 }
 function rec() {
   const t = R.d[day()] || 0;
@@ -265,10 +291,10 @@ function rec() {
 function draw() { paint(); rqBox.replaceChildren(request()); palette(); shop(); friends(); rec(); }
 
 $('modes').hidden = $('lv').hidden = true;
-$('stage').replaceChildren(isl, el('div', { className: 'hand' }, digBox, palBox), ms, rqBox, frBox, shopBox, ov);
+$('stage').replaceChildren(isl, tabBox, el('div', { className: 'hand' }, digBox, palBox), ms, rqBox, frBox, shopBox, ov);
 $('snd').setAttribute('aria-pressed', !!R.s);
 $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };
-let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R = fresh(); try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; tool = 'g'; draw(); };
+let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R = fresh(); try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; tool = tab = 'g'; draw(); };
 draw();
 // 前の 記録を 開いた とき、まだ 見せていない 進化や なかまを 見せる
 setTimeout(() => { if (!evolve()) arrive(); }, 700);

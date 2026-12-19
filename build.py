@@ -38,7 +38,7 @@ def build(a, fonts):
         if bad: sys.exit("\n".join(bad))
         mp = json.loads(rd("todofuken/map.json")); D = [[x["n"], x["c"], mp["p"][str(x["i"])]["d"], mp["p"][str(x["i"])]["b"], mp["p"][str(x["i"])]["c"], mp["p"][str(x["i"])]["n"], [[q["k"], q["t"]] for q in x["q"]]] for x in o]
         assert js.count("/*PREF*/[]") == 1; js = js.replace("/*PREF*/[]", "[\n" + ",\n".join(json.dumps(d, ensure_ascii=False, separators=(",", ":")) for d in D) + "\n]"); m["note"] = [s.replace("{{n}}", str(sum(len(x["q"]) for x in o))) for s in m["note"]]
-    if a == "shima": js = rd("base.js") + rd("shima/app.js").replace("/*FRIENDS*/\n", rd("shima/friends.js"), 1); assert "const FR = " in js
+    if a == "shima": js = rd("base.js") + rd("shima/app.js").replace("/*FRIENDS*/\n", rd("shima/friends.js"), 1).replace("/*REQUESTS*/\n", rd("shima/requests.js"), 1); assert "const FR = " in js and "const MORE = " in js
     if a == "kotoba":
         sys.path.insert(0, "kotoba"); import kotoba as C; o, bad = C.load()
         if bad: sys.exit("\n".join(bad))
