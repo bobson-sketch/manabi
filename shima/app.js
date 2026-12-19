@@ -11,13 +11,13 @@ const START = ['g', 's', 'd', 'w', 'k', 'fr', 'fy', 't'], SHOP = ['r', 'i', 'fb'
 const kind = k => BK[k][4], idx = (x, y) => y * N + x, xy = i => [i % N, Math.floor(i / N)];
 
 // ---------- 記録 ----------
-// c: 81 マスの ブロックの つみかさね（下から。null は 海）、st: ほし、u: つかえる ブロック、q: いまの おねがい、d: { 日付: かなえた数 }、p: なかまの いる マス、lv: 1 か 3、e: なかまごとの かなえた数、sg: 見せた 進化の 段階、lb: さいごに たのんだ なかま
-const fresh = () => { const c = Array(N * N).fill(null); for (let y = 2; y <= 6; y++) for (let x = 2; x <= 6; x++) c[idx(x, y)] = ['g']; c[idx(2, 2)].push('t'); c[idx(6, 3)].push('fy'); return { s: true, lv: 0, c, st: 0, u: [...START], q: null, d: {}, n: 0, p: [idx(4, 4)], lt: '', lb: -1, e: [0, 0, 0, 0, 0], sg: [0, 0, 0, 0, 0] }; };
+// c: 81 マスの ブロックの つみかさね（下から。null は 海）、st: ほし、u: つかえる ブロック、q: いまの おねがい、d: { 日付: かなえた数 }、p: なかまの いる マス、lv: 1 か 3、e: なかまごとの かなえた数、sg: 見せた 進化の 段階、lb: さいごに たのんだ なかま、w: { マス: { g: ぬりかえる 前の 地面, f: うえかえる 前の 花 } }（スコップで ほると 出てくる）
+const fresh = () => { const c = Array(N * N).fill(null); for (let y = 2; y <= 6; y++) for (let x = 2; x <= 6; x++) c[idx(x, y)] = ['g']; c[idx(2, 2)].push('t'); c[idx(6, 3)].push('fy'); return { s: true, lv: 0, c, st: 0, u: [...START], q: null, d: {}, n: 0, p: [idx(4, 4)], lt: '', lb: -1, e: [0, 0, 0, 0, 0], sg: [0, 0, 0, 0, 0], w: {} }; };
 R = fresh();
 const okR = v => v && Array.isArray(v.c) && v.c.length === N * N && Array.isArray(v.u) && v.d && typeof v.d === 'object';
 // 進化が なかった ころの 記録（e が ない）は、かなえた 数を はじめの ぽよの 分に する
 try { for (const k of [KEY, KEY + '.bak']) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (okR(v)) { R = { ...R, ...v }; if (!Array.isArray(v.e)) R.e = [+v.n || 0, 0, 0, 0, 0]; break; } } } catch (e) {}
-R.c = R.c.map(c => Array.isArray(c) && c.length && c.every(k => BK[k]) ? c : null); R.u = R.u.filter(k => BK[k]); R.p = (Array.isArray(R.p) && R.p.length ? R.p : [idx(4, 4)]).slice(0, 5); if (R.q && !(R.q.by < R.p.length)) R.q = null;
+R.c = R.c.map(c => Array.isArray(c) && c.length && c.every(k => BK[k]) ? c : null); R.u = R.u.filter(k => BK[k]); if (!R.w || typeof R.w !== 'object' || Array.isArray(R.w)) R.w = {}; R.p = (Array.isArray(R.p) && R.p.length ? R.p : [idx(4, 4)]).slice(0, 5); if (R.q && !(R.q.by < R.p.length)) R.q = null;
 const save = () => { try { const o = localStorage.getItem(KEY), n = JSON.stringify(R); if (o === n) return; if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, n); } catch (e) {} };
 const land = i => !!R.c[i], lands = () => R.c.reduce((a, c, i) => c ? [...a, i] : a, []), top = i => R.c[i][R.c[i].length - 1];
 const stackN = i => R.c[i].filter((k, j) => j > 0 && kind(k) !== 'f').length, near = i => { const [x, y] = xy(i); return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < N && b < N).map(([a, b]) => idx(a, b)); };
@@ -55,7 +55,7 @@ function column(u, v, col, id, isNew) {
 /*FRIENDS*/
 // 手札の 小さな 絵
 function icon(k) {
-  if (k === 'del') return '<svg viewBox="0 0 46 42" aria-hidden="true"><path d="M8 28L24 12L38 26L26 38H14Z" fill="#ff9db0"/><path d="M8 28L18 18L30 30L26 38H14Z" fill="#fff"/><path d="M8 28L24 12L38 26L26 38H14Z" fill="none" stroke="#5a4a52" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+  if (k === 'del') return '<svg viewBox="0 0 46 42" aria-hidden="true"><g transform="rotate(40 23 21)"><rect x="20.5" y="2" width="5" height="22" rx="1.5" fill="#d9a066"/><path d="M15.5 1.5H30.5V5H15.5Z" fill="#e5483f" stroke="#e5483f" stroke-width="3" stroke-linejoin="round"/><path d="M14 20H32V30Q31 38 23 43Q15 38 14 30Z" fill="#c3ccd6"/><path d="M23 22V41Q16 37 16 30V22Z" fill="#e3e9ef"/><path d="M14 20H32V30Q31 38 23 43Q15 38 14 30Z" fill="none" stroke="#7c8896" stroke-width="1.8" stroke-linejoin="round"/></g></svg>';
   if (k === 'ex') return '<svg viewBox="0 0 46 42" aria-hidden="true"><path d="M23 30L41 21L23 12L5 21Z" fill="#c8f0ff" stroke="#3f9acf" stroke-width="2" stroke-dasharray="4 3"/><path d="M23 4V26M12 15H34" stroke="#2fa84f" stroke-width="5" stroke-linecap="round"/></svg>';
   const o = Pz(0, 0, 0), s = kind(k) === 'f' ? column(0, 0, ['g', k], 7) : column(0, 0, [k], 7);
   return `<svg viewBox="${-HW - 2} ${kind(k) === 'f' && k === 't' ? -ZH * 4.2 : -ZH - 22} ${HW * 2 + 4} ${k === 't' ? ZH * 4.2 + HH * 2 + 4 : ZH + HH * 2 + 26}" aria-hidden="true">${s}</svg>`;
@@ -64,7 +64,7 @@ function icon(k) {
 // ---------- しまの 絵 ----------
 let rot = 0, tool = 'g', fresh1 = -1, sel = null, msgT = '';
 const view = (x, y) => [[x, y], [N - 1 - y, x], [N - 1 - x, N - 1 - y], [y, N - 1 - x]][rot];
-const isl = el('div', { className: 'isl' }), ms = el('p', { className: 'ms', ariaLive: 'polite' }), rqBox = el('div'), palBox = el('div', { className: 'pal' }), shopBox = el('div');
+const isl = el('div', { className: 'isl' }), ms = el('p', { className: 'ms', ariaLive: 'polite' }), rqBox = el('div'), palBox = el('div', { className: 'pal' }), digBox = el('div', { className: 'pal fix' }), shopBox = el('div');
 const exCand = () => tool !== 'ex' ? [] : R.c.map((c, i) => !c && near(i).some(land) ? i : -1).filter(i => i >= 0);
 function paint() {
   const cs = lands(), ex = exCand(), all = [...cs.map(i => [i, 0]), ...ex.map(i => [i, 1])].map(([i, e]) => { const [u, v] = view(...xy(i)); return { i, e, u, v }; }).sort((a, b) => a.u + a.v - b.u - b.v || a.u - b.u);
@@ -87,23 +87,28 @@ const H = h => { const d = document.createElement('div'); d.innerHTML = h; retur
 let hop = -1, happy = -1;
 const tell = (t, c = '') => { ms.className = 'ms ' + c; ms.textContent = t; };
 
-// ---------- ブロックを おく・けす ----------
+// ---------- ブロックを おく・ほる ----------
 // おねがいの 数は、おねがいを きいてから 置いた 数から けした 数を ひく
 const cnt = (k, n) => { if (R.q && R.q.c) R.q.c[k] = (R.q.c[k] || 0) + n; };
+// かえる 前の ものを 1 つ おぼえる。自分で もとの ものに もどした ときは、わすれる。くさは、ほれば いつも 出るので おぼえない
+const forget = (i, x) => { if (R.w[i]) { delete R.w[i][x]; if (!Object.keys(R.w[i]).length) delete R.w[i]; } };
+const under = (i, x, t, k) => { if (t === 'g' || (R.w[i] || {})[x] === k) forget(i, x); else (R.w[i] = R.w[i] || {})[x] = t; };
 function put(i, k) {
   const col = R.c[i], t = top(i), tk = kind(t), ty = kind(k);
-  if (tk === 'f') { if (ty !== 'f') return tell('はなや きの うえには、のせられないよ。', 'ng'); if (t === k) return tell(''); cnt(t, -1); col[col.length - 1] = k; cnt(k, 1); return true; }
-  if ((ty === 'g' || ty === 'w') && col.length === 1) { if (t === k) return tell(''); cnt(t, -1); col[0] = k; cnt(k, 1); return true; }
+  if (tk === 'f') { if (ty !== 'f') return tell('はなや きの うえには、のせられないよ。', 'ng'); if (t === k) return tell(''); under(i, 'f', t, k); cnt(t, -1); col[col.length - 1] = k; cnt(k, 1); return true; }
+  if ((ty === 'g' || ty === 'w') && col.length === 1) { if (t === k) return tell(''); under(i, 'g', t, k); cnt(t, -1); col[0] = k; cnt(k, 1); return true; }
   if (ty === 'w') return tell('みずは、じめんにだけ おけるよ。', 'ng');
   if (tk === 'w') return tell('みずの うえには、おけないよ。', 'ng');
   if (ty !== 'f' && col.length >= MAXH) return tell('これいじょう たかく できないよ。', 'ng');
   col.push(k); cnt(k, 1); return true;
 }
-function erase(i) {
-  const col = R.c[i];
-  if (col.length > 1) { cnt(col.pop(), -1); return true; }
-  if (col[0] !== 'g') { cnt(col[0], -1); col[0] = 'g'; cnt('g', 1); return true; }
-  return tell('ここは もう けせないよ。', 'ng');
+// スコップ。つんだ ものは 上から とる。かえた 地面や 花は、1 つ前の ものが 出てくる。もう いちど ほると、地面は くさに、花は なくなる
+function dig(i) {
+  const col = R.c[i], t = top(i), w = R.w[i] || {}, f = kind(t) === 'f', old = f ? w.f : col.length === 1 ? w.g : null, b = BK[old] && old !== t ? old : null;
+  if (!b && !f && col.length === 1 && t === 'g') return tell('ここは もう ほれないよ。', 'ng');
+  forget(i, f ? 'f' : col.length === 1 ? 'g' : ''); cnt(col.pop(), -1);
+  if (b || !col.length) { col.push(b || 'g'); cnt(top(i), 1); }
+  return b ? `したから 「${nm(b)}」が でて きたよ。` : true;
 }
 // 島の 広さが 足りていれば、つぎの なかまを よぶ。i は 立つ マス
 function arrive(i) {
@@ -124,8 +129,8 @@ isl.addEventListener('click', e => {
   if (p) { const j = +p.dataset.p; hop = j; const t = R.q && R.q.by === j && !R.q.ok ? R.q.text : one(FR[j][6]); tell(`${FR[j][0]}「${t}」`); say(t); paint(); setTimeout(() => { hop = -1; stepAside(j); save(); paint(); }, 900); return; }
   if (x) { if (grow(+x.dataset.e)) { save(); draw(); } return; }
   if (!c) return; const i = +c.dataset.i;
-  const ok = tool === 'del' ? erase(i) : tool === 'ex' ? tell('うみの マスを おすと、しまが ひろがるよ。') : put(i, tool);
-  if (ok === true) { fresh1 = tool === 'del' ? -1 : i; tone(tool === 'del' ? [330] : [520 + R.c[i].length * 60]); tell(''); save(); paint(); }
+  const ok = tool === 'del' ? dig(i) : tool === 'ex' ? tell('うみの マスを おすと、しまが ひろがるよ。') : put(i, tool);
+  if (ok) { fresh1 = tool === 'del' && ok === true ? -1 : i; tone(tool === 'del' ? ok === true ? [330] : [330, 440] : [520 + R.c[i].length * 60]); tell(ok === true ? '' : ok); save(); paint(); }
 });
 
 // ---------- おねがい ----------
@@ -238,8 +243,9 @@ function request() {
 
 // ---------- 手札・みせ ----------
 function palette() {
-  const ks = [...R.u, 'del', 'ex'];
-  palBox.replaceChildren(...ks.map(k => el('button', { ariaPressed: tool === k, on: () => { tool = k; tell(k === 'ex' ? (R.st ? `ほし 1こで、しまが 1マス ひろがるよ。いま ほしは ${R.st}こ。` : 'ほしが あつまったら、しまを ひろげられるよ。') : k === 'del' ? 'おすと、いちばん うえの ブロックが きえるよ。' : ''); palette(); paint(); } }, H(icon(k)), k === 'del' ? 'けす' : k === 'ex' ? 'ひろげる' : nm(k))));
+  // スコップは いつも 見えるように、左に 固定する
+  const x = palBox.scrollLeft, b = k => el('button', { ariaPressed: tool === k, on: () => { tool = k; tell(k === 'ex' ? (R.st ? `ほし 1こで、しまが 1マス ひろがるよ。いま ほしは ${R.st}こ。` : 'ほしが あつまったら、しまを ひろげられるよ。') : k === 'del' ? 'おいた ものを おすと、ほって まえに もどせるよ。' : ''); palette(); paint(); } }, H(icon(k)), k === 'del' ? 'スコップ' : k === 'ex' ? 'ひろげる' : nm(k));
+  digBox.replaceChildren(b('del')); palBox.replaceChildren(...[...R.u, 'ex'].map(b)); palBox.scrollLeft = x;
 }
 function shop() {
   const left = SHOP.filter(k => !R.u.includes(k));
@@ -254,7 +260,7 @@ function rec() {
 function draw() { paint(); rqBox.replaceChildren(request()); palette(); shop(); friends(); rec(); }
 
 $('modes').hidden = $('lv').hidden = true;
-$('stage').replaceChildren(isl, palBox, ms, rqBox, frBox, shopBox, ov);
+$('stage').replaceChildren(isl, el('div', { className: 'hand' }, digBox, palBox), ms, rqBox, frBox, shopBox, ov);
 $('snd').setAttribute('aria-pressed', !!R.s);
 $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };
 let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R = fresh(); try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; tool = 'g'; draw(); };
