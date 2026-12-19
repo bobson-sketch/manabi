@@ -162,8 +162,16 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const RB = /([一-鿿々〆]+)\[([ぁ-ゖー]+)\]/g;
 const plain = t => String(t).replace(RB, '$1').replace(/ /g, '');
 let KANA = true;
+// 数で 変わる ふりがな。原稿は「${b}本[ほん]」のように 1 とおりで 書き、画面に 出す ときに 数に 合わせる（3本[ぼん]・15分[ふん]・5日間[かかん]・2人[ふたり]）。声は kazu が 直す
+const furi = t => String(t).replace(/(\d+)(本\[[ほぼぽ]ん|分\[[ふぷ]ん|人\[にん|日間\[にちかん|日\[にち)\]/g, (m, a, u) => {
+  const n = +a, d = n % 10, k = u[0], q = r => a + u.slice(0, u.indexOf('[') + 1) + r + ']';
+  if (k === '本') return q(d === 3 || n && n % 1000 === 0 ? 'ぼん' : [0, 1, 6, 8].includes(d) ? 'ぽん' : 'ほん');
+  if (k === '分') return q([2, 5, 7, 9].includes(d) ? 'ふん' : 'ぷん');
+  if (k === '人') return n === 1 ? q('ひとり') : n === 2 ? q('ふたり') : m;
+  return !KANA && (n > 1 && n < 11 || [14, 20, 24].includes(n)) ? q(u.startsWith('日間') ? 'かかん' : 'か') : m;
+});
 function tx(t) {
-  t = String(t); if (KANA) return [t.replace(RB, '$2')];
+  t = furi(t); if (KANA) return [t.replace(RB, '$2')];
   const out = []; let i = 0; t = t.replace(/(?<![A-Za-z0-9']) | (?![A-Za-z0-9'])/g, m => '').replace(/([A-Za-z']) ?(?=[0-9])/g, '$1 ');
   for (const m of t.matchAll(RB)) { if (m.index > i) out.push(t.slice(i, m.index)); out.push(el('ruby', {}, m[1], el('rt', {}, m[2]))); i = m.index + m[0].length; }
   if (i < t.length) out.push(t.slice(i)); return out;
