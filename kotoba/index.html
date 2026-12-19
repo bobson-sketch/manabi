@@ -171,7 +171,25 @@ const koe = t => { t = String(t); return /[ 　、。？！?!「]/.test(t.trim()
 // 声がひらがなのままだと読みちがえることばは、カタカナで渡す。「じてんしゃ」は、文の切れ目に来ると「じてんしや」と読まれる
 const KAKI = [[/じてんしゃ/g, 'ジテンシャ']];
 // 絵文字は 声に しない（国旗の絵文字は「中国の国旗」のように 名前を 読まれる）
-const spoken = t => KAKI.reduce((s, [a, b]) => s.replace(a, b), koe(String(t).replace(RB, '$2'))).replace(/[\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]|\p{Extended_Pictographic}/gu, '').replace(/ /g, '');
+// 数字と 数え方は、読みを かなにして 渡す。「1こ」は、文の 中だと「いちこ」と 読まれる（ほかに 2つ・1ぽん・1ぷん・1ひとり・3ひき など）。読みが 変わる ものだけ 直す
+const kazu = (() => {
+  const D = ['', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう'], DAY = { 2: 'ふつか', 3: 'みっか', 4: 'よっか', 5: 'いつか', 6: 'むいか', 7: 'なのか', 8: 'ようか', 9: 'ここのか', 10: 'とおか', 14: 'じゅうよっか', 20: 'はつか', 24: 'にじゅうよっか' };
+  const H = [, 'ひゃく', 'にひゃく', 'さんびゃく', 'よんひゃく', 'ごひゃく', 'ろっぴゃく', 'ななひゃく', 'はっぴゃく', 'きゅうひゃく'], S = [, 'せん', 'にせん', 'さんぜん', 'よんせん', 'ごせん', 'ろくせん', 'ななせん', 'はっせん', 'きゅうせん'];
+  const yomi = n => (S[Math.floor(n / 1000)] || '') + (H[Math.floor(n / 100) % 10] || '') + (n % 100 >= 10 ? (n % 100 >= 20 ? D[Math.floor(n / 10) % 10] : '') + 'じゅう' : '') + D[n % 10];
+  // つまる 音。six は、6 と 100 も つまるか
+  const tsu = (n, six) => { const y = yomi(n), d = n % 10; return d === 1 ? y.replace(/いち$/, 'いっ') : d === 6 && six ? y.replace(/ろく$/, 'ろっ') : d === 8 ? y.replace(/はち$/, 'はっ') : d ? '' : n % 100 ? y.replace(/じゅう$/, 'じゅっ') : n % 1000 && six ? y.replace(/く$/, 'っ') : ''; };
+  const h = (n, a) => { const p = { ひ: 'ぴ', ほ: 'ぽ', は: 'ぱ', ふ: 'ぷ' }[a[0]] + a.slice(1), b = { ひ: 'び', ほ: 'ぼ', は: 'ば', ふ: 'ぷ' }[a[0]] + a.slice(1), t = tsu(n, true), d = n % 10; return t ? t + p : yomi(n) + (d === 3 || n % 1000 === 0 ? b : d === 4 && a === 'ふん' ? p : a); };
+  const last = (n, o) => o[n % 10] ? yomi(n - n % 10) + o[n % 10] : '';
+  const R = [
+    [/^(こ|かい)/, (n, u) => tsu(n, true) && tsu(n, true) + u], [/^(さつ|さい|しゅう|そく)/, (n, u) => tsu(n) && tsu(n) + u],
+    [/^[ひびぴ]き/, n => h(n, 'ひき')], [/^[ほぼぽ]ん/, n => h(n, 'ほん')], [/^(はい|ぱい)/, n => h(n, 'はい')], [/^[ふぷ]ん/, n => h(n, 'ふん')],
+    [/^ひとり/, n => n === 1 && 'ひとり'], [/^ふたり/, n => n === 2 && 'ふたり'], [/^にん/, n => n === 1 ? 'ひとり' : n === 2 ? 'ふたり' : last(n, { 4: 'よ' }) && last(n, { 4: 'よ' }) + 'にん'],
+    [/^にち/, n => DAY[n]], [/^はこ/, n => n < 3 && ['', 'ひと', 'ふた'][n] + 'はこ'], [/^(えん|ねん)/, (n, u) => last(n, { 4: 'よ' }) && last(n, { 4: 'よ' }) + u], [/^つ/, n => n < 10 && [, 'ひとつ', 'ふたつ', 'みっつ', 'よっつ', 'いつつ', 'むっつ', 'ななつ', 'やっつ', 'ここのつ'][n]], [/^(じかん|じ)/, (n, u) => last(n, { 4: 'よ', 7: 'しち', 9: 'く' }) && last(n, { 4: 'よ', 7: 'しち', 9: 'く' }) + u]
+  ];
+  const X = /(^|[^\d.,])(\d{1,4})(こ|かい|さつ|さい|しゅう|そく|[ひびぴ]き|[ほぼぽ]ん|はい(?=[ずぶのをにではも 、。]|$)|ぱい|[ふぷ]ん|ひとり|ふたり|にん|にち|はこ|えん(?![ぴそじ])|ねん|つ(?![づっ])|じかん|じ(?=[はの、。 にをでもが]|から|まで|ごろ|$))/g;
+  return t => String(t).replace(X, (m, a, n, u) => { const r = +n && R.find(([x]) => x.test(u))[1](+n, u); return r ? a + r : m; });
+})();
+const spoken = t => KAKI.reduce((s, [a, b]) => s.replace(a, b), koe(kazu(String(t).replace(RB, '$2')))).replace(/[\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]|\p{Extended_Pictographic}/gu, '').replace(/ /g, '');
 function say(t, lang = 'ja-JP') { try { speechSynthesis.cancel(); if (!R.s || !touched || !t) return; const u = new SpeechSynthesisUtterance(spoken(t)); u.lang = lang; u.rate = .95; speechSynthesis.speak(u); } catch (e) {} }
 function tone(fs) {
   if (!R.s) return;
