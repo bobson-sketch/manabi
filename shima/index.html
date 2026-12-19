@@ -452,26 +452,31 @@ let hop = -1, happy = -1;
 const tell = (t, c = '') => { ms.className = 'ms ' + c; ms.textContent = t; };
 
 // ---------- ブロックを おく・ほる ----------
-// おねがいの 数は、おねがいを きいてから 置いた 数から けした 数を ひく
-const cnt = (k, n) => { if (R.q && R.q.c) R.q.c[k] = (R.q.c[k] || 0) + n; };
+// おねがいの 数は、おねがいを きいてから 置いて、いまも のこっている 数。マスごとに 数えるので、前から あった ものを 掘っても へらない
+// c[k] は マスごとに 数える 前の 版の 記録。マイナスなら 0 と みる
+const cnt = (k, n, i) => { const c = R.q && R.q.c; if (!c) return; if (n < 0 && !c[k + i]) { if (c[k] > 0) c[k] -= 1; return; } c[k + i] = (c[k + i] || 0) + n; };
+// 上から かえた とき、あたらしく おいた ものだったかを おぼえる（r）。掘って 出てきたら、そのときだけ 数え なおす
+const cover = (t, i) => { const c = R.q && R.q.c; if (c) c[t + i + 'r'] = c[t + i] ? 1 : 0; cnt(t, -1, i); };
+const placed = k => { const c = R.q.c || {}; return R.c.reduce((a, _, i) => a + (c[k + i] || 0), Math.max(0, c[k] || 0)); };
 // かえる 前の ものを 1 つ おぼえる。自分で もとの ものに もどした ときは、わすれる。くさは、ほれば いつも 出るので おぼえない
 const forget = (i, x) => { if (R.w[i]) { delete R.w[i][x]; if (!Object.keys(R.w[i]).length) delete R.w[i]; } };
 const under = (i, x, t, k) => { if (t === 'g' || (R.w[i] || {})[x] === k) forget(i, x); else (R.w[i] = R.w[i] || {})[x] = t; };
 function put(i, k) {
   const col = R.c[i], t = top(i), tk = kind(t), ty = kind(k);
-  if (tk === 'f') { if (ty !== 'f') return tell('はなや きの うえには、のせられないよ。', 'ng'); if (t === k) return tell(''); under(i, 'f', t, k); cnt(t, -1); col[col.length - 1] = k; cnt(k, 1); return true; }
-  if ((ty === 'g' || ty === 'w') && col.length === 1) { if (t === k) return tell(''); under(i, 'g', t, k); cnt(t, -1); col[0] = k; cnt(k, 1); return true; }
+  if (tk === 'f') { if (ty !== 'f') return tell('はなや きの うえには、のせられないよ。', 'ng'); if (t === k) return tell(''); under(i, 'f', t, k); cover(t, i); col[col.length - 1] = k; cnt(k, 1, i); return true; }
+  if ((ty === 'g' || ty === 'w') && col.length === 1) { if (t === k) return tell(''); under(i, 'g', t, k); cover(t, i); col[0] = k; cnt(k, 1, i); return true; }
   if (ty === 'w') return tell('みずは、じめんにだけ おけるよ。', 'ng');
   if (tk === 'w') return tell('みずの うえには、おけないよ。', 'ng');
   if (ty !== 'f' && col.length >= MAXH) return tell('これいじょう たかく できないよ。', 'ng');
-  col.push(k); cnt(k, 1); return true;
+  col.push(k); cnt(k, 1, i); return true;
 }
 // スコップ。つんだ ものは 上から とる。かえた 地面や 花は、1 つ前の ものが 出てくる。もう いちど ほると、地面は くさに、花は なくなる
 function dig(i) {
   const col = R.c[i], t = top(i), w = R.w[i] || {}, f = kind(t) === 'f', old = f ? w.f : col.length === 1 ? w.g : null, b = BK[old] && old !== t ? old : null;
   if (!b && !f && col.length === 1 && t === 'g') return tell('ここは もう ほれないよ。', 'ng');
-  forget(i, f ? 'f' : col.length === 1 ? 'g' : ''); cnt(col.pop(), -1);
-  if (b || !col.length) { col.push(b || 'g'); cnt(top(i), 1); }
+  forget(i, f ? 'f' : col.length === 1 ? 'g' : ''); cnt(col.pop(), -1, i);
+  if (b || !col.length) col.push(b || 'g');
+  if (b && R.q && R.q.c && R.q.c[b + i + 'r']) cnt(b, 1, i);
   return b ? `したから 「${nm(b)}」が でて きたよ。` : true;
 }
 // 島の 広さが 足りていれば、つぎの なかまを よぶ。i は 立つ マス
@@ -528,7 +533,7 @@ function make(t, o, lv) {
     let p; do p = Array.from({ length: h }, () => Array.from({ length: w }, () => pick(a))); while (!a.every(k => p.flat().includes(k)));
     return hasPat(p) ? null : { p, text: 'この かたちを しまに つくってね。むきは どっちでも いいよ。' };
   }
-  if (t === 'farm') { const a = ri(2, 4), b = ri(2, 4), c = ri(2, 6); return a * b > 12 || isRect(i => top(i) === 'd', a, b) ? null : { a, b, c, text: `はたけを たて ${a}マス、よこ ${b}マスの しかくに してね。`, ask: `はたけ 1マスで トマトが ${c}こ とれるよ。ぜんぶで なんこ とれる？`, ans: a * b * c, hint: `はたけは ${a}×${b}で ${a * b}マス。1マスに ${c}こずつ だよ。`, how: `${a}×${b}＝${a * b}、${a * b}×${c}＝${a * b * c}` }; }
+  if (t === 'farm') { const a = ri(2, 4), b = ri(2, 4), c = ri(2, 6); return a * b > 12 || isRect(i => top(i) === 'd', a, b) ? null : { a, b, u: c, text: `はたけを たて ${a}マス、よこ ${b}マスの しかくに してね。`, ask: `はたけ 1マスで トマトが ${c}こ とれるよ。ぜんぶで なんこ とれる？`, ans: a * b * c, hint: `はたけは ${a}×${b}で ${a * b}マス。1マスに ${c}こずつ だよ。`, how: `${a}×${b}＝${a * b}、${a * b}×${c}＝${a * b * c}` }; }
   if (t === 'wall') { const m = R.u.includes('r') ? 'r' : 'k', a = ri(2, 3), b = ri(3, 5); return wallOk(m, a, b) ? null : { m, a, b, text: `${nm(m)}で まっすぐな かべを つくってね。よこ ${b}マス、たかさ ${a}だん。`, ask: `${nm(m)}は ぜんぶで なんこ つかった？`, ans: a * b, hint: `1だんに ${b}こ。それが ${a}だん あるよ。`, how: `${b}×${a}＝${a * b}` }; }
   if (t === 'row') { const r = ri(2, 3), k = ri(3, 4), n = r * k, x = o === 't' ? 'き' : 'はな'; return isRect(rowOf(o), r, k) ? null : { o, r, k, n, text: `${x}を ${n}こ、${r}れつに おなじ かずずつ ならべて うえてね。`, ask: '1れつに なんこ うえた？', ans: k, hint: `${n}こを ${r}つに おなじ かずずつ わけると？`, how: `${n}÷${r}＝${k}` }; }
 }
@@ -546,7 +551,7 @@ function gen() {
 }
 function check() {
   const q = R.q; let ok = false, why = '';
-  if (q.t === 'cnt') { const n = q.c[q.k] || 0; ok = n === q.n; why = n > q.n ? `${q.n}こより おおいみたい。かぞえて みよう。` : `${q.n}こに たりないみたい。かぞえて みよう。`; }
+  if (q.t === 'cnt') { const n = placed(q.k); ok = n === q.n; why = `あたらしく おいたのは ${n}こ だよ。${q.n}こ${n > q.n ? 'より おおいね。' : 'には たりないね。'}`; }
   if (q.t === 'tow') { ok = lands().some(i => stackN(i) === q.n); why = `${q.n}こ つみあげた とうが みつからないよ。いちばん したの じめんは かぞえないよ。`; }
   if (q.t === 'tows') { const n = lands().filter(i => stackN(i) === q.a).length; ok = n === q.b; why = n > q.b ? `${q.a}こ つんだ とうが、${q.b}つより おおいみたい。` : `${q.a}こ つんだ とうが、${q.b}つに たりないみたい。`; }
   if (q.t === 'pat') { ok = hasPat(q.p); why = 'おなじ かたちが みつからないよ。いろと ならびを よく みてね。'; }
@@ -593,7 +598,7 @@ function answer(v, b) {
   if (q.miss === 1) { tell('ヒント: ' + q.hint, 'ng'); say(q.hint); save(); return; }
   tell(`こたえは ${q.ans}。${q.how}`, 'ng'); say(`こたえは ${q.ans}`); save(); rqBox.querySelectorAll('.qa button').forEach(x => { x.disabled = true; if (+x.textContent === q.ans) x.classList.add('ok'); }); setTimeout(() => done(), 2600);
 }
-const choices = q => { const a = q.ans, c = new Set([a]); for (const v of shuffle([a + 1, a - 1, a + q.c || a + 2, q.a && q.b ? (q.a + q.b) * (q.c || 1) : a + 3, a * 2, a + 10, a - 2, q.a ? q.a * q.b : a + 4, q.n || a + 5])) if (v > 0 && Number.isInteger(v) && c.size < 4) c.add(v); return shuffle([...c]); };
+const choices = q => { const a = q.ans, c = new Set([a]); for (const v of shuffle([a + 1, a - 1, a + q.u || a + 2, q.a && q.b ? (q.a + q.b) * (q.u || 1) : a + 3, a * 2, a + 10, a - 2, q.a ? q.a * q.b : a + 4, q.n || a + 5])) if (v > 0 && Number.isInteger(v) && c.size < 4) c.add(v); return shuffle([...c]); };
 // かたちの 見本
 const patPic = p => { let s = '', cells = []; p.forEach((row, y) => row.forEach((k, x) => cells.push([x, y, k]))); cells.sort((a, b) => a[0] + a[1] - b[0] - b[1]); for (const [x, y, k] of cells) s += column(x, y, kind(k) === 'f' ? ['g', k] : [k], x * 7 + y); const w = p[0].length, h = p.length; const y0 = p.flat().includes('t') ? ZH * 4 + 10 : ZH + 30; return `<svg viewBox="${-h * HW - 10} ${-y0} ${(w + h) * HW + 20} ${(w + h) * HH + y0 + 14}" aria-hidden="true">${s}</svg>`; };
 function request() {
