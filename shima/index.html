@@ -20,7 +20,7 @@
 main *{word-break:keep-all;overflow-wrap:anywhere}
 .isl{position:relative;border-radius:22px;overflow:hidden;background:#a8e4ff;touch-action:manipulation}.isl>svg{display:block;width:100%;height:auto;aspect-ratio:1/.86}
 .isl .c{cursor:pointer}.isl .pop{transform-box:fill-box;transform-origin:50% 100%;animation:pp .28s ease-out}@keyframes pp{0%{transform:translateY(-14px) scale(.7);opacity:.2}70%{transform:translateY(2px) scale(1.04)}}
-.isl .py{cursor:pointer}.isl .py>g{transform-box:fill-box;transform-origin:50% 100%;animation:by 2.2s ease-in-out infinite}.isl .py.hop>g{animation:hp .6s ease-in-out}@keyframes by{50%{transform:scale(1.04,.95)}}@keyframes hp{30%{transform:translateY(-22px) scale(.92,1.08)}60%{transform:scale(1.1,.88)}}
+.isl .py{cursor:pointer}.isl .an{transform-box:fill-box;transform-origin:50% 100%;animation:by 2.2s ease-in-out infinite}.isl .py.hop .an{animation:hp .6s ease-in-out}@keyframes by{50%{transform:scale(1.04,.95)}}@keyframes hp{30%{transform:translateY(-22px) scale(.92,1.08)}60%{transform:scale(1.1,.88)}}
 .isl .ex{cursor:pointer;animation:ex 1.4s ease-in-out infinite}@keyframes ex{50%{opacity:.55}}
 .tb{position:absolute;right:8px;top:8px;display:flex;gap:6px}.tb button{min-width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.88);color:#1d3a4a;font-weight:900;font-size:15px;padding:0 10px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .st{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.9);color:#1d3a4a;border-radius:14px;padding:6px 12px;font-weight:900;font-size:18px;line-height:1.3}.st i{font-style:normal;color:#f2a81e}
@@ -35,7 +35,12 @@ main *{word-break:keep-all;overflow-wrap:anywhere}
 .sw2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700}.sw2 button{border-radius:12px;background:var(--card);padding:6px 10px;font-weight:700;font-size:14px}.sw2 button[aria-pressed=true]{background:var(--go);color:var(--got)}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.wk div{background:var(--paper);color:var(--ink);border-radius:10px;padding:4px 0;font-size:13px;font-weight:700;line-height:1.3}.wk b{display:block;font-size:17px}.wk .full{background:#ffe27a;color:#3a2b00}
 .yay{animation:yy .7s ease-out}@keyframes yy{40%{transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.isl .py>g,.isl .ex{animation:none}}
+.rq svg{height:78px}
+.sec{margin-top:12px}.frs{display:grid;gap:8px}.fr{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border-radius:16px;background:var(--card);padding:6px 12px 6px 6px;width:100%}.fr svg{width:66px;height:80px;display:block}.fr b{display:block;font-size:18px;font-weight:900;line-height:1.3}.fr b i{font-style:normal;font-size:12px;font-weight:700;background:#ffe27a;color:#3a2b00;border-radius:8px;padding:1px 8px;margin-left:8px}.fr small{display:block;font-size:13px;font-weight:700;color:var(--soft);line-height:1.4}.fr u{display:block;height:9px;border-radius:5px;background:var(--chip);margin:4px 0 2px;overflow:hidden;text-decoration:none}.fr s{display:block;height:100%;background:#5fc98a;border-radius:5px;text-decoration:none}.fr.no svg{filter:brightness(0);opacity:.28}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(10,40,60,.78);display:grid;place-items:center;padding:16px}.ob{width:min(100%,380px);background:var(--paper);border-radius:26px;padding:16px;text-align:center;max-height:100%;overflow:auto}.ob p{margin:0 0 10px;font-weight:700;font-size:17px;line-height:1.45}.ob .t{font-weight:900;font-size:22px;margin:8px 0 4px}.ob .bt{width:100%}
+.mo{position:relative;height:230px;border-radius:20px;overflow:hidden;background:#a8e4ff}.mo .a,.mo .b{position:absolute;inset:8px 0 6px;display:grid;place-items:center}.mo svg{height:212px;width:auto;display:block}.mo .ry{position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 12deg,transparent 12deg 30deg);animation:ry 14s linear infinite}@keyframes ry{to{transform:rotate(360deg)}}
+.mo.ev .a{animation:ea 1.5s ease-in forwards}.mo.ev .b{animation:eb .7s 1.4s ease-out both}@keyframes ea{0%{filter:none}40%{transform:scale(.94)}70%{filter:brightness(3) saturate(0);transform:scale(1.06)}95%{filter:brightness(9) saturate(0);transform:scale(1.18);opacity:1}to{opacity:0;filter:brightness(9) saturate(0)}}@keyframes eb{0%{filter:brightness(9) saturate(0);transform:scale(1.2);opacity:0}45%{opacity:1;transform:scale(.94)}to{filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.isl .an,.isl .ex,.mo .ry,.mo.ev .a,.mo.ev .b{animation:none!important}.mo.ev .a{display:none}}
 :root{color-scheme:light dark;--ok:light-dark(#087a4c,#6fdca6);--ng:light-dark(#b4372b,#ff9d8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -99,7 +104,7 @@ main{padding-top:10px;padding-bottom:16px;display:grid;gap:10px;grid-template-co
 main *{word-break:keep-all;overflow-wrap:anywhere}
 .isl{position:relative;border-radius:22px;overflow:hidden;background:#a8e4ff;touch-action:manipulation}.isl>svg{display:block;width:100%;height:auto;aspect-ratio:1/.86}
 .isl .c{cursor:pointer}.isl .pop{transform-box:fill-box;transform-origin:50% 100%;animation:pp .28s ease-out}@keyframes pp{0%{transform:translateY(-14px) scale(.7);opacity:.2}70%{transform:translateY(2px) scale(1.04)}}
-.isl .py{cursor:pointer}.isl .py>g{transform-box:fill-box;transform-origin:50% 100%;animation:by 2.2s ease-in-out infinite}.isl .py.hop>g{animation:hp .6s ease-in-out}@keyframes by{50%{transform:scale(1.04,.95)}}@keyframes hp{30%{transform:translateY(-22px) scale(.92,1.08)}60%{transform:scale(1.1,.88)}}
+.isl .py{cursor:pointer}.isl .an{transform-box:fill-box;transform-origin:50% 100%;animation:by 2.2s ease-in-out infinite}.isl .py.hop .an{animation:hp .6s ease-in-out}@keyframes by{50%{transform:scale(1.04,.95)}}@keyframes hp{30%{transform:translateY(-22px) scale(.92,1.08)}60%{transform:scale(1.1,.88)}}
 .isl .ex{cursor:pointer;animation:ex 1.4s ease-in-out infinite}@keyframes ex{50%{opacity:.55}}
 .tb{position:absolute;right:8px;top:8px;display:flex;gap:6px}.tb button{min-width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.88);color:#1d3a4a;font-weight:900;font-size:15px;padding:0 10px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .st{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.9);color:#1d3a4a;border-radius:14px;padding:6px 12px;font-weight:900;font-size:18px;line-height:1.3}.st i{font-style:normal;color:#f2a81e}
@@ -114,7 +119,12 @@ main *{word-break:keep-all;overflow-wrap:anywhere}
 .sw2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700}.sw2 button{border-radius:12px;background:var(--card);padding:6px 10px;font-weight:700;font-size:14px}.sw2 button[aria-pressed=true]{background:var(--go);color:var(--got)}
 .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.wk div{background:var(--paper);color:var(--ink);border-radius:10px;padding:4px 0;font-size:13px;font-weight:700;line-height:1.3}.wk b{display:block;font-size:17px}.wk .full{background:#ffe27a;color:#3a2b00}
 .yay{animation:yy .7s ease-out}@keyframes yy{40%{transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.isl .py>g,.isl .ex{animation:none}}
+.rq svg{height:78px}
+.sec{margin-top:12px}.frs{display:grid;gap:8px}.fr{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border-radius:16px;background:var(--card);padding:6px 12px 6px 6px;width:100%}.fr svg{width:66px;height:80px;display:block}.fr b{display:block;font-size:18px;font-weight:900;line-height:1.3}.fr b i{font-style:normal;font-size:12px;font-weight:700;background:#ffe27a;color:#3a2b00;border-radius:8px;padding:1px 8px;margin-left:8px}.fr small{display:block;font-size:13px;font-weight:700;color:var(--soft);line-height:1.4}.fr u{display:block;height:9px;border-radius:5px;background:var(--chip);margin:4px 0 2px;overflow:hidden;text-decoration:none}.fr s{display:block;height:100%;background:#5fc98a;border-radius:5px;text-decoration:none}.fr.no svg{filter:brightness(0);opacity:.28}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(10,40,60,.78);display:grid;place-items:center;padding:16px}.ob{width:min(100%,380px);background:var(--paper);border-radius:26px;padding:16px;text-align:center;max-height:100%;overflow:auto}.ob p{margin:0 0 10px;font-weight:700;font-size:17px;line-height:1.45}.ob .t{font-weight:900;font-size:22px;margin:8px 0 4px}.ob .bt{width:100%}
+.mo{position:relative;height:230px;border-radius:20px;overflow:hidden;background:#a8e4ff}.mo .a,.mo .b{position:absolute;inset:8px 0 6px;display:grid;place-items:center}.mo svg{height:212px;width:auto;display:block}.mo .ry{position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,255,255,.55) 0 12deg,transparent 12deg 30deg);animation:ry 14s linear infinite}@keyframes ry{to{transform:rotate(360deg)}}
+.mo.ev .a{animation:ea 1.5s ease-in forwards}.mo.ev .b{animation:eb .7s 1.4s ease-out both}@keyframes ea{0%{filter:none}40%{transform:scale(.94)}70%{filter:brightness(3) saturate(0);transform:scale(1.06)}95%{filter:brightness(9) saturate(0);transform:scale(1.18);opacity:1}to{opacity:0;filter:brightness(9) saturate(0)}}@keyframes eb{0%{filter:brightness(9) saturate(0);transform:scale(1.2);opacity:0}45%{opacity:1;transform:scale(.94)}to{filter:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.isl .an,.isl .ex,.mo .ry,.mo.ev .a,.mo.ev .b{animation:none!important}.mo.ev .a{display:none}}
 
 </style>
 </head>
@@ -128,7 +138,7 @@ main *{word-break:keep-all;overflow-wrap:anywhere}
 <section class="rec" id="rec"></section>
 </main>
 <footer class="foot"><details><summary>おうちの方へ</summary>
-<p>小さな島にブロックを置いて、自由に作る遊びです。島に住む「ぽよ」から「おねがい」が届き、かなえると星がもらえます。星で島を 1 マスずつ広げたり、新しいブロックを増やしたりできます。</p>
+<p>小さな島にブロックを置いて、自由に作る遊びです。島に住む「ぽよ」から「おねがい」が届き、かなえると星がもらえます。星で島を 1 マスずつ広げたり、新しいブロックを増やしたりできます。島が広がると、好きなもののちがう なかまが来ます（全部で 5 匹）。おねがいを 3 回・8 回・15 回かなえた なかまは、進化して姿が変わります。</p>
 <p>おねがいは 2 つのむずかしさから選べます。「年長〜1年生」は、数をかぞえて置く・同じ形を作る・積み上げる。「3年生」は、畑を縦横の数で作って全部の数を考える（かけ算）、れんがの壁の数、花を同じ数ずつ並べる（わり算）です。</p>
 <p>おねがいを 1 日 3 つかなえると、スタンプが 1 こもらえます。</p>
 
@@ -301,17 +311,16 @@ const BK = {
   fr: ['あかい はな', '#ff6a7a', '', '', 'f'], fy: ['きいろい はな', '#ffd23c', '', '', 'f'], fb: ['あおい はな', '#6fa8ff', '', '', 'f'], t: ['き', '#5cbf6a', '', '', 'f']
 };
 const START = ['g', 's', 'd', 'w', 'k', 'fr', 'fy', 't'], SHOP = ['r', 'i', 'fb', 'h', 'y'];
-// しまの なかま。島が 広がると ふえる
-const FR = [['ぽよ', '#8fd8f0', '#6fbfe0'], ['もも', '#ffb8cc', '#f09ab4'], ['きぃ', '#ffe27a', '#f2c84a'], ['りいふ', '#a8e890', '#86d070'], ['るり', '#c8b0f8', '#ab90ec']];
 const kind = k => BK[k][4], idx = (x, y) => y * N + x, xy = i => [i % N, Math.floor(i / N)];
 
 // ---------- 記録 ----------
-// c: 81 マスの ブロックの つみかさね（下から。null は 海）、st: ほし、u: つかえる ブロック、q: いまの おねがい、d: { 日付: かなえた数 }、p: なかまの いる マス、lv: 1 か 3
-const fresh = () => { const c = Array(N * N).fill(null); for (let y = 2; y <= 6; y++) for (let x = 2; x <= 6; x++) c[idx(x, y)] = ['g']; c[idx(2, 2)].push('t'); c[idx(6, 3)].push('fy'); return { s: true, lv: 0, c, st: 0, u: [...START], q: null, d: {}, n: 0, p: [idx(4, 4)], lt: '', fc: 1 }; };
+// c: 81 マスの ブロックの つみかさね（下から。null は 海）、st: ほし、u: つかえる ブロック、q: いまの おねがい、d: { 日付: かなえた数 }、p: なかまの いる マス、lv: 1 か 3、e: なかまごとの かなえた数、sg: 見せた 進化の 段階、lb: さいごに たのんだ なかま
+const fresh = () => { const c = Array(N * N).fill(null); for (let y = 2; y <= 6; y++) for (let x = 2; x <= 6; x++) c[idx(x, y)] = ['g']; c[idx(2, 2)].push('t'); c[idx(6, 3)].push('fy'); return { s: true, lv: 0, c, st: 0, u: [...START], q: null, d: {}, n: 0, p: [idx(4, 4)], lt: '', lb: -1, e: [0, 0, 0, 0, 0], sg: [0, 0, 0, 0, 0] }; };
 R = fresh();
 const okR = v => v && Array.isArray(v.c) && v.c.length === N * N && Array.isArray(v.u) && v.d && typeof v.d === 'object';
-try { for (const k of [KEY, KEY + '.bak']) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (okR(v)) { R = { ...R, ...v }; break; } } } catch (e) {}
-R.c = R.c.map(c => Array.isArray(c) && c.length && c.every(k => BK[k]) ? c : null); R.u = R.u.filter(k => BK[k]);
+// 進化が なかった ころの 記録（e が ない）は、かなえた 数を はじめの ぽよの 分に する
+try { for (const k of [KEY, KEY + '.bak']) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (okR(v)) { R = { ...R, ...v }; if (!Array.isArray(v.e)) R.e = [+v.n || 0, 0, 0, 0, 0]; break; } } } catch (e) {}
+R.c = R.c.map(c => Array.isArray(c) && c.length && c.every(k => BK[k]) ? c : null); R.u = R.u.filter(k => BK[k]); R.p = (Array.isArray(R.p) && R.p.length ? R.p : [idx(4, 4)]).slice(0, 5); if (R.q && !(R.q.by < R.p.length)) R.q = null;
 const save = () => { try { const o = localStorage.getItem(KEY), n = JSON.stringify(R); if (o === n) return; if (o) localStorage.setItem(KEY + '.bak', o); localStorage.setItem(KEY, n); } catch (e) {} };
 const land = i => !!R.c[i], lands = () => R.c.reduce((a, c, i) => c ? [...a, i] : a, []), top = i => R.c[i][R.c[i].length - 1];
 const stackN = i => R.c[i].filter((k, j) => j > 0 && kind(k) !== 'f').length, near = i => { const [x, y] = xy(i); return [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < N && b < N).map(([a, b]) => idx(a, b)); };
@@ -346,9 +355,40 @@ function column(u, v, col, id, isNew) {
   });
   return s;
 }
-// ぽよ。100×100、足もとが 50 95
-const poyo = (c, d, face = 0) => E0(50, 95, 24, 6, 'rgba(0,0,0,.15)') + `<path d="M50 22Q48 10 54 4" fill="none" stroke="#4f9a3f" stroke-width="3" stroke-linecap="round"/><path d="M53 8Q64 -2 74 6Q64 16 53 8Z" fill="#7fd06a"/><path d="M50 12Q38 2 28 10Q38 18 50 12Z" fill="#9be07a"/><path d="M50 22Q82 22 86 62Q88 94 50 94Q12 94 14 62Q18 22 50 22Z" fill="${c}"/><path d="M24 52Q26 30 46 28Q32 36 30 54Z" fill="rgba(255,255,255,.6)"/>` + E0(36, 94, 9, 4, d) + E0(64, 94, 9, 4, d) + E0(20, 66, 5, 7, c) + E0(80, 66, 5, 7, c)
-  + (face === 1 ? '<path d="M33 58Q39 52 45 58M55 58Q61 52 67 58" fill="none" stroke="#26303c" stroke-width="4" stroke-linecap="round"/><path d="M42 66Q50 78 58 66Z" fill="#e85a6a"/>' : E0(39, 58, 5, 6.5, '#26303c') + E0(61, 58, 5, 6.5, '#26303c') + C0(40.6, 55.6, 1.8, '#fff') + C0(62.6, 55.6, 1.8, '#fff') + '<path d="M45 66Q50 72 55 66Z" fill="#e85a6a"/>') + E0(29, 67, 5.5, 3.4, 'rgba(255,120,150,.5)') + E0(71, 67, 5.5, 3.4, 'rgba(255,120,150,.5)');
+// ---------- なかま。5 匹 × 4 段階。100×100、足もとが 50 95。頭の かざりは 上に はみ出す ----------
+// [なまえ, からだ, 足, 花の 色, 来る ときの 島の 広さ, すきなもの, ひとりごと]
+const FR = [
+  ['ぽよ', '#8fd8f0', '#6fbfe0', '#ff9ac0', 25, 'なんでも', ['なにを つくろうかな？', 'ここ、すきだよ。', 'ぽよ〜ん']],
+  ['もも', '#ffb8cc', '#f09ab4', '#ff6f91', 30, 'おはな', ['おはな、いい におい。', 'みみが ぴこぴこ するよ。', 'はなばたけが みたいな。']],
+  ['きぃ', '#ffe27a', '#f2c84a', '#ff9a3c', 38, 'たかい とう', ['たかい ところが すき！', 'ぴぃ！', 'そらまで とどくかな？']],
+  ['りいふ', '#a8e890', '#86d070', '#fff3a0', 48, 'はたけと き', ['おやさい、そだつかな。', 'はっぱの かさだよ。', 'つちの においが すき。']],
+  ['るり', '#c8b0f8', '#ab90ec', '#7fd0ff', 60, 'かたちづくり', ['きらきらの しっぽだよ。', 'かたちを ならべるのが すき。', 'ほしが きれいだね。']]
+];
+// 段階の 名前と、その なかまの おねがいを かなえた 数
+const STG = ['め', 'つぼみ', 'はな', 'み'], UP = [0, 3, 8, 15], stageOf = n => UP.reduce((a, v, i) => n >= v ? i : a, 0);
+const P1 = (d, f, x = '') => `<path d="${d}" fill="${f}"${x}/>`, S1 = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const spark = (x, y, r, c = '#fff6b0') => P1(`M${x} ${y - r}L${x + r * .28} ${y - r * .28}L${x + r} ${y}L${x + r * .28} ${y + r * .28}L${x} ${y + r}L${x - r * .28} ${y + r * .28}L${x - r} ${y}L${x - r * .28} ${y - r * .28}Z`, c);
+// 頭の かざり。(50, 22) から 生える
+function plant(s, c) {
+  const G = '#7fd06a', D = '#4f9a3f', two = P1('M53 8Q64 -2 74 6Q64 16 53 8Z', G) + P1('M50 12Q38 2 28 10Q38 18 50 12Z', '#9be07a');
+  if (s === 0) return S1('M50 22Q48 10 54 4', D, 3) + two;
+  if (s === 1) return S1('M50 22V2', D, 3.4) + P1('M51 16Q64 6 76 13Q65 24 51 16Z', G) + P1('M49 16Q36 6 24 13Q35 24 49 16Z', '#9be07a') + P1('M50 -20Q64 -8 58 2Q50 8 42 2Q36 -8 50 -20Z', c) + P1('M50 -20Q54 -8 50 5Q46 -8 50 -20Z', 'rgba(255,255,255,.45)') + P1('M40 -2Q50 4 60 -2Q58 9 50 9Q42 9 40 -2Z', G);
+  if (s === 2) return S1('M50 24V6', D, 4) + P1('M51 20Q66 10 80 18Q66 30 51 20Z', G) + P1('M49 20Q34 10 20 18Q34 30 49 20Z', '#9be07a') + [0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="50" cy="-14" rx="8.5" ry="11.5" fill="${c}" stroke="rgba(255,255,255,.55)" stroke-width="1.4" transform="rotate(${i * 60} 50 0)"/>`).join('') + C0(50, 0, 9, '#ffd84a') + C0(47, -2, 1.6, '#e8a82a') + C0(53, -1, 1.6, '#e8a82a') + C0(50, 3.5, 1.6, '#e8a82a');
+  // み: 葉の かんむりに 実が 3 つ
+  return [14, 26, 38, 50, 62, 74, 86].map((x, i) => `<ellipse cx="${x}" cy="${17 + Math.abs(i - 3) * 2.6}" rx="10" ry="6" fill="${i % 2 ? '#9be07a' : '#6cc45a'}" transform="rotate(${(i - 3) * 13} ${x} ${17 + Math.abs(i - 3) * 2.6})"/>`).join('') + [[29, 4, 10], [71, 4, 10], [50, -6, 13]].map(([x, y, r]) => S1(`M${x} ${y - r + 2}q1 -5 4 -7`, D, 2.6) + C0(x, y, r, c) + E0(x - r * .35, y - r * .35, +(r * .3).toFixed(1), +(r * .2).toFixed(1), 'rgba(255,255,255,.75)')).join('') + spark(8, -10, 7) + spark(92, -14, 8) + spark(50, -30, 6);
+}
+function mon(j, s = 0, face = 0) {
+  const [, c, d, fl] = FR[j]; let back = '', front = '', up = 0;
+  if (j === 1) back = (s > 1 ? [[-2, 24], [2, 76]] : [[-1, 30], [1, 70]]).map(([q, x]) => `<g transform="rotate(${q * 16} ${x} 34)"><ellipse cx="${x}" cy="12" rx="10" ry="26" fill="${c}"/><ellipse cx="${x}" cy="13" rx="5" ry="18" fill="#ff8fae"/></g>`).join('') + C0(88, 80, 7, '#fff');
+  if (j === 2) { back = P1('M16 54Q-6 50 -3 70Q6 80 18 76Z', d) + P1('M84 54Q106 50 103 70Q94 80 82 76Z', d); front = P1('M41 64Q50 58 59 64Q56 75 50 76Q44 75 41 64Z', '#ff9a3c') + S1('M42 66Q50 69 58 66', '#d9741c', 1.8); }
+  if (j === 3) { up = -11; front = P1('M2 38Q12 4 50 4Q88 4 98 38Q84 26 72 34Q62 24 50 32Q38 24 28 34Q16 26 2 38Z', '#5fb84a') + S1('M50 6V28M50 10Q32 14 20 27M50 10Q68 14 80 27', '#3f8f34', 2.2); }
+  if (j === 4) { back = S1('M82 84Q100 84 98 66', d, 6) + P1('M98 44L102 55L114 55L105 62L108 74L98 67L88 74L91 62L82 55L94 55Z', '#ffe27a', ' stroke="#e8b83c" stroke-width="1.6" stroke-linejoin="round"'); front = P1('M24 34L17 14L37 25Z', '#fff3d0') + P1('M76 34L83 14L63 25Z', '#fff3d0') + S1('M21 25L29 21M79 25L71 21', '#e8c87a', 2); }
+  const eyes = face === 1 ? S1('M33 56Q39 50 45 56M55 56Q61 50 67 56', '#26303c', 4) : E0(39, 56, 5, 6.5, '#26303c') + E0(61, 56, 5, 6.5, '#26303c') + C0(40.6, 53.6, 1.8, '#fff') + C0(62.6, 53.6, 1.8, '#fff');
+  const mouth = j === 2 ? '' : face === 1 ? P1('M42 65Q50 77 58 65Z', '#e85a6a') : P1('M45 65Q50 71 55 65Z', '#e85a6a');
+  return E0(50, 95, 26, 6, 'rgba(0,0,0,.15)') + back + (j === 3 ? '' : plant(s, fl)) + E0(36, 94, 9, 4, d) + E0(64, 94, 9, 4, d) + P1('M50 22Q82 22 86 62Q88 94 50 94Q12 94 14 62Q18 22 50 22Z', c) + (s ? E0(50, 82, 20, 10, 'rgba(255,255,255,.4)') : '') + P1('M22 54Q24 34 42 29Q30 38 28 56Z', 'rgba(255,255,255,.6)') + (j === 2 ? '' : E0(19, 68, 5, 7, c) + E0(81, 68, 5, 7, c))
+    + eyes + mouth + E0(28, 66, 5.5, 3.4, 'rgba(255,120,150,.5)') + E0(72, 66, 5.5, 3.4, 'rgba(255,120,150,.5)') + front + (j === 3 ? `<g transform="translate(0 ${up})">${plant(s, fl)}</g>` : '') + (s === 3 ? spark(50, 82, 8, '#ffd84a') : '');
+}
+const face0 = (j, s = 0, f = 0) => `<svg viewBox="-12 -50 124 152" aria-hidden="true">${mon(j, s, f)}</svg>`;
 // 手札の 小さな 絵
 function icon(k) {
   if (k === 'del') return '<svg viewBox="0 0 46 42" aria-hidden="true"><path d="M8 28L24 12L38 26L26 38H14Z" fill="#ff9db0"/><path d="M8 28L18 18L30 30L26 38H14Z" fill="#fff"/><path d="M8 28L24 12L38 26L26 38H14Z" fill="none" stroke="#5a4a52" stroke-width="2.4" stroke-linejoin="round"/></svg>';
@@ -365,7 +405,7 @@ const exCand = () => tool !== 'ex' ? [] : R.c.map((c, i) => !c && near(i).some(l
 function paint() {
   const cs = lands(), ex = exCand(), all = [...cs.map(i => [i, 0]), ...ex.map(i => [i, 1])].map(([i, e]) => { const [u, v] = view(...xy(i)); return { i, e, u, v }; }).sort((a, b) => a.u + a.v - b.u - b.v || a.u - b.u);
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-  for (const { i, e, u, v } of all) { const h = e ? 0 : R.c[i].length + (R.c[i].includes('t') ? 2 : 0) + (R.p.includes(i) ? 2.6 : 0); for (const [a, b] of [[u, v], [u + 1, v], [u, v + 1], [u + 1, v + 1]]) for (const z of [0, h]) { const [px, py] = Pz(a, b, z); x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); } }
+  for (const { i, e, u, v } of all) { const h = e ? 0 : R.c[i].length + (R.c[i].includes('t') ? 2 : 0) + (R.p.includes(i) ? 3 + R.sg[R.p.indexOf(i)] * .6 : 0); for (const [a, b] of [[u, v], [u + 1, v], [u, v + 1], [u + 1, v + 1]]) for (const z of [0, h]) { const [px, py] = Pz(a, b, z); x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); } }
   const pad = 30; x0 -= pad; x1 += pad; y0 -= pad + 36; y1 += pad; let w = x1 - x0, h = y1 - y0; if (h < w * .86) { y0 -= (w * .86 - h) / 2; h = w * .86; } else { x0 -= (h / .86 - w) / 2; w = h / .86; }
   let g = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#a8e4ff"/>` + Array.from({ length: 18 }, (_, n) => { const px = x0 + hsh(n, 3) * w, py = y0 + hsh(7, n) * h; return `<path d="M${px.toFixed(0)} ${py.toFixed(0)}q8 -5 16 0" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.6" stroke-linecap="round"/>`; }).join('');
   // 島の まわりの あさせ
@@ -373,8 +413,8 @@ function paint() {
   for (const { i, e, u, v } of all) {
     if (e) { const [cx, cy] = Pz(u + .5, v + .5, .3); g += `<g class="ex" data-e="${i}">${poly([[u + .05, v + .05, .3], [u + .95, v + .05, .3], [u + .95, v + .95, .3], [u + .05, v + .95, .3]], 'rgba(150,240,140,.75)', ' stroke="#fff" stroke-width="2.4" stroke-dasharray="6 4"')}<path d="M${cx - 9} ${cy}H${cx + 9}M${cx} ${cy - 9}V${cy + 9}" stroke="#2f8a3f" stroke-width="5" stroke-linecap="round"/></g>`; continue; }
     g += `<g class="c" data-i="${i}">${column(u, v, R.c[i], i, i === fresh1)}</g>`;
-    const j = R.p.indexOf(i); if (j >= 0) { const col = R.c[i], zz = col.reduce((a, k) => a + (kind(k) === 'w' ? .78 : kind(k) === 'f' ? 0 : 1), 0), [px, py] = Pz(u + .5, v + .5, zz), f = FR[j], ask = R.q && R.q.by === j && !R.q.ok;
-      g += `<g class="py${hop === j ? ' hop' : ''}" data-p="${j}"><g transform="translate(${(px - 33).toFixed(1)} ${(py - 63).toFixed(1)}) scale(.66)">${poyo(f[1], f[2], happy === j ? 1 : 0)}${ask ? '<circle cx="84" cy="14" r="15" fill="#fff" stroke="#ff8a3c" stroke-width="4"/><path d="M84 5V16" stroke="#ff8a3c" stroke-width="6" stroke-linecap="round"/><circle cx="84" cy="23" r="3.4" fill="#ff8a3c"/>' : ''}</g></g>`; }
+    const j = R.p.indexOf(i); if (j >= 0) { const col = R.c[i], zz = col.reduce((a, k) => a + (kind(k) === 'w' ? .78 : kind(k) === 'f' ? 0 : 1), 0), [px, py] = Pz(u + .5, v + .5, zz), ask = R.q && R.q.by === j && !R.q.ok, st = R.sg[j], k = .62 + st * .05;
+      g += `<g class="py${hop === j ? ' hop' : ''}" data-p="${j}"><g transform="translate(${(px - 50 * k).toFixed(1)} ${(py - 95 * k).toFixed(1)}) scale(${k.toFixed(2)})"><g class="an">${mon(j, st, happy === j ? 1 : 0)}</g>${ask ? '<circle cx="94" cy="20" r="15" fill="#fff" stroke="#ff8a3c" stroke-width="4"/><path d="M94 11V22" stroke="#ff8a3c" stroke-width="6" stroke-linecap="round"/><circle cx="94" cy="29" r="3.4" fill="#ff8a3c"/>' : ''}</g></g>`; }
   }
   isl.replaceChildren(H(`<svg viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="しま">${g}</svg>`), el('div', { className: 'st' }, el('i', {}, '★'), ` ${R.st}`), el('div', { className: 'tb' }, el('button', { ariaLabel: 'しまを まわす', on: () => { rot = (rot + 1) % 4; fresh1 = -1; paint(); tone([440]); } }, '↻ まわす')));
   fresh1 = -1;
@@ -401,20 +441,27 @@ function erase(i) {
   if (col[0] !== 'g') { cnt(col[0], -1); col[0] = 'g'; cnt('g', 1); return true; }
   return tell('ここは もう けせないよ。', 'ng');
 }
+// 島の 広さが 足りていれば、つぎの なかまを よぶ。i は 立つ マス
+function arrive(i) {
+  const j = R.p.length; if (j >= FR.length || lands().length < FR[j][4]) return false;
+  const free = lands().filter(a => !R.p.includes(a) && !['w', 't'].includes(top(a))); R.p.push(i ?? pick(free.length ? free : lands())); hop = j;
+  save(); show(j, 0, `あたらしい なかま「${FR[j][0]}」が きたよ！`, `${FR[j][5] === 'なんでも' ? '' : FR[j][5] + 'が だいすき。'}なかよく してね。`); return true;
+}
 function grow(i) {
   if (R.st < 1) return tell('ほしが たりないよ。ぽよの おねがいを かなえて、ほしを あつめよう。', 'ng');
   R.st -= 1; R.c[i] = ['g']; fresh1 = i; tone([523, 784]); tell('しまが ひろがった！');
-  const n = Math.min(FR.length, 1 + Math.floor((lands().length - 25) / 10));
-  if (n > R.p.length) { const f = FR[R.p.length]; R.p.push(i); hop = R.p.length - 1; setTimeout(() => say(`あたらしい なかま「${f[0]}」が ひっこして きた！`), 400); tell(`あたらしい なかま「${f[0]}」が ひっこして きた！`); }
+  arrive(i);
   return true;
 }
+// なかまを べつの マスへ うつす。押すと よけるので、立っていた マスにも ブロックを 置ける
+const stepAside = j => { const free = lands().filter(i => !R.p.includes(i) && !['w', 't'].includes(top(i))); if (free.length) R.p[j] = pick(free); };
 isl.addEventListener('click', e => {
   const p = e.target.closest('[data-p]'), x = e.target.closest('[data-e]'), c = e.target.closest('[data-i]');
-  if (p) { const j = +p.dataset.p; hop = j; const t = R.q && R.q.by === j && !R.q.ok ? R.q.text : one(['なにを つくろうかな？', 'ここ、すきだよ。', 'ぽよ〜ん', 'たかい ところが すき！']); tell(`${FR[j][0]}「${t}」`); say(t); paint(); setTimeout(() => { hop = -1; }, 700); return; }
+  if (p) { const j = +p.dataset.p; hop = j; const t = R.q && R.q.by === j && !R.q.ok ? R.q.text : one(FR[j][6]); tell(`${FR[j][0]}「${t}」`); say(t); paint(); setTimeout(() => { hop = -1; stepAside(j); save(); paint(); }, 900); return; }
   if (x) { if (grow(+x.dataset.e)) { save(); draw(); } return; }
   if (!c) return; const i = +c.dataset.i;
   const ok = tool === 'del' ? erase(i) : tool === 'ex' ? tell('うみの マスを おすと、しまが ひろがるよ。') : put(i, tool);
-  if (ok === true) { fresh1 = tool === 'del' ? -1 : i; tone(tool === 'del' ? [330] : [520 + R.c[i].length * 60]); if (!/ひろがった|なかま/.test(ms.textContent)) tell(''); save(); paint(); }
+  if (ok === true) { fresh1 = tool === 'del' ? -1 : i; tone(tool === 'del' ? [330] : [520 + R.c[i].length * 60]); tell(''); save(); paint(); }
 });
 
 // ---------- おねがい ----------
@@ -432,38 +479,81 @@ function wallOk(m, a, b) {
   for (const [dx, dy] of [[1, 0], [0, 1]]) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let n = 0; while (x + dx * n < N && y + dy * n < N && ok(idx(x + dx * n, y + dy * n))) n++; const pre = x - dx >= 0 && y - dy >= 0 && ok(idx(x - dx, y - dy)); if (!pre && n === b) return true; }
   return false;
 }
-const TYPES = { 1: ['cnt', 'pat', 'tow'], 3: ['farm', 'wall', 'row', 'pat'] };
-function gen() {
-  const lv = R.lv === 3 ? 3 : 1, by = Math.floor(Math.random() * R.p.length); let q;
-  for (let tries = 0; tries < 40 && !q; tries++) {
-    const t = pick(TYPES[lv].filter(x => x !== R.lt));
-    if (t === 'cnt') { const k = pick(R.u.filter(x => !['g', 'd', 'w'].includes(x))), n = 3 + Math.floor(Math.random() * 5); q = { t, k, n, text: `${nm(k)}を ${n}こ おいてね。おいたら「できた」を おしてね。` }; }
-    if (t === 'tow') { const n = 2 + Math.floor(Math.random() * 3); if (lands().some(i => stackN(i) === n)) continue; q = { t, n, text: `ブロックを ${n}こ つみあげて、とうを つくってね。` }; }
-    if (t === 'pat') { const ks = R.u.filter(x => x !== 'g' && x !== 't'), w = lv === 3 ? 3 : 2, h = 2, a = shuffle(ks).slice(0, lv === 3 ? 2 : 1).concat('g'); let p; do p = Array.from({ length: h }, () => Array.from({ length: w }, () => pick(a))); while (!a.every(k => p.flat().includes(k))); if (hasPat(p)) continue; q = { t, p, text: 'この かたちを しまに つくってね。むきは どっちでも いいよ。' }; }
-    if (t === 'farm') { const a = 2 + Math.floor(Math.random() * 3), b = 2 + Math.floor(Math.random() * 3), c = 2 + Math.floor(Math.random() * 5); if (a * b > 12 || isRect(i => top(i) === 'd', a, b)) continue; q = { t, a, b, c, text: `はたけを たて ${a}マス、よこ ${b}マスの しかくに してね。`, ask: `はたけ 1マスで トマトが ${c}こ とれるよ。ぜんぶで なんこ とれる？`, ans: a * b * c, hint: `はたけは ${a}×${b}で ${a * b}マス。1マスに ${c}こずつ だよ。`, how: `${a}×${b}＝${a * b}、${a * b}×${c}＝${a * b * c}` }; }
-    if (t === 'wall') { const m = R.u.includes('r') ? 'r' : 'k', a = 2 + Math.floor(Math.random() * 2), b = 3 + Math.floor(Math.random() * 3); if (wallOk(m, a, b)) continue; q = { t, m, a, b, text: `${nm(m)}で まっすぐな かべを つくってね。よこ ${b}マス、たかさ ${a}だん。`, ask: `${nm(m)}は ぜんぶで なんこ つかった？`, ans: a * b, hint: `1だんに ${b}こ。それが ${a}だん あるよ。`, how: `${b}×${a}＝${a * b}` }; }
-    if (t === 'row') { const r = 2 + Math.floor(Math.random() * 2), k = 3 + Math.floor(Math.random() * 2), n = r * k; if (isRect(flower, r, k)) continue; q = { t, r, k, n, text: `はなを ${n}こ、${r}れつに おなじ かずずつ ならべて うえてね。`, ask: `1れつに なんこ うえた？`, ans: k, hint: `${n}こを ${r}つに おなじ かずずつ わけると？`, how: `${n}÷${r}＝${k}` }; }
+// なかまごとの おねがいの 種類。: の あとは つかう ブロック（f はな、b つむ ブロック、g はたけと き）
+const TYPES = {
+  1: [['cnt', 'pat', 'tow'], ['cnt:f', 'pat:f'], ['tow', 'cnt:b'], ['cnt:g', 'pat:g'], ['pat', 'pat:3']],
+  3: [['farm', 'wall', 'row:f', 'pat'], ['row:f', 'pat:f'], ['wall', 'tows'], ['farm', 'row:t'], ['pat', 'pat:3']]
+};
+const USE = { f: k => ['fr', 'fy', 'fb'].includes(k), b: k => kind(k) === 'b', g: k => k === 'd' || k === 't' }, ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function make(t, o, lv) {
+  const can = f => R.u.filter(k => f ? f(k) : !['g', 'd', 'w'].includes(k));
+  if (t === 'cnt') { const k = pick(can(USE[o])), n = ri(3, 7); return { n, k, text: `${nm(k)}を ${n}こ おいてね。おいたら「できた」を おしてね。` }; }
+  if (t === 'tow') { const n = ri(2, 4); return lands().some(i => stackN(i) === n) ? null : { n, text: `ブロックを ${n}こ つみあげて、とうを つくってね。` }; }
+  if (t === 'tows') { const a = ri(2, 4), b = ri(2, 4); return lands().some(i => stackN(i) === a) ? null : { a, b, text: `ブロックを ${a}こ つんだ とうを、${b}つ つくってね。`, ask: `とうは ${b}つ。ブロックは ぜんぶで なんこ つかった？`, ans: a * b, hint: `1つの とうに ${a}こ。それが ${b}つ あるよ。`, how: `${a}×${b}＝${a * b}` }; }
+  if (t === 'pat') {
+    const ks = R.u.filter(x => x !== 'g' && (USE[o] ? USE[o](x) : x !== 't')), w = lv === 3 || o === '3' ? 3 : 2, h = lv === 3 && o === '3' ? 3 : 2, a = shuffle(ks).slice(0, lv === 3 ? 2 : 1).concat('g');
+    let p; do p = Array.from({ length: h }, () => Array.from({ length: w }, () => pick(a))); while (!a.every(k => p.flat().includes(k)));
+    return hasPat(p) ? null : { p, text: 'この かたちを しまに つくってね。むきは どっちでも いいよ。' };
   }
-  R.q = { ...q, by, c: {}, ok: false, miss: 0 }; R.lt = q.t; hop = by; save(); draw(); say(R.q.text); setTimeout(() => { hop = -1; }, 700);
+  if (t === 'farm') { const a = ri(2, 4), b = ri(2, 4), c = ri(2, 6); return a * b > 12 || isRect(i => top(i) === 'd', a, b) ? null : { a, b, c, text: `はたけを たて ${a}マス、よこ ${b}マスの しかくに してね。`, ask: `はたけ 1マスで トマトが ${c}こ とれるよ。ぜんぶで なんこ とれる？`, ans: a * b * c, hint: `はたけは ${a}×${b}で ${a * b}マス。1マスに ${c}こずつ だよ。`, how: `${a}×${b}＝${a * b}、${a * b}×${c}＝${a * b * c}` }; }
+  if (t === 'wall') { const m = R.u.includes('r') ? 'r' : 'k', a = ri(2, 3), b = ri(3, 5); return wallOk(m, a, b) ? null : { m, a, b, text: `${nm(m)}で まっすぐな かべを つくってね。よこ ${b}マス、たかさ ${a}だん。`, ask: `${nm(m)}は ぜんぶで なんこ つかった？`, ans: a * b, hint: `1だんに ${b}こ。それが ${a}だん あるよ。`, how: `${b}×${a}＝${a * b}` }; }
+  if (t === 'row') { const r = ri(2, 3), k = ri(3, 4), n = r * k, x = o === 't' ? 'き' : 'はな'; return isRect(rowOf(o), r, k) ? null : { o, r, k, n, text: `${x}を ${n}こ、${r}れつに おなじ かずずつ ならべて うえてね。`, ask: '1れつに なんこ うえた？', ans: k, hint: `${n}こを ${r}つに おなじ かずずつ わけると？`, how: `${n}÷${r}＝${k}` }; }
+}
+const rowOf = o => o === 't' ? i => top(i) === 't' : flower;
+function gen() {
+  const lv = R.lv === 3 ? 3 : 1; let q, by, id;
+  // おなじ なかま・おなじ 種類が つづかない ように。むりな ときだけ つづける
+  for (let n = 0; n < 80 && !q; n++) {
+    by = Math.floor(Math.random() * R.p.length); if (by === R.lb && R.p.length > 1 && n < 40) continue;
+    id = pick(TYPES[lv][by]); if (id === R.lt && n < 60) continue;
+    const [t, o] = id.split(':'); q = make(t, o, lv); if (q) q.t = t;
+  }
+  if (!q) { id = 'cnt'; q = { t: 'cnt', ...make('cnt', '', 1) }; }
+  R.q = { ...q, by, c: {}, ok: false, miss: 0 }; R.lt = id; R.lb = by; hop = by; save(); draw(); say(R.q.text); setTimeout(() => { hop = -1; }, 700);
 }
 function check() {
   const q = R.q; let ok = false, why = '';
   if (q.t === 'cnt') { const n = q.c[q.k] || 0; ok = n === q.n; why = n > q.n ? `${q.n}こより おおいみたい。かぞえて みよう。` : `${q.n}こに たりないみたい。かぞえて みよう。`; }
   if (q.t === 'tow') { ok = lands().some(i => stackN(i) === q.n); why = `${q.n}こ つみあげた とうが みつからないよ。いちばん したの じめんは かぞえないよ。`; }
+  if (q.t === 'tows') { const n = lands().filter(i => stackN(i) === q.a).length; ok = n === q.b; why = n > q.b ? `${q.a}こ つんだ とうが、${q.b}つより おおいみたい。` : `${q.a}こ つんだ とうが、${q.b}つに たりないみたい。`; }
   if (q.t === 'pat') { ok = hasPat(q.p); why = 'おなじ かたちが みつからないよ。いろと ならびを よく みてね。'; }
   if (q.t === 'farm') { ok = isRect(i => top(i) === 'd', q.a, q.b); why = `はたけが たて ${q.a}、よこ ${q.b}の しかくに なって いないみたい。`; }
   if (q.t === 'wall') { ok = wallOk(q.m, q.a, q.b); why = `よこ ${q.b}マス、たかさ ${q.a}だんの ${nm(q.m)}の かべが みつからないよ。じめんの うえに じかに つんでね。`; }
-  if (q.t === 'row') { ok = isRect(flower, q.r, q.k); why = `${q.r}れつに おなじ かずずつ、くっつけて ならべてね。はなは ぜんぶで ${q.n}こ だよ。`; }
+  if (q.t === 'row') { ok = isRect(rowOf(q.o), q.r, q.k); why = `${q.r}れつに おなじ かずずつ、くっつけて ならべてね。${q.o === 't' ? 'き' : 'はな'}は ぜんぶで ${q.n}こ だよ。`; }
   if (!ok) { tone([330, 262]); tell(why, 'ng'); say(why); return; }
   if (q.ask) { q.ok = 'ask'; save(); draw(); say(q.ask); return; }
   done();
 }
 function done(extra = '') {
-  const q = R.q, j = q.by, d = day(); R.st += 1; R.n += 1; R.d[d] = (R.d[d] || 0) + 1; R.q = null; happy = hop = j;
+  const q = R.q, j = q.by, d = day(); R.st += 1; R.n += 1; R.e[j] += 1; R.d[d] = (R.d[d] || 0) + 1; R.q = null; happy = hop = j;
   // なかまは べつの ばしょへ うつる
-  const free = lands().filter(i => !R.p.includes(i) && !['w', 't'].includes(top(i))); if (free.length) R.p[j] = pick(free);
-  save(); tone([523, 659, 784, 1047]); const t = `${extra}ありがとう！ ほしを 1こ あげるね。`; tell(`${FR[j][0]}「${t}」`); say(t); draw(); setTimeout(() => { hop = happy = -1; paint(); }, 1400);
+  stepAside(j);
+  save(); tone([523, 659, 784, 1047]); const t = `${extra}ありがとう！ ほしを 1こ あげるね。`; tell(`${FR[j][0]}「${t}」`); say(t); draw(); setTimeout(() => { hop = happy = -1; paint(); evolve(); }, 1400);
 }
+
+// ---------- 進化・おしらせ ----------
+const ov = el('div', { className: 'ov', hidden: true }), close = () => { ov.hidden = true; ov.replaceChildren(); draw(); if (!evolve()) arrive(); };
+// from が あれば、前の すがたから 光って 変わる
+function show(j, s, t, t2, from) {
+  ov.hidden = false; ov.replaceChildren(el('div', { className: 'ob' }, el('div', { className: 'mo' + (from == null ? '' : ' ev') }, el('i', { className: 'ry' }), from == null ? null : el('div', { className: 'a' }, H(face0(j, from))), el('div', { className: 'b' }, H(face0(j, s, 1)))), el('p', { className: 't' }, t), el('p', {}, t2), el('button', { className: 'bt go', on: close }, 'やったね！')));
+  tone(from == null ? [523, 659, 784, 1047] : [392, 440, 494, 523, 587, 659, 784, 1047, 1319]); setTimeout(() => say(`${t} ${t2}`), from == null ? 300 : 1500); ov.querySelector('button').focus({ preventScroll: true });
+}
+// まだ 見せていない 進化を 1 つ 見せる
+function evolve() {
+  if (!ov.hidden) return true; const j = R.p.findIndex((_, i) => stageOf(R.e[i]) > R.sg[i]); if (j < 0) return false;
+  const a = R.sg[j], b = stageOf(R.e[j]); R.sg[j] = b; save(); paint(); show(j, b, `${FR[j][0]}が しんかした！`, ['', 'あたまに つぼみが ついたよ。', 'おおきな はなが さいたよ。', 'みが なったよ。きらきら かがやいて いるね。'][b], a); return true;
+}
+// なかまの 一覧。まだ 来ていない なかまは 影だけ
+const frBox = el('div');
+function friends() {
+  const n = lands().length;
+  frBox.replaceChildren(el('div', { className: 'cd sec' }, el('h2', { style: 'margin:0 0 8px;font-size:18px' }, `なかま ${R.p.length} / ${FR.length}`), el('div', { className: 'frs' }, FR.map((f, j) => {
+    const here = j < R.p.length, next = j === R.p.length, s = R.sg[j], to = UP[s + 1];
+    if (!here) return el('div', { className: 'fr no' }, H(face0(j)), el('span', {}, el('b', {}, '？？？'), el('small', {}, next ? `あと ${f[4] - n}マス ひろげると くるよ` : 'まだ ひみつ')));
+    return el('button', { className: 'fr', on: () => { const t = `${f[0]}だよ。${f[5]}が すき。${one(f[6])}`; tell(t); say(t); } }, H(face0(j, s)), el('span', {}, el('b', {}, f[0], el('i', {}, STG[s])), el('small', {}, `すき: ${f[5]}`), to ? el('u', { ariaLabel: `しんかまで あと ${to - R.e[j]}かい` }, el('s', { style: `width:${Math.round((R.e[j] - UP[s]) / (to - UP[s]) * 100)}%` })) : null, el('small', {}, to ? `あと ${Math.max(1, to - R.e[j])}かいで しんか` : 'さいごまで そだったよ！')));
+  }))));
+}
+
 function answer(v, b) {
   const q = R.q; if (v === q.ans) { b.classList.add('ok'); return done(q.miss ? '' : 'せいかい！ '); }
   q.miss += 1; b.classList.add('ng'); b.disabled = true; tone([330, 262]);
@@ -472,12 +562,12 @@ function answer(v, b) {
 }
 const choices = q => { const a = q.ans, c = new Set([a]); for (const v of shuffle([a + 1, a - 1, a + q.c || a + 2, q.a && q.b ? (q.a + q.b) * (q.c || 1) : a + 3, a * 2, a + 10, a - 2, q.a ? q.a * q.b : a + 4, q.n || a + 5])) if (v > 0 && Number.isInteger(v) && c.size < 4) c.add(v); return shuffle([...c]); };
 // かたちの 見本
-const patPic = p => { let s = '', cells = []; p.forEach((row, y) => row.forEach((k, x) => cells.push([x, y, k]))); cells.sort((a, b) => a[0] + a[1] - b[0] - b[1]); for (const [x, y, k] of cells) s += column(x, y, kind(k) === 'f' ? ['g', k] : [k], x * 7 + y); const w = p[0].length, h = p.length; return `<svg viewBox="${-h * HW - 10} ${-ZH - 30} ${(w + h) * HW + 20} ${(w + h) * HH + ZH + 44}" aria-hidden="true">${s}</svg>`; };
+const patPic = p => { let s = '', cells = []; p.forEach((row, y) => row.forEach((k, x) => cells.push([x, y, k]))); cells.sort((a, b) => a[0] + a[1] - b[0] - b[1]); for (const [x, y, k] of cells) s += column(x, y, kind(k) === 'f' ? ['g', k] : [k], x * 7 + y); const w = p[0].length, h = p.length; const y0 = p.flat().includes('t') ? ZH * 4 + 10 : ZH + 30; return `<svg viewBox="${-h * HW - 10} ${-y0} ${(w + h) * HW + 20} ${(w + h) * HH + y0 + 14}" aria-hidden="true">${s}</svg>`; };
 function request() {
-  if (!R.lv) return el('div', { className: 'cd' }, el('div', { className: 'rq' }, H(`<svg viewBox="0 -6 100 104">${poyo(FR[0][1], FR[0][2])}</svg>`), el('div', {}, el('b', {}, 'ぽよ'), el('p', {}, 'はじめまして！ ぽよの しまへ ようこそ。おねがいは どっちが いい？'))), el('div', { className: 'lvs' }, [[1, 'ねんちょう〜1ねんせい', 'かずを かぞえる・かたち'], [3, '3ねんせい', 'かけざん・わりざん']].map(([v, a, b]) => el('button', { on: () => { R.lv = v; save(); gen(); } }, a, el('small', {}, b)))));
+  if (!R.lv) return el('div', { className: 'cd' }, el('div', { className: 'rq' }, H(face0(0, R.sg[0])), el('div', {}, el('b', {}, 'ぽよ'), el('p', {}, 'はじめまして！ ぽよの しまへ ようこそ。おねがいは どっちが いい？'))), el('div', { className: 'lvs' }, [[1, 'ねんちょう〜1ねんせい', 'かずを かぞえる・かたち'], [3, '3ねんせい', 'かけざん・わりざん']].map(([v, a, b]) => el('button', { on: () => { R.lv = v; save(); gen(); } }, a, el('small', {}, b)))));
   const q = R.q;
-  if (!q) return el('div', { className: 'cd' }, el('div', { className: 'rq' }, H(`<svg viewBox="0 -6 100 104">${poyo(FR[0][1], FR[0][2])}</svg>`), el('div', {}, el('b', {}, 'おねがい'), el('p', {}, `きょう かなえた おねがい ${R.d[day()] || 0}こ。`))), el('button', { className: 'bt go', style: 'width:100%;margin-top:10px', on: gen }, 'つぎの おねがいを きく'));
-  const f = FR[q.by] || FR[0], head = el('div', { className: 'rq' }, H(`<svg viewBox="0 -6 100 104">${poyo(f[1], f[2])}</svg>`), el('div', {}, el('b', {}, `${f[0]}の おねがい`), el('p', {}, q.ok === 'ask' ? q.ask : q.text)));
+  if (!q) return el('div', { className: 'cd' }, el('div', { className: 'rq' }, H(face0(0, R.sg[0])), el('div', {}, el('b', {}, 'おねがい'), el('p', {}, `きょう かなえた おねがい ${R.d[day()] || 0}こ。`))), el('button', { className: 'bt go', style: 'width:100%;margin-top:10px', on: gen }, 'つぎの おねがいを きく'));
+  const f = FR[q.by] || FR[0], head = el('div', { className: 'rq' }, H(face0(q.by, R.sg[q.by])), el('div', {}, el('b', {}, `${f[0]}の おねがい`), el('p', {}, q.ok === 'ask' ? q.ask : q.text)));
   if (q.ok === 'ask') return el('div', { className: 'cd' }, head, el('div', { className: 'qa' }, choices(q).map(v => el('button', { on: e => answer(v, e.currentTarget) }, String(v)))));
   return el('div', { className: 'cd' }, head, q.t === 'pat' ? el('div', { className: 'pt' }, H(patPic(q.p))) : null, el('div', { className: 'row' }, el('button', { className: 'bt', on: () => say(q.text) }, 'もういちど'), el('button', { className: 'bt go', on: check }, 'できた！')));
 }
@@ -497,14 +587,16 @@ function rec() {
   $('rec').replaceChildren(el('h2', {}, `きょう かなえた おねがい ${t}こ`), el('div', { className: 'wk' }, [6, 5, 4, 3, 2, 1, 0].map(n => { const d = new Date(); d.setDate(d.getDate() - n); const v = R.d[day(n)] || 0; return el('div', { className: v >= 3 ? 'full' : '' }, ['にち', 'げつ', 'か', 'すい', 'もく', 'きん', 'ど'][d.getDay()], el('b', {}, v || '・')); })),
     R.lv ? el('div', { className: 'sw2' }, 'おねがいの むずかしさ', [[1, 'ねんちょう〜1ねん'], [3, '3ねんせい']].map(([v, a]) => el('button', { ariaPressed: R.lv === v, on: () => { if (R.lv === v) return; R.lv = v; R.q = null; save(); draw(); } }, a))) : null);
 }
-function draw() { paint(); rqBox.replaceChildren(request()); palette(); shop(); rec(); }
+function draw() { paint(); rqBox.replaceChildren(request()); palette(); shop(); friends(); rec(); }
 
 $('modes').hidden = $('lv').hidden = true;
-$('stage').replaceChildren(isl, palBox, ms, rqBox, shopBox);
+$('stage').replaceChildren(isl, palBox, ms, rqBox, frBox, shopBox, ov);
 $('snd').setAttribute('aria-pressed', !!R.s);
 $('snd').onclick = () => { R.s = !R.s; save(); if (!R.s) try { speechSynthesis.cancel(); } catch (e) {} $('snd').setAttribute('aria-pressed', !!R.s); };
 let sure = 0; $('del').onclick = e => { const b = e.currentTarget; if (!sure) { sure = 1; b.textContent = 'もういちど おすと きえます'; setTimeout(() => { sure = 0; b.textContent = 'きろくを ぜんぶ けす'; }, 5000); return; } R = fresh(); try { localStorage.removeItem(KEY + '.bak'); localStorage.setItem(KEY, JSON.stringify(R)); } catch (er) {} sure = 0; b.textContent = 'けしました'; tool = 'g'; draw(); };
 draw();
+// 前の 記録を 開いた とき、まだ 見せていない 進化や なかまを 見せる
+setTimeout(() => { if (!evolve()) arrive(); }, 700);
 
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
